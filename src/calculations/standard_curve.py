@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
+import os
 from pathlib import Path
 from typing import Iterable
 
@@ -142,6 +143,13 @@ def generate_standard_curve_plot(
 ) -> Path:
     """Save a standard curve plot as PNG and return the path."""
 
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if "MPLCONFIGDIR" not in os.environ:
+        matplotlib_cache = output.parent / "matplotlib_cache"
+        matplotlib_cache.mkdir(parents=True, exist_ok=True)
+        os.environ["MPLCONFIGDIR"] = str(matplotlib_cache)
+
     import matplotlib
 
     matplotlib.use("Agg")
@@ -149,8 +157,6 @@ def generate_standard_curve_plot(
 
     x_values = _numeric_list(concentrations, "Concentrations")
     y_values = _numeric_list(absorbances, "Absorbances")
-    output = Path(output_path)
-    output.parent.mkdir(parents=True, exist_ok=True)
 
     x_min = min(x_values)
     x_max = max(x_values)

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sys
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QFrame,
@@ -84,11 +86,15 @@ class MainWindow(QMainWindow):
             refresh()
 
     def _stylesheet(self) -> str:
-        return """
+        font_family = 'Arial, "PingFang SC", "Helvetica Neue", sans-serif'
+        if sys.platform.startswith("win"):
+            font_family = '"Microsoft YaHei", Arial, sans-serif'
+
+        stylesheet = """
         QMainWindow, QWidget {
             background: #f7faf9;
             color: #172026;
-            font-family: Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+            font-family: __FONT_FAMILY__;
             font-size: 13px;
         }
         #AppHeader {
@@ -154,4 +160,4 @@ class MainWindow(QMainWindow):
             background: #aab7b3;
         }
         """
-
+        return stylesheet.replace("__FONT_FAMILY__", font_family)

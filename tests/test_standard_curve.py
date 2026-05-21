@@ -2,6 +2,7 @@ import pytest
 
 from src.calculations.standard_curve import (
     StandardCurveError,
+    generate_standard_curve_plot,
     linear_regression,
     predict_concentration,
     predict_unknowns,
@@ -58,3 +59,18 @@ def test_standard_curve_low_r_squared_adds_warning_without_blocking():
 def test_standard_curve_rejects_identical_concentrations():
     with pytest.raises(StandardCurveError):
         linear_regression([1, 1, 1], [0.1, 0.2, 0.3])
+
+
+def test_standard_curve_plot_uses_writable_matplotlib_cache(tmp_path, monkeypatch):
+    monkeypatch.delenv("MPLCONFIGDIR", raising=False)
+    regression = linear_regression([0, 1, 2, 3], [0.1, 0.3, 0.5, 0.7])
+
+    output = generate_standard_curve_plot(
+        [0, 1, 2, 3],
+        [0.1, 0.3, 0.5, 0.7],
+        regression,
+        tmp_path / "standard_curve.png",
+    )
+
+    assert output.exists()
+    assert (tmp_path / "matplotlib_cache").is_dir()

@@ -1,7 +1,9 @@
 import cv2
 import numpy as np
+import pytest
 
 from src.calculations.colony_counter import (
+    ColonyCounterError,
     DetectionSettings,
     apply_manual_correction,
     calculate_cfu_ml,
@@ -69,6 +71,24 @@ def test_cfu_ml_warns_for_low_and_crowded_counts():
 
     assert "Low count" in low["warnings"][0]
     assert "TNTC" in crowded["warnings"][0]
+
+
+def test_count_helpers_reject_fractional_counts():
+    with pytest.raises(ColonyCounterError):
+        apply_manual_correction(auto_count=5, removed_colony_ids="", manual_added_count="1.5")
+    with pytest.raises(ColonyCounterError):
+        calculate_cfu_ml(selected_count="12.5", dilution_factor=10, plated_volume_ml=0.1)
+
+
+def test_detection_settings_reject_invalid_modes_and_ranges():
+    image = _light_plate()
+
+    with pytest.raises(ColonyCounterError):
+        detect_colonies(image, DetectionSettings(threshold_method="magic"))
+    with pytest.raises(ColonyCounterError):
+        detect_colonies(image, DetectionSettings(min_area=100, max_area=20))
+    with pytest.raises(ColonyCounterError):
+        detect_colonies(image, DetectionSettings(manual_threshold=300))
 
 
 def test_glare_area_sets_image_quality_warning():

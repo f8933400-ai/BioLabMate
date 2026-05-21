@@ -67,6 +67,50 @@ def _ensure_image(image: np.ndarray) -> np.ndarray:
     return array
 
 
+def _finite_float(value: int | float | str, field_name: str) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ColonyCounterError(f"{field_name} must be a valid number.") from exc
+    if not math.isfinite(number):
+        raise ColonyCounterError(f"{field_name} must be finite.")
+    return number
+
+
+def _integer_value(value: int | float | str, field_name: str, minimum: int = 0) -> int:
+    number = _finite_float(value, field_name)
+    if not number.is_integer():
+        raise ColonyCounterError(f"{field_name} must be an integer.")
+    integer = int(number)
+    if integer < minimum:
+        raise ColonyCounterError(f"{field_name} must be at least {minimum}.")
+    return integer
+
+
+def _validate_settings(settings: DetectionSettings) -> DetectionSettings:
+    if settings.threshold_method not in {"otsu", "adaptive", "manual"}:
+        raise ColonyCounterError("Threshold method must be otsu, adaptive, or manual.")
+    if settings.polarity not in {"dark_on_light", "light_on_dark"}:
+        raise ColonyCounterError("Colony polarity must be dark_on_light or light_on_dark.")
+    if settings.blur_method not in {"median", "gaussian", "none"}:
+        raise ColonyCounterError("Blur method must be median, gaussian, or none.")
+    _integer_value(settings.blur_kernel_size, "Blur kernel size", minimum=1)
+    manual_threshold = _integer_value(settings.manual_threshold, "Manual threshold", minimum=0)
+    if manual_threshold > 255:
+        raise ColonyCounterError("Manual threshold must be between 0 and 255.")
+    _integer_value(settings.adaptive_block_size, "Adaptive block size", minimum=3)
+    min_area = _finite_float(settings.min_area, "Minimum area")
+    max_area = _finite_float(settings.max_area, "Maximum area")
+    min_circularity = _finite_float(settings.min_circularity, "Minimum circularity")
+    if min_area <= 0:
+        raise ColonyCounterError("Minimum area must be greater than 0.")
+    if max_area < min_area:
+        raise ColonyCounterError("Maximum area must be greater than or equal to minimum area.")
+    if min_circularity < 0:
+        raise ColonyCounterError("Minimum circularity cannot be negative.")
+    return settings
+
+
 def _to_gray(image: np.ndarray) -> np.ndarray:
     if image.ndim == 2:
         return image
@@ -180,7 +224,7 @@ def _make_overlay(image: np.ndarray, colonies: list[dict[str, float | int]], gla
 def detect_colonies(image: np.ndarray, settings: DetectionSettings | None = None) -> DetectionResult:
     """Detect candidate colonies using classical thresholding and region filtering."""
 
-    config = settings or DetectionSettings()
+    config = _validate_settings(settings or DetectionSettings())
     rgb = _ensure_image(image)
     gray = _blur(_to_gray(rgb), config)
     glare_mask, glare_percent, artifact_percent, quality, warnings = detect_glare_mask(rgb)
@@ -245,13 +289,8 @@ def apply_manual_correction(
     removed_colony_ids: str | Iterable[int] = "",
     manual_added_count: int | float | str = 0,
 ) -> dict[str, int | list[int]]:
-    try:
-        auto = int(auto_count)
-        added = int(manual_added_count)
-    except (TypeError, ValueError) as exc:
-        raise ColonyCounterError("Auto count and manual added count must be integers.") from exc
-    if auto < 0 or added < 0:
-        raise ColonyCounterError("Auto count and manual added count cannot be negative.")
+    auto = _integer_value(auto_count, "Auto count", minimum=0)
+    added = _integer_value(manual_added_count, "Manual added count", minimum=0)
     removed = parse_removed_colony_ids(removed_colony_ids)
     valid_removed = [colony_id for colony_id in removed if colony_id <= auto]
     corrected = max(0, auto - len(valid_removed) + added)
@@ -270,13 +309,11 @@ def calculate_cfu_ml(
     plated_volume_ml: int | float | str,
 ) -> dict[str, float | int | list[str]]:
     try:
-        count = int(selected_count)
+        count = _integer_value(selected_count, "Selected count", minimum=0)
         dilution = float(dilution_factor)
         volume = float(plated_volume_ml)
     except (TypeError, ValueError) as exc:
         raise ColonyCounterError("Count, dilution factor, and plated volume must be valid numbers.") from exc
-    if count < 0:
-        raise ColonyCounterError("Selected count cannot be negative.")
     if not math.isfinite(dilution) or dilution <= 0:
         raise ColonyCounterError("Dilution factor must be greater than 0.")
     if not math.isfinite(volume) or volume <= 0:

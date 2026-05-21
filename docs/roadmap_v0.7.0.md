@@ -16,9 +16,15 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
   - About page boundary statement: completed in first pass
   - Colony Counter quick-count entry and status: completed in first pass
   - Dilution page title, group titles, form labels, buttons, result summaries, friendly validation messages, and save/export prompts: completed in second pass
+  - CFU page title, experiment info, table headers, buttons, result summaries, save/export prompts, and friendly validation messages: completed in third pass
   - broader page titles, button text, form labels, result summaries, and friendly validation messages for remaining modules: later passes
 - Keep scientific field names stable where appropriate:
   - `CFU/mL`
+  - `SD`
+  - `CV`
+  - `sample_id`
+  - `dilution_factor`
+  - `plated_volume_ml`
   - `C1V1 = C2V2`
   - `OD600`
   - `PCR`
@@ -54,6 +60,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - Dilution
      - Status: completed as the second-pass full-module example.
    - CFU
+     - Status: completed in the third pass.
    - Standard Curve
    - PCR
    - Plate / Lane Map
@@ -64,6 +71,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - MainWindow navigation labels in Chinese and English
    - Colony Counter quick status in Chinese and English
    - Dilution Chinese/English labels, input preservation, and English error prompts
+   - CFU Chinese/English labels, table input preservation, result rerendering, and English error prompts
    - Status: completed.
 
 ## Current Implementation Notes
@@ -73,7 +81,8 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
 - The main window updates visible labels in place, so switching language does not recreate pages or clear current user input.
 - First-pass English coverage was intentionally scoped to navigation, About, and the Colony Counter quick-count workflow.
 - Second-pass English coverage uses Dilution as the first complete module example.
-- Scientific and data fields remain stable: `CFU/mL`, `C1V1 = C2V2`, `PCR`, `R²`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
+- Third-pass English coverage localizes CFU while keeping table data in place during language switching.
+- Scientific and data fields remain stable: `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `C1V1 = C2V2`, `PCR`, `R²`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Out Of Scope
 

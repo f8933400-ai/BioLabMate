@@ -14,6 +14,8 @@ Windows:
 pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data;demo_data" app.py
 ```
 
+For the complete Windows validation checklist, see `docs/windows_validation.md`.
+
 macOS:
 
 ```bash

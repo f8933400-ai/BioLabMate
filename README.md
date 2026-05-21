@@ -115,6 +115,10 @@ pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data;demo_
 
 更多说明见 `packaging/build_windows.md`。
 
+## Windows 验证状态
+
+Windows 打包与人工 UI 验收仍需在真实 Windows 机器上完成。请按 [docs/windows_validation.md](docs/windows_validation.md) 执行源码启动、`run_windows.bat`、PyInstaller 打包、`dist\BioLabMate\BioLabMate.exe` 启动和人工功能检查。
+
 ## macOS 打包
 
 打包前请安装开发依赖：

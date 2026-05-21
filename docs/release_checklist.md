@@ -70,6 +70,7 @@ Use this checklist before tagging or distributing a Windows `.exe` or macOS `.ap
 ## Windows Packaging
 
 - [ ] Build on a real Windows machine with Python 3.11 or 3.12. Pending verification.
+- [ ] Follow `docs/windows_validation.md` as the Windows validation procedure.
 - [ ] Run `pyinstaller --noconfirm packaging\BioLabMate.spec`.
 - [ ] Open the generated `BioLabMate.exe`.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.

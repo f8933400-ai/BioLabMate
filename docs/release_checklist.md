@@ -16,7 +16,7 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Run `python -m pytest` and confirm all tests pass.
 - [x] Run `python -m compileall src app.py` and confirm compilation passes.
 - [x] Run MainWindow smoke test and confirm 8 pages are present.
-- [ ] Complete visible macOS manual UI acceptance before treating this branch as a completed release candidate.
+- [x] Complete visible macOS manual UI acceptance before treating this branch as a completed release candidate.
 - [ ] Re-test on a clean Python 3.11 or 3.12 environment before public distribution.
 
 ## Launch App
@@ -29,38 +29,38 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 
 ## Dilution Calculator
 
-- [ ] Open the dilution module.
-- [ ] Run the default C1V1 calculation.
-- [ ] Confirm stock volume, diluent volume, and calculation process are shown.
-- [ ] Try an invalid zero or negative volume and confirm a friendly validation message appears.
-- [ ] Export an Excel file and confirm it contains `Experiment_Info`, `Input_Data`, `Calculation_Result`, and `Notes`.
+- [x] Open the dilution module.
+- [x] Run the default C1V1 calculation.
+- [x] Confirm stock volume, diluent volume, and calculation process are shown.
+- [x] Try an invalid zero or negative volume and confirm a friendly validation message appears.
+- [x] Export an Excel file and confirm it contains `Experiment_Info`, `Input_Data`, `Calculation_Result`, and `Notes`.
 
 ## CFU Calculator
 
-- [ ] Open the CFU module.
-- [ ] Import `demo_data/cfu_demo.csv` from the demo import button.
-- [ ] Run CFU calculation.
-- [ ] Confirm CFU/mL, mean, SD, CV, and count-range warnings are shown.
-- [ ] Export the Excel report.
-- [ ] Export the CSV result file.
+- [x] Open the CFU module.
+- [x] Import `demo_data/cfu_demo.csv` from the demo import button.
+- [x] Run CFU calculation.
+- [x] Confirm CFU/mL, mean, SD, CV, and count-range warnings are shown.
+- [x] Export the Excel report.
+- [x] Export the CSV result file.
 
 ## Standard Curve Analyzer
 
-- [ ] Open the standard curve module.
-- [ ] Import `demo_data/standard_curve_demo.csv`.
-- [ ] Run linear regression.
-- [ ] Confirm slope, intercept, R², unknown concentrations, and range status/warnings are shown.
-- [ ] Confirm the standard curve chart renders in the app.
-- [ ] Export the Excel report and confirm the chart sheet or external chart image path is handled as expected.
-- [ ] Export the PNG chart.
+- [x] Open the standard curve module.
+- [x] Import `demo_data/standard_curve_demo.csv`.
+- [x] Run linear regression.
+- [x] Confirm slope, intercept, R², unknown concentrations, and range status/warnings are shown.
+- [x] Confirm the standard curve chart renders in the app.
+- [x] Export the Excel report and confirm the chart sheet or external chart image path is handled as expected.
+- [x] Export the PNG chart.
 
 ## PCR Master Mix
 
-- [ ] Open PCR Master Mix.
-- [ ] Run the default PCR master mix calculation.
-- [ ] Confirm water volume and total mix volumes are shown.
-- [ ] Try component volumes that exceed reaction volume and confirm a friendly validation message appears.
-- [ ] Export an Excel report.
+- [x] Open PCR Master Mix.
+- [x] Run the default PCR master mix calculation.
+- [x] Confirm water volume and total mix volumes are shown.
+- [x] Try component volumes that exceed reaction volume and confirm a friendly validation message appears.
+- [x] Export an Excel report.
 
 ## Plate / Lane Map
 
@@ -80,10 +80,10 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 
 ## History And Traceability
 
-- [ ] Save one dilution calculation to history.
-- [ ] Save one CFU calculation to history.
-- [ ] Save one standard curve calculation to history.
-- [ ] Save one PCR calculation to history.
+- [x] Save one dilution calculation to history.
+- [x] Save one CFU calculation to history.
+- [x] Save one standard curve calculation to history.
+- [x] Save one PCR calculation to history.
 - [x] Save one Plate / Lane Map record to history.
 - [x] Save one Gel Lane Map record to history.
 - [x] Open the history page and filter by experiment type.
@@ -111,7 +111,7 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Apply manual correction and confirm corrected count and CFU/mL.
 - [x] Save a Colony Counter demo result to history.
 - [x] Export Colony Counter Excel report and confirm `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes` sheets exist.
-- [ ] Manually test with simulated JPG/PNG images before treating this branch as a release candidate.
+- [x] Manually test with simulated JPG/PNG images before treating this branch as a release candidate.
 
 ## macOS Packaging
 

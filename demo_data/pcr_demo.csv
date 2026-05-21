@@ -1,0 +1,11 @@
+parameter,value
+sample_count,8
+replicates,2
+reaction_volume_ul,25
+overage_percent,10
+buffer_ul,5
+dntp_ul,0.5
+forward_primer_ul,0.5
+reverse_primer_ul,0.5
+polymerase_ul,0.25
+template_ul,1

@@ -21,10 +21,20 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
   - 输出斜率、截距、R²
   - 根据未知样品吸光度反推浓度
   - 生成和导出标准曲线图
+- PCR Master Mix 计算器（v0.2.0-dev）
+  - 样本数、重复数、反应体积和 overage 计算
+  - 每管组分与 water 体积计算
+  - 总体系量计算
 - 实验记录与 Excel 导出
   - SQLite 本地历史记录
   - 按实验类型筛选历史记录
   - Excel 导出包含 `Experiment_Info`、`Input_Data`、`Calculation_Result`、`Notes`
+
+## v0.2.0-dev 开发说明
+
+`v0.2.0-dev` 分支用于开发 PCR Master Mix 计算器。v0.1.0 tag 不移动，仍代表已经完成 macOS 本地源码运行、打包版运行和人工 UI 测试的 MVP 基线。
+
+v0.2.0 暂不新增 96 孔板、lane map 或其他 PCR 排版功能。Windows 验证仍为 pending。
 
 ## 安装方法
 

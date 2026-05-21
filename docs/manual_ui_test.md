@@ -50,6 +50,18 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 5. Confirm the chart appears in the right-side chart area.
 6. Export the chart PNG and Excel report.
 
+## PCR Master Mix Module
+
+1. Open PCR Master Mix.
+2. Enter sample count, replicate count, reaction volume, and overage percent.
+3. Enter per-tube volumes for buffer, dNTP, forward primer, reverse primer, polymerase, and template.
+4. Run the PCR master mix calculation.
+5. Confirm water volume is calculated automatically.
+6. Confirm the result shows per-reaction volumes and total volumes.
+7. Try component volumes that exceed the reaction volume and confirm a friendly error appears.
+8. Save the PCR record to history.
+9. Export the PCR Excel report and confirm the workbook opens.
+
 ## History
 
 1. Save at least one calculated result to history.

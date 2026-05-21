@@ -2,7 +2,7 @@
 
 BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于辅助常见湿实验计算、数据整理、实验记录保存和 Excel 报告导出。项目仅用于学习、作品集展示和本科实验数据练习，不替代正式实验室 SOP、GMP 系统、LIMS 系统或授权实验复核。
 
-当前开发版本：v0.3.0-dev。稳定基线版本：v0.1.0 MVP。
+当前开发版本：v0.4.0-dev。稳定基线版本：v0.1.0 MVP。
 
 ## 功能列表
 
@@ -25,20 +25,25 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
   - 样本数、重复数、反应体积和 overage 计算
   - 每管组分与 water 体积计算
   - 总体系量计算
-- Plate / Lane Map（v0.3.0-dev）
+- Plate / Lane Map（v0.3.0-dev / v0.4.0-dev）
   - 96 孔板 A-H 行、1-12 列排版
   - 样本重复孔与 Blank / Positive Control / Negative Control 排版
   - 超过 96 孔容量时友好报错
+  - Gel Lane Map MVP：Marker / Ladder、Positive Control、Negative Control、样本 lane 自动分配
+  - 支持 expected_size_bp 和 notes 字段
+  - 超过 lane 容量时友好报错
 - 实验记录与 Excel 导出
   - SQLite 本地历史记录
   - 按实验类型筛选历史记录
   - Excel 导出包含 `Experiment_Info`、`Input_Data`、`Calculation_Result`、`Notes`
 
-## v0.3.0-dev 开发说明
+## v0.4.0-dev 开发说明
 
-`v0.3.0-dev` 分支用于开发 Plate / Lane Map 最小可用排版模块。v0.1.0 tag 不移动，仍代表已经完成 macOS 本地源码运行、打包版运行和人工 UI 测试的 MVP 基线。
+`v0.4.0-dev` 分支用于在现有 Plate / Lane Map 页面中补充 Gel Lane Map MVP。v0.1.0 tag 不移动，仍代表已经完成 macOS 本地源码运行、打包版运行和人工 UI 测试的 MVP 基线。
 
-v0.3.0 仅实现基础 96 孔板排版，不做高级拖拽编辑或凝胶图像渲染。Windows 验证仍为 pending。
+v0.4.0-dev 保留基础 96 孔板排版，并新增凝胶电泳 lane 排版。Gel Lane Map 只做 lane 编号、Marker / Ladder、Positive Control、Negative Control、样本编号、expected_size_bp 和 notes，不做凝胶图像渲染、条带检测或分析判读。Windows 验证仍为 pending。
+
+当前项目没有配置 GitHub remote，且暂时不上传 GitHub，因此 GitHub Actions Windows CI 和 Windows artifact 下载暂时无法执行。Windows 真实人工验证也仍为 pending。
 
 ## 安装方法
 
@@ -106,7 +111,7 @@ dist/BioLabMate/BioLabMate
 python -m pytest
 ```
 
-测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、Plate / Lane Map 排版、SQLite 历史记录和 Excel 导出。
+测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、SQLite 历史记录和 Excel 导出。
 
 发布前建议同时运行：
 
@@ -133,7 +138,7 @@ pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data;demo_
 
 Windows 打包与人工 UI 验收仍需在真实 Windows 机器上完成。请按 [docs/windows_validation.md](docs/windows_validation.md) 执行源码启动、`run_windows.bat`、PyInstaller 打包、`dist\BioLabMate\BioLabMate.exe` 启动和人工功能检查。
 
-如果暂时没有 Windows 电脑，可以推送到 GitHub 后运行 `Windows Build` GitHub Actions workflow。该 CI 会在 `windows-latest` 上安装依赖、运行 `pytest`、执行 PyInstaller 打包，并上传名为 `BioLabMate-windows-v0.3.0-dev-ci` 的 artifact。CI 不能替代真实 Windows 桌面人工点击测试，因此 Windows manual UI validation 仍为 pending。
+如果暂时没有 Windows 电脑，可以在项目上传 GitHub 并配置 remote 后运行 `Windows Build` GitHub Actions workflow。该 CI 会在 `windows-latest` 上安装依赖、运行 `pytest`、执行 PyInstaller 打包，并上传 Windows artifact。当前项目暂不上传 GitHub，因此 Windows CI 和 artifact 下载暂时无法执行。CI 不能替代真实 Windows 桌面人工点击测试，因此 Windows manual UI validation 仍为 pending。
 
 ## macOS 打包
 
@@ -178,8 +183,8 @@ pyinstaller --noconfirm packaging/BioLabMate.spec
 
 中文：
 
-> 开发 BioLabMate，本科生物实验计算与记录桌面应用，基于 Python、PySide6、SQLite、pandas、openpyxl 和 matplotlib，实现 C1V1 稀释、CFU/mL、多平板统计、标准曲线回归、PCR master mix 和 96 孔板排版计算、实验历史保存与 Excel 报告导出，并使用 pytest 覆盖核心计算逻辑。
+> 开发 BioLabMate，本科生物实验计算与记录桌面应用，基于 Python、PySide6、SQLite、pandas、openpyxl 和 matplotlib，实现 C1V1 稀释、CFU/mL、多平板统计、标准曲线回归、PCR master mix、96 孔板排版和凝胶电泳 lane map 计算、实验历史保存与 Excel 报告导出，并使用 pytest 覆盖核心计算逻辑。
 
 English:
 
-> Built BioLabMate, a local desktop toolkit for undergraduate biology lab calculation and record keeping. Implemented dilution calculation, CFU/mL analysis, multi-plate statistics, standard curve regression, PCR master mix planning, 96-well plate mapping, SQLite experiment history, and Excel report export using Python, PySide6, pandas, openpyxl, matplotlib, and pytest.
+> Built BioLabMate, a local desktop toolkit for undergraduate biology lab calculation and record keeping. Implemented dilution calculation, CFU/mL analysis, multi-plate statistics, standard curve regression, PCR master mix planning, 96-well plate mapping, gel electrophoresis lane mapping, SQLite experiment history, and Excel report export using Python, PySide6, pandas, openpyxl, matplotlib, and pytest.

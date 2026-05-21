@@ -67,13 +67,26 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 ## Plate / Lane Map Module
 
 1. Open Plate / Lane Map.
-2. Enter sample prefix, sample count, replicate count, and Blank / Positive Control / Negative Control counts.
-3. Generate the plate map.
-4. Confirm the 96-well table fills from A1 across each row.
-5. Confirm the result table shows `well`, `sample_id`, `role`, and `replicate`.
-6. Try a layout that exceeds 96 wells and confirm a friendly error appears.
-7. Save the plate map record to history.
-8. Export the plate map Excel report and confirm the workbook opens.
+2. Select `96-well Plate Map`.
+3. Enter sample prefix, sample count, replicate count, and Blank / Positive Control / Negative Control counts.
+4. Generate the plate map.
+5. Confirm the 96-well table fills from A1 across each row.
+6. Confirm the result table shows `well`, `sample_id`, `role`, and `replicate`.
+7. Try a layout that exceeds 96 wells and confirm a friendly error appears.
+8. Save the plate map record to history.
+9. Export the plate map Excel report and confirm the workbook opens.
+
+## Gel Lane Map Mode
+
+1. Open Plate / Lane Map.
+2. Select `Gel Lane Map`.
+3. Enter lane count, sample prefix, sample count, Marker / Ladder count, Positive Control count, Negative Control count, expected size in bp, and lane notes.
+4. Generate the lane map.
+5. Confirm the lane table fills from lane 1 downward.
+6. Confirm the result table shows `lane`, `sample_id`, `role`, `expected_size_bp`, and `notes`.
+7. Try a layout that exceeds the lane count and confirm a friendly error appears.
+8. Save the gel lane map record to history.
+9. Export the gel lane map Excel report and confirm the workbook opens.
 
 ## History
 

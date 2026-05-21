@@ -11,6 +11,7 @@ BioLabMate is a teaching and portfolio project. These notes describe lightweight
 - Standard curve linear regression, R², and unknown concentration prediction.
 - PCR master mix per-reaction and total volume calculation.
 - Plate / Lane Map 96-well row-major layout calculation.
+- Gel Lane Map lane assignment calculation.
 - Excel export with required sheets.
 
 ## PCR Formula Checks
@@ -46,6 +47,22 @@ Plate / Lane Map boundary conditions:
 - Blank, Positive Control, and Negative Control counts must be non-negative integers.
 - Layouts requiring more than 96 wells are invalid and should show a friendly error.
 
+## Gel Lane Map Checks
+
+- Lane count is the gel capacity, such as 8, 12, or 16 lanes.
+- Fill order is Marker / Ladder, Positive Control, Negative Control, then Sample lanes.
+- Sample IDs are generated from `sample_prefix` and `sample_count`.
+- Output rows include `lane`, `sample_id`, `role`, `expected_size_bp`, and `notes`.
+- `expected_size_bp` is optional, but when provided it must be a positive integer.
+
+Gel Lane Map boundary conditions:
+
+- Lane count must be a positive integer.
+- Sample prefix is required.
+- Sample count must be a positive integer.
+- Marker / Ladder, Positive Control, and Negative Control counts must be non-negative integers.
+- Layouts requiring more lanes than the selected lane count are invalid and should show a friendly error.
+
 ## Manual Checks
 
 1. Run `pytest` and confirm all unit tests pass.
@@ -61,6 +78,7 @@ Plate / Lane Map boundary conditions:
 7. Save at least one record from each module and confirm it appears in History.
 8. In the PCR module, confirm negative water volume is rejected.
 9. In the Plate / Lane Map module, confirm layouts exceeding 96 wells are rejected.
+10. In Gel Lane Map mode, confirm layouts exceeding the selected lane count are rejected.
 
 ## Important Boundary
 

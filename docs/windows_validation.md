@@ -119,10 +119,12 @@ dist\BioLabMate\BioLabMate.exe
 If successful, GitHub Actions uploads the one-dir package as an artifact named:
 
 ```text
-BioLabMate-windows-v0.3.0-dev-ci
+BioLabMate-windows-v0.4.0-dev-ci
 ```
 
 CI can verify Windows dependency installation, automated tests, PyInstaller packaging, expected output paths, and bundled files. CI cannot replace real manual UI clicking, chart rendering inspection, Excel export inspection, or Windows Defender/SmartScreen behavior checks on a real Windows desktop. Windows manual UI validation remains pending until completed on a real Windows machine.
+
+Current local status: this project has no GitHub remote and is not being uploaded to GitHub yet, so Windows CI and artifact download cannot be run from the current local-only workflow.
 
 ## Manual Test Checklist
 
@@ -134,6 +136,7 @@ Complete these checks from the source app and repeat the key checks from the pac
 - [ ] 标准曲线: import the simulated demo CSV, run regression, generate the chart, and export results.
 - [ ] PCR Master Mix: import the simulated demo CSV, calculate per-reaction and total volumes, and confirm negative water volume shows a friendly error.
 - [ ] Plate / Lane Map: generate a 96-well layout, confirm row-major well assignment, and confirm over-capacity layouts show a friendly error.
+- [ ] Gel Lane Map mode: generate a lane layout, confirm Marker / Ladder and controls are assigned, and confirm over-capacity layouts show a friendly error.
 - [ ] Save one experiment record to history.
 - [ ] Open the history page and confirm the saved record appears.
 - [ ] Select the saved record and confirm input/result details are visible.
@@ -203,4 +206,4 @@ Windows validation is complete when:
 - `run_windows.bat` opens the UI.
 - `pyinstaller --noconfirm packaging\BioLabMate.spec` succeeds.
 - `dist\BioLabMate\BioLabMate.exe` opens the UI.
-- Manual checks for dilution, CFU demo, standard curve demo, PCR demo, Plate / Lane Map generation, history save, and history Excel re-export pass.
+- Manual checks for dilution, CFU demo, standard curve demo, PCR demo, Plate / Lane Map generation, Gel Lane Map generation, history save, and history Excel re-export pass.

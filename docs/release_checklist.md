@@ -1,6 +1,6 @@
-# BioLabMate v0.3.0-dev Release Candidate Checklist
+# BioLabMate v0.4.0-dev Development Checklist
 
-Use this checklist before treating v0.3.0-dev as a local release candidate. All demo data used during this checklist must remain simulated.
+Use this checklist while developing and checking v0.4.0-dev. All demo data used during this checklist must remain simulated.
 
 ## Current Verification Environment
 
@@ -63,11 +63,18 @@ Use this checklist before treating v0.3.0-dev as a local release candidate. All 
 ## Plate / Lane Map
 
 - [x] Open Plate / Lane Map on macOS local source UI.
+- [x] Confirm the mode switch contains `96-well Plate Map` and `Gel Lane Map`.
 - [x] Run the default plate map generation.
 - [x] Confirm a 96-well table and result table are shown.
 - [x] Try a layout over 96 wells and confirm a friendly validation message appears.
 - [x] Save a plate map to history.
 - [x] Export a plate map Excel report.
+- [x] Switch to Gel Lane Map mode.
+- [x] Run the default gel lane map generation.
+- [x] Confirm lane results show `lane`, `sample_id`, `role`, `expected_size_bp`, and `notes`.
+- [x] Try a layout over the lane capacity and confirm a friendly validation message appears.
+- [x] Save a gel lane map to history.
+- [x] Export a gel lane map Excel report.
 
 ## History And Traceability
 
@@ -76,6 +83,7 @@ Use this checklist before treating v0.3.0-dev as a local release candidate. All 
 - [ ] Save one standard curve calculation to history.
 - [ ] Save one PCR calculation to history.
 - [x] Save one Plate / Lane Map record to history.
+- [x] Save one Gel Lane Map record to history.
 - [ ] Open the history page and filter by experiment type.
 - [ ] Select each saved record and confirm full input data, calculation result, notes, and chart/attachment path appear in the detail panel.
 - [ ] Use "从历史重新导出 Excel" and confirm the generated workbook opens.
@@ -95,7 +103,8 @@ Use this checklist before treating v0.3.0-dev as a local release candidate. All 
 
 - [ ] Build on a real Windows machine with Python 3.11 or 3.12. Pending verification.
 - [ ] Follow `docs/windows_validation.md` as the Windows validation procedure.
-- [ ] If no Windows machine is available, run the GitHub Actions `Windows Build` workflow and download the artifact named in `.github/workflows/windows-build.yml` as a CI-built package.
+- [ ] If no Windows machine is available and the project has been uploaded to GitHub, run the GitHub Actions `Windows Build` workflow and download the artifact named in `.github/workflows/windows-build.yml` as a CI-built package.
+- [ ] Current local status: Windows CI and artifact download are pending because this project has no GitHub remote and is not being uploaded yet.
 - [ ] Run `pyinstaller --noconfirm packaging\BioLabMate.spec`.
 - [ ] Open the generated `BioLabMate.exe`.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.
@@ -106,4 +115,5 @@ Use this checklist before treating v0.3.0-dev as a local release candidate. All 
 - [ ] Confirm no real experimental data is packaged.
 - [ ] Confirm `.venv`, `__pycache__`, `.pytest_cache`, `build`, and `dist` are not included in version control.
 - [ ] Confirm README, packaging notes, and this checklist match the final release commands.
-- [ ] Review `docs/release_notes_v0.3.0-dev.md`.
+- [ ] Review `docs/roadmap_v0.4.0.md`.
+- [ ] Write v0.4.0-dev release notes before promoting this branch to a release candidate.

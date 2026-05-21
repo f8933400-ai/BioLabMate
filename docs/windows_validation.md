@@ -192,7 +192,7 @@ The packaged app must include simulated demo CSV files. After building, confirm 
 dist\BioLabMate\_internal\demo_data
 ```
 
-Then verify CFU and standard curve demo CSV imports from inside the packaged app.
+Then verify CFU, standard curve, and PCR demo CSV imports from inside the packaged app.
 
 ## Completion Criteria
 
@@ -203,4 +203,4 @@ Windows validation is complete when:
 - `run_windows.bat` opens the UI.
 - `pyinstaller --noconfirm packaging\BioLabMate.spec` succeeds.
 - `dist\BioLabMate\BioLabMate.exe` opens the UI.
-- Manual checks for dilution, CFU demo, standard curve demo, history save, and history Excel re-export pass.
+- Manual checks for dilution, CFU demo, standard curve demo, PCR demo, Plate / Lane Map generation, history save, and history Excel re-export pass.

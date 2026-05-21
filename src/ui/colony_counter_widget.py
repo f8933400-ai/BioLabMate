@@ -68,9 +68,9 @@ class ColonyCounterWidget(QWidget):
 
         layout.addWidget(self._build_metadata_group())
 
-        top = QHBoxLayout()
+        top = QVBoxLayout()
         top.addWidget(self._build_input_group())
-        top.addWidget(self._build_preview_group(), stretch=1)
+        top.addWidget(self._build_preview_group())
         layout.addLayout(top, stretch=2)
 
         layout.addWidget(self._build_result_group(), stretch=1)
@@ -119,10 +119,13 @@ class ColonyCounterWidget(QWidget):
         choose_button.clicked.connect(self.choose_image)
         form.addRow(choose_button)
 
-        self.quick_status = QLabel("等待导入图片")
+        self.quick_status = QLabel("等待导入：选择图片后会自动计数并计算 CFU/mL")
         self.quick_status.setWordWrap(True)
-        self.quick_status.setStyleSheet("font-weight: 600; color: #0f766e;")
-        form.addRow("当前状态", self.quick_status)
+        self.quick_status.setMinimumHeight(52)
+        self.quick_status.setStyleSheet(
+            "font-weight: 600; color: #0f766e; background: #eef8f5; border-radius: 5px; padding: 6px;"
+        )
+        form.addRow(self.quick_status)
 
         self.selected_count_source = QComboBox()
         self.selected_count_source.addItems(["corrected_count", "auto_count"])
@@ -358,9 +361,10 @@ class ColonyCounterWidget(QWidget):
             if self.cfu_result:
                 self.quick_status.setText(
                     "已完成："
-                    f"校正计数 {self.cfu_result['corrected_count']}，"
-                    f"CFU/mL {float(self.cfu_result['cfu_ml']):.3g}，"
-                    f"图像质量 {self.detection_result.image_quality_flag}"
+                    f"auto_count={self.cfu_result['auto_count']} | "
+                    f"corrected_count={self.cfu_result['corrected_count']} | "
+                    f"CFU/mL={float(self.cfu_result['cfu_ml']):.3g} | "
+                    f"image_quality_flag={self.detection_result.image_quality_flag}"
                 )
             else:
                 self.quick_status.setText(

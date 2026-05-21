@@ -30,7 +30,7 @@ def test_colony_counter_defaults_to_student_friendly_quick_tab(tmp_path, monkeyp
     assert widget.input_tabs.currentIndex() == 0
     assert widget.input_tabs.tabText(0) == "快速计数"
     assert widget.input_tabs.tabText(1) == "高级设置"
-    assert widget.quick_status.text() == "等待导入图片"
+    assert widget.quick_status.text() == "等待导入：选择图片后会自动计数并计算 CFU/mL"
 
 
 def test_colony_counter_quick_flow_updates_count_summary(tmp_path, monkeypatch):
@@ -45,4 +45,7 @@ def test_colony_counter_quick_flow_updates_count_summary(tmp_path, monkeypatch):
     assert widget.detection_result.auto_count == 3
     assert widget.cfu_result["corrected_count"] == 3
     assert "已完成" in widget.quick_status.text()
+    assert "auto_count=3" in widget.quick_status.text()
+    assert "corrected_count=3" in widget.quick_status.text()
     assert "CFU/mL" in widget.quick_status.text()
+    assert "image_quality_flag" in widget.quick_status.text()

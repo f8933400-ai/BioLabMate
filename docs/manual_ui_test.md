@@ -95,17 +95,17 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 1. Open Colony Counter.
 2. Confirm the default tab is `快速计数`.
 3. Choose `demo_data/colony_counter_demo.png` with `导入图片并计数`.
-4. Confirm the app automatically runs colony detection and updates the quick status summary.
+4. Confirm the app automatically runs colony detection and updates the quick status summary with `auto_count`, `corrected_count`, `CFU/mL`, and `image_quality_flag`.
 5. Fill or review `sample_id`, dilution factor, plated volume, medium, incubation time, and notes.
-6. Confirm the original image, mask preview, and overlay annotation image are visible.
-7. Confirm the colony table shows `colony_id`, centroid, area, diameter, and circularity.
-8. Open the `高级设置` tab.
-9. Confirm threshold, polarity, blur, area, circularity, watershed, removed colony IDs, and manual added count are available there.
-10. Enter removed colony IDs such as `1,4,8` and a manual added count.
-11. Calculate corrected count and CFU/mL.
-12. Confirm low count or TNTC/crowded warnings appear when count is outside 30-300.
-13. Confirm artifact or glare warnings are reviewed manually; the app must not claim to recover blocked colonies.
-14. Save the Colony Counter record to history.
+6. Without opening `高级设置`, save the Colony Counter record to history and export the Excel report.
+7. Confirm the original image, mask preview, and overlay annotation image are visible after scrolling when needed in a 900 x 600 window.
+8. Confirm the colony table shows `colony_id`, centroid, area, diameter, and circularity.
+9. Open the `高级设置` tab.
+10. Confirm threshold, polarity, blur, area, circularity, watershed, removed colony IDs, and manual added count are available there.
+11. Enter removed colony IDs such as `1,4,8` and a manual added count.
+12. Calculate corrected count and CFU/mL.
+13. Confirm low count or TNTC/crowded warnings appear when count is outside 30-300.
+14. Confirm artifact or glare warnings are reviewed manually; the app must not claim to recover blocked colonies.
 15. Export the Colony Counter Excel report and confirm it contains `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes`.
 16. Confirm the user-facing interpretation remains clear: Colony Counter is traditional image processing plus manual correction, does not use AI models, and the demo image is synthetic data.
 17. Confirm reflective glare, droplets, low contrast, crowded plates, and touching colonies are treated as manual-review conditions.
@@ -123,3 +123,14 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 
 1. Close the BioLabMate window.
 2. Confirm the terminal or command window returns without an error traceback.
+
+## v0.6.0-dev Student-View Conclusion
+
+- Date checked: 2026-05-21
+- macOS source UI at 900 x 600: passed.
+- Colony Counter default entry: passed. A student can start with `导入图片并计数` and see the key count summary without opening advanced settings.
+- Colony Counter demo image: passed. The quick summary shows `auto_count=8`, `corrected_count=8`, `CFU/mL=8e+04`, and `image_quality_flag=Good`.
+- Basic Colony Counter record without advanced settings: passed. Save history and Excel export both work from the quick flow.
+- Advanced settings: passed. Threshold, area filters, watershed, removed colony IDs, and manual added count remain available in the secondary tab.
+- History traceability: passed. The saved Colony Counter record can be filtered, inspected, and re-exported.
+- Windows validation: pending. This checklist does not claim Windows has been verified.

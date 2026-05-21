@@ -6,10 +6,15 @@ Run from the project root:
     pyinstaller --noconfirm packaging/BioLabMate.spec
 """
 
+import os
 from pathlib import Path
 
 
 project_root = Path(SPECPATH).resolve().parent
+matplotlib_cache_dir = project_root / "build" / "matplotlib-cache"
+matplotlib_cache_dir.mkdir(parents=True, exist_ok=True)
+os.environ.setdefault("MPLCONFIGDIR", str(matplotlib_cache_dir))
+
 datas = [(str(project_root / "demo_data"), "demo_data")]
 hiddenimports = ["matplotlib.backends.backend_agg"]
 

@@ -103,6 +103,8 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 10. Confirm artifact or glare warnings are reviewed manually; the app must not claim to recover blocked colonies.
 11. Save the Colony Counter record to history.
 12. Export the Colony Counter Excel report and confirm it contains `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes`.
+13. Confirm the user-facing interpretation remains clear: Colony Counter is traditional image processing plus manual correction, does not use AI models, and the demo image is synthetic data.
+14. Confirm reflective glare, droplets, low contrast, crowded plates, and touching colonies are treated as manual-review conditions.
 
 ## History
 

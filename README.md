@@ -34,6 +34,8 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
   - 超过 lane 容量时友好报错
 - Colony Counter（v0.6.0-dev）
   - JPG/PNG 菌落图片辅助计数
+  - 默认快速计数入口：导入图片后自动识别并更新计数/CFU 摘要
+  - 高级图像处理参数和人工校正放在二级设置页
   - grayscale、blur、Otsu/adaptive/manual threshold、polarity、connected components/regionprops
   - min_area、max_area、min_circularity 过滤和可选 watershed
   - glare/artifact 面积比例与图像质量 warning

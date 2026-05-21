@@ -93,19 +93,22 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 ## Colony Counter Module
 
 1. Open Colony Counter.
-2. Choose `demo_data/colony_counter_demo.png`.
-3. Fill `sample_id`, dilution factor, plated volume, medium, incubation time, and notes.
-4. Run colony detection.
-5. Confirm the original image, mask preview, and overlay annotation image are visible.
-6. Confirm the colony table shows `colony_id`, centroid, area, diameter, and circularity.
-7. Enter removed colony IDs such as `1,4,8` and a manual added count.
-8. Calculate corrected count and CFU/mL.
-9. Confirm low count or TNTC/crowded warnings appear when count is outside 30-300.
-10. Confirm artifact or glare warnings are reviewed manually; the app must not claim to recover blocked colonies.
-11. Save the Colony Counter record to history.
-12. Export the Colony Counter Excel report and confirm it contains `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes`.
-13. Confirm the user-facing interpretation remains clear: Colony Counter is traditional image processing plus manual correction, does not use AI models, and the demo image is synthetic data.
-14. Confirm reflective glare, droplets, low contrast, crowded plates, and touching colonies are treated as manual-review conditions.
+2. Confirm the default tab is `快速计数`.
+3. Choose `demo_data/colony_counter_demo.png` with `导入图片并计数`.
+4. Confirm the app automatically runs colony detection and updates the quick status summary.
+5. Fill or review `sample_id`, dilution factor, plated volume, medium, incubation time, and notes.
+6. Confirm the original image, mask preview, and overlay annotation image are visible.
+7. Confirm the colony table shows `colony_id`, centroid, area, diameter, and circularity.
+8. Open the `高级设置` tab.
+9. Confirm threshold, polarity, blur, area, circularity, watershed, removed colony IDs, and manual added count are available there.
+10. Enter removed colony IDs such as `1,4,8` and a manual added count.
+11. Calculate corrected count and CFU/mL.
+12. Confirm low count or TNTC/crowded warnings appear when count is outside 30-300.
+13. Confirm artifact or glare warnings are reviewed manually; the app must not claim to recover blocked colonies.
+14. Save the Colony Counter record to history.
+15. Export the Colony Counter Excel report and confirm it contains `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes`.
+16. Confirm the user-facing interpretation remains clear: Colony Counter is traditional image processing plus manual correction, does not use AI models, and the demo image is synthetic data.
+17. Confirm reflective glare, droplets, low contrast, crowded plates, and touching colonies are treated as manual-review conditions.
 
 ## History
 

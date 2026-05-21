@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QMessageBox,
     QPushButton,
+    QTabWidget,
     QTableWidget,
     QTableWidgetItem,
     QTextEdit,
@@ -103,11 +104,53 @@ class ColonyCounterWidget(QWidget):
         return group
 
     def _build_input_group(self) -> QGroupBox:
-        group = QGroupBox("图像处理与计数参数")
-        form = QFormLayout(group)
-        choose_button = QPushButton("选择 JPG/PNG")
+        group = QGroupBox("计数控制")
+        layout = QVBoxLayout(group)
+        self.input_tabs = QTabWidget()
+        self.input_tabs.addTab(self._build_quick_count_tab(), "快速计数")
+        self.input_tabs.addTab(self._build_advanced_settings_tab(), "高级设置")
+        layout.addWidget(self.input_tabs)
+        return group
+
+    def _build_quick_count_tab(self) -> QWidget:
+        tab = QWidget()
+        form = QFormLayout(tab)
+        choose_button = QPushButton("导入图片并计数")
         choose_button.clicked.connect(self.choose_image)
         form.addRow(choose_button)
+
+        self.quick_status = QLabel("等待导入图片")
+        self.quick_status.setWordWrap(True)
+        self.quick_status.setStyleSheet("font-weight: 600; color: #0f766e;")
+        form.addRow("当前状态", self.quick_status)
+
+        self.selected_count_source = QComboBox()
+        self.selected_count_source.addItems(["corrected_count", "auto_count"])
+        self.dilution_factor = QLineEdit("1000")
+        self.plated_volume_ml = QLineEdit("0.1")
+        form.addRow("CFU 使用计数", self.selected_count_source)
+        form.addRow("稀释倍数", self.dilution_factor)
+        form.addRow("涂布体积 mL", self.plated_volume_ml)
+
+        buttons = QHBoxLayout()
+        detect_button = QPushButton("重新计数")
+        detect_button.clicked.connect(self.detect)
+        cfu_button = QPushButton("刷新 CFU")
+        cfu_button.clicked.connect(self.calculate_counts)
+        save_button = QPushButton("保存历史")
+        save_button.clicked.connect(self.save_record)
+        export_button = QPushButton("导出 Excel")
+        export_button.clicked.connect(self.export_excel)
+        buttons.addWidget(detect_button)
+        buttons.addWidget(cfu_button)
+        buttons.addWidget(save_button)
+        buttons.addWidget(export_button)
+        form.addRow(buttons)
+        return tab
+
+    def _build_advanced_settings_tab(self) -> QWidget:
+        tab = QWidget()
+        form = QFormLayout(tab)
 
         self.threshold_method = QComboBox()
         self.threshold_method.addItems(["otsu", "adaptive", "manual"])
@@ -131,31 +174,18 @@ class ColonyCounterWidget(QWidget):
 
         self.removed_ids = QLineEdit("")
         self.manual_added_count = QLineEdit("0")
-        self.selected_count_source = QComboBox()
-        self.selected_count_source.addItems(["corrected_count", "auto_count"])
-        self.dilution_factor = QLineEdit("1000")
-        self.plated_volume_ml = QLineEdit("0.1")
         form.addRow("删除 colony_id", self.removed_ids)
         form.addRow("人工新增数量", self.manual_added_count)
-        form.addRow("CFU 使用计数", self.selected_count_source)
-        form.addRow("稀释倍数", self.dilution_factor)
-        form.addRow("涂布体积 mL", self.plated_volume_ml)
 
         buttons = QHBoxLayout()
-        detect_button = QPushButton("检测菌落")
+        detect_button = QPushButton("用高级参数重新计数")
         detect_button.clicked.connect(self.detect)
-        cfu_button = QPushButton("计算校正与 CFU")
+        cfu_button = QPushButton("应用人工校正")
         cfu_button.clicked.connect(self.calculate_counts)
-        save_button = QPushButton("保存到历史")
-        save_button.clicked.connect(self.save_record)
-        export_button = QPushButton("导出 Excel")
-        export_button.clicked.connect(self.export_excel)
         buttons.addWidget(detect_button)
         buttons.addWidget(cfu_button)
-        buttons.addWidget(save_button)
-        buttons.addWidget(export_button)
         form.addRow(buttons)
-        return group
+        return tab
 
     def _build_preview_group(self) -> QGroupBox:
         group = QGroupBox("图像预览")
@@ -211,6 +241,7 @@ class ColonyCounterWidget(QWidget):
             self._show_error(str(exc))
             return
         self.set_image_array(image, path)
+        self.detect()
 
     def _settings(self) -> DetectionSettings:
         try:
@@ -298,6 +329,8 @@ class ColonyCounterWidget(QWidget):
     def _update_summary(self) -> None:
         if self.detection_result is None:
             self.result_box.clear()
+            if hasattr(self, "quick_status"):
+                self.quick_status.setText("等待导入图片")
             return
         lines = [
             f"auto_count: {self.detection_result.auto_count}",
@@ -321,6 +354,19 @@ class ColonyCounterWidget(QWidget):
         if self.detection_result.warnings:
             lines.append("image warnings: " + "; ".join(self.detection_result.warnings))
         self.result_box.setPlainText("\n".join(lines))
+        if hasattr(self, "quick_status"):
+            if self.cfu_result:
+                self.quick_status.setText(
+                    "已完成："
+                    f"校正计数 {self.cfu_result['corrected_count']}，"
+                    f"CFU/mL {float(self.cfu_result['cfu_ml']):.3g}，"
+                    f"图像质量 {self.detection_result.image_quality_flag}"
+                )
+            else:
+                self.quick_status.setText(
+                    f"已完成自动计数：{self.detection_result.auto_count}，"
+                    f"图像质量 {self.detection_result.image_quality_flag}"
+                )
 
     def _experiment_info(self) -> dict[str, object]:
         return {

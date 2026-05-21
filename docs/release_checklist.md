@@ -107,6 +107,9 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Confirm low-count and TNTC/crowded warnings are tested.
 - [x] Confirm glare/artifact area quality flag is tested.
 - [x] Confirm `demo_data/colony_counter_demo.png` is simulated and detectable.
+- [x] Confirm Colony Counter defaults to the `快速计数` tab.
+- [x] Confirm importing an image in quick mode automatically updates the count and CFU summary.
+- [x] Confirm threshold, area, circularity, watershed, and manual correction controls are available in the secondary `高级设置` tab.
 - [x] Run `demo_data/colony_counter_demo.png` release-candidate smoke flow and confirm auto count is 8.
 - [x] Confirm `demo_data/colony_counter_demo.png` quality flag is `Good`.
 - [x] Apply manual correction and confirm corrected count and CFU/mL.

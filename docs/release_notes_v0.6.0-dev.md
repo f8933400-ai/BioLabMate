@@ -27,6 +27,8 @@ v0.6.0-dev adds Colony Counter, an assisted colony image counting MVP. It uses t
 
 - The main window is resizable down to `900 x 600`.
 - Module pages are wrapped in scrollable containers so large pages such as Colony Counter no longer force an oversized minimum window.
+- Colony Counter now defaults to a student-friendly `快速计数` tab where importing a JPG/PNG immediately runs detection and CFU calculation.
+- Colony Counter advanced image-processing parameters and manual correction controls now live under a secondary `高级设置` tab.
 
 ## What This Is Not
 
@@ -55,6 +57,7 @@ The Colony Counter MVP detects glare-like artifacts with an HSV high-value low-s
 - MainWindow smoke test confirms 8 pages and includes `Colony Counter`.
 - `demo_data/colony_counter_demo.png` loads in the Colony Counter workflow.
 - Demo image detection returns auto count 8 with image quality flag `Good`.
+- Colony Counter quick-flow UI smoke test confirms the default `快速计数` tab and automatic count summary.
 - Manual correction, CFU/mL calculation, history save, Colony Counter Excel export, and history re-export pass in local smoke tests.
 - MainWindow resize smoke test passes at `900 x 600`.
 - macOS one-dir package starts in an offscreen smoke test.

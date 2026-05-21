@@ -85,6 +85,9 @@ Use this checklist before treating v0.3.0-dev as a local release candidate. All 
 - [x] Build one-dir package on macOS with `pyinstaller --noconfirm packaging/BioLabMate.spec`.
 - [x] Open `dist/BioLabMate/BioLabMate`.
 - [x] Confirm the packaged one-dir executable starts the desktop UI.
+- [x] Confirm `dist/BioLabMate/BioLabMate` exists and is executable.
+- [x] Confirm `dist/BioLabMate/_internal/demo_data` contains `cfu_demo.csv`, `standard_curve_demo.csv`, and `pcr_demo.csv`.
+- [x] Run an offscreen smoke test for `dist/BioLabMate/BioLabMate`.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.
 - [ ] Confirm the SQLite database is created under `~/Library/Application Support/BioLabMate`.
 

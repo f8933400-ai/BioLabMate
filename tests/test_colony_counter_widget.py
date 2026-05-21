@@ -4,8 +4,10 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import cv2
 import numpy as np
+import pytest
 from PySide6.QtWidgets import QApplication
 
+from src.calculations.colony_counter import ColonyCounterError
 from src.database import DatabaseManager
 from src.ui.colony_counter_widget import ColonyCounterWidget
 
@@ -72,3 +74,13 @@ def test_colony_counter_quick_status_switches_between_chinese_and_english(tmp_pa
     assert widget.input_tabs.tabText(0) == "快速计数"
     assert "已完成：" in widget.quick_status.text()
     assert "auto_count=3" in widget.quick_status.text()
+
+
+def test_colony_counter_invalid_settings_message_is_localized(tmp_path, monkeypatch):
+    monkeypatch.setenv("BIOLABMATE_DATA_DIR", str(tmp_path))
+    _app()
+    widget = ColonyCounterWidget(DatabaseManager(), language="en")
+    widget.manual_threshold.setText("not-a-number")
+
+    with pytest.raises(ColonyCounterError, match="Image-processing parameters"):
+        widget._settings()

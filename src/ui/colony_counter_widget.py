@@ -315,7 +315,7 @@ class ColonyCounterWidget(QWidget):
                 use_watershed=self.use_watershed.isChecked(),
             )
         except ValueError as exc:
-            raise ColonyCounterError("图像处理参数需要填写有效数字。") from exc
+            raise ColonyCounterError(tr("colony.error.invalid_settings", self.language)) from exc
 
     def detect(self) -> None:
         if self.image_array is None:
@@ -334,7 +334,7 @@ class ColonyCounterWidget(QWidget):
     def calculate_counts(self, show_errors: bool = True) -> None:
         if self.detection_result is None:
             if show_errors:
-                self._show_error("请先检测菌落。")
+                self._show_error(tr("colony.error.detect_before_count", self.language))
             return
         try:
             self.manual_result = apply_manual_correction(
@@ -418,10 +418,10 @@ class ColonyCounterWidget(QWidget):
                 self.quick_status.setText(
                     tr("colony.quick_status.done", self.language)
                     + (
-                    f"auto_count={self.cfu_result['auto_count']} | "
-                    f"corrected_count={self.cfu_result['corrected_count']} | "
-                    f"CFU/mL={float(self.cfu_result['cfu_ml']):.3g} | "
-                    f"image_quality_flag={self.detection_result.image_quality_flag}"
+                        f"auto_count={self.cfu_result['auto_count']} | "
+                        f"corrected_count={self.cfu_result['corrected_count']} | "
+                        f"CFU/mL={float(self.cfu_result['cfu_ml']):.3g} | "
+                        f"image_quality_flag={self.detection_result.image_quality_flag}"
                     )
                 )
             else:
@@ -509,7 +509,12 @@ class ColonyCounterWidget(QWidget):
         if not self.cfu_result:
             return
         default_name = timestamp_for_filename(self.experiment_name.text()) + "_colony_counter.xlsx"
-        path, _ = QFileDialog.getSaveFileName(self, "导出 Excel", default_name, "Excel Workbook (*.xlsx)")
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("colony.export_dialog_title", self.language),
+            default_name,
+            "Excel Workbook (*.xlsx)",
+        )
         if not path:
             return
         try:

@@ -86,7 +86,7 @@ pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data:demo_
 也可以从项目根目录使用 one-dir spec：
 
 ```bash
-pyinstaller packaging/BioLabMate.spec
+pyinstaller --noconfirm packaging/BioLabMate.spec
 ```
 
 ## Demo 数据说明

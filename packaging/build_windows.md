@@ -36,7 +36,7 @@ The generated executable will be under `dist\BioLabMate\`.
 Alternative one-dir build:
 
 ```powershell
-pyinstaller packaging\BioLabMate.spec
+pyinstaller --noconfirm packaging\BioLabMate.spec
 ```
 
 ## Notes

@@ -17,7 +17,7 @@ pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data:demo_
 One-dir spec from project root:
 
 ```bash
-pyinstaller packaging/BioLabMate.spec
+pyinstaller --noconfirm packaging/BioLabMate.spec
 ```
 
 ## Resource Paths

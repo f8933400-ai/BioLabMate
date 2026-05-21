@@ -3,7 +3,7 @@
 
 Run from the project root:
 
-    pyinstaller packaging/BioLabMate.spec
+    pyinstaller --noconfirm packaging/BioLabMate.spec
 """
 
 from pathlib import Path

@@ -36,7 +36,7 @@ The generated app bundle will be under `dist/BioLabMate.app`.
 Alternative one-dir build:
 
 ```bash
-pyinstaller packaging/BioLabMate.spec
+pyinstaller --noconfirm packaging/BioLabMate.spec
 ```
 
 ## Notes

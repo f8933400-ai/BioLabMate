@@ -75,7 +75,7 @@ Verified local environment:
 - Windows CI is pending because the project currently has no GitHub remote and is not being uploaded to GitHub.
 - Windows real-machine manual UI validation remains pending.
 - Public distribution should still be re-tested on Python 3.11 or 3.12.
-- macOS visible manual UI acceptance is still required before treating v0.6.0-dev as a completed release candidate.
+- macOS visible manual UI acceptance passed on 2026-05-21 for the local source workflow and student-view Colony Counter flow.
 
 ## Boundary Statement
 

@@ -2,7 +2,7 @@
 
 BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于辅助常见湿实验计算、数据整理、实验记录保存和 Excel 报告导出。项目仅用于学习、作品集展示和本科实验数据练习，不替代正式实验室 SOP、GMP 系统、LIMS 系统或授权实验复核。
 
-当前开发版本：v0.6.0-dev。稳定基线版本：v0.1.0 MVP。
+当前开发版本：v0.7.0-dev。上一阶段本地展示版：v0.6.0-dev。稳定基线版本：v0.1.0 MVP。
 
 ## 功能列表
 
@@ -55,6 +55,10 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
 Colony Counter 第一版只使用传统图像处理和人工校正，不训练模型，也不引入本地 AI 小模型。它支持伪影提示，但不会尝试恢复被反光、水珠或遮挡影响的菌落；最终计数必须人工复核。Windows 验证仍为 pending。
 
 当前项目没有配置 GitHub remote，且暂时不上传 GitHub，因此 GitHub Actions Windows CI 和 Windows artifact 下载暂时无法执行。Windows 真实人工验证也仍为 pending。
+
+## v0.7.0-dev 规划
+
+`v0.7.0-dev` 进入双语界面开发阶段，目标是在不改变核心计算逻辑的前提下增加中文/English 语言选项。优先支持导航、页面标题、按钮、表单标签、结果摘要、错误提示、About 页面和导出说明的双语切换。详细计划见 `docs/roadmap_v0.7.0.md`。
 
 ## 安装方法
 
@@ -116,7 +120,7 @@ dist/BioLabMate/BioLabMate
 
 如果生成的是 `.app`，也可以双击 `dist/BioLabMate.app`。人工测试步骤见 `docs/manual_ui_test.md`。
 
-注意：当前 `dist/BioLabMate/BioLabMate` 已在 v0.6.0-dev 本地重建并通过启动烟测；如果之后继续修改源码，演示前需要重新运行 PyInstaller 打包。
+注意：如果之后继续修改源码，演示前需要重新运行 PyInstaller 打包，确保 `dist/BioLabMate/BioLabMate` 与源码一致。
 
 ## 测试方法
 

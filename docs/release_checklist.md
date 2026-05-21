@@ -16,12 +16,13 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Run `python -m pytest` and confirm all tests pass.
 - [x] Run `python -m compileall src app.py` and confirm compilation passes.
 - [x] Run MainWindow smoke test and confirm 8 pages are present.
+- [ ] Complete visible macOS manual UI acceptance before treating this branch as a completed release candidate.
 - [ ] Re-test on a clean Python 3.11 or 3.12 environment before public distribution.
 
 ## Launch App
 
 - [x] Start the app from source with `python app.py` / `.venv/bin/python app.py` on macOS.
-- [x] macOS local manual UI test passed.
+- [x] macOS local source launch and non-interactive smoke checks passed.
 - [x] Confirm the main window title shows `BioLabMate`.
 - [x] Confirm the left navigation contains dilution, CFU, standard curve, PCR Master Mix, Plate / Lane Map, Colony Counter, history, and About.
 - [x] Confirm the About page states the learning/portfolio boundary and simulated demo data disclaimer.

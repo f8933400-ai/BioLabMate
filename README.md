@@ -114,7 +114,7 @@ dist/BioLabMate/BioLabMate
 
 如果生成的是 `.app`，也可以双击 `dist/BioLabMate.app`。人工测试步骤见 `docs/manual_ui_test.md`。
 
-注意：当前 `dist/` 如果存在，可能是旧版本构建产物。演示 v0.6.0-dev 前需要重新运行 PyInstaller 打包。
+注意：当前 `dist/BioLabMate/BioLabMate` 已在 v0.6.0-dev 本地重建并通过启动烟测；如果之后继续修改源码，演示前需要重新运行 PyInstaller 打包。
 
 ## 测试方法
 

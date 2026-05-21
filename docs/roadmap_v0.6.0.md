@@ -67,7 +67,7 @@ v0.6.0-dev adds a Colony Counter MVP for assisted colony image counting. The fir
 ## Platform Status
 
 - macOS local source validation remains the current verified path.
-- Existing `dist/` output is stale until PyInstaller is rerun after v0.6.0-dev changes.
+- `dist/BioLabMate/BioLabMate` has been rebuilt after the v0.6.0-dev Colony Counter changes and starts in an offscreen smoke test.
 - Windows CI is pending because the project currently has no GitHub remote and is not being uploaded to GitHub.
 - Windows real-machine manual UI validation remains pending and must not be claimed as complete.
 

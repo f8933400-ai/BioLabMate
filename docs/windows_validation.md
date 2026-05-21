@@ -57,6 +57,7 @@ Confirm that the desktop window opens and shows:
   - 标准曲线
   - PCR Master Mix
   - Plate / Lane Map
+  - Colony Counter
   - 实验历史
   - About
 

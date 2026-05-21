@@ -56,6 +56,7 @@ Confirm that the desktop window opens and shows:
   - 微生物 CFU
   - 标准曲线
   - PCR Master Mix
+  - Plate / Lane Map
   - 实验历史
   - About
 
@@ -118,7 +119,7 @@ dist\BioLabMate\BioLabMate.exe
 If successful, GitHub Actions uploads the one-dir package as an artifact named:
 
 ```text
-BioLabMate-windows-v0.2.0-dev-ci
+BioLabMate-windows-v0.3.0-dev-ci
 ```
 
 CI can verify Windows dependency installation, automated tests, PyInstaller packaging, expected output paths, and bundled files. CI cannot replace real manual UI clicking, chart rendering inspection, Excel export inspection, or Windows Defender/SmartScreen behavior checks on a real Windows desktop. Windows manual UI validation remains pending until completed on a real Windows machine.
@@ -132,6 +133,7 @@ Complete these checks from the source app and repeat the key checks from the pac
 - [ ] 微生物 CFU: import the simulated demo CSV, calculate CFU/mL, and export results.
 - [ ] 标准曲线: import the simulated demo CSV, run regression, generate the chart, and export results.
 - [ ] PCR Master Mix: import the simulated demo CSV, calculate per-reaction and total volumes, and confirm negative water volume shows a friendly error.
+- [ ] Plate / Lane Map: generate a 96-well layout, confirm row-major well assignment, and confirm over-capacity layouts show a friendly error.
 - [ ] Save one experiment record to history.
 - [ ] Open the history page and confirm the saved record appears.
 - [ ] Select the saved record and confirm input/result details are visible.

@@ -15,6 +15,7 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
    - 微生物 CFU
    - 标准曲线
    - PCR Master Mix
+   - Plate / Lane Map
    - 实验历史
    - About
 
@@ -62,6 +63,17 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 7. Try component volumes that exceed the reaction volume and confirm a friendly error appears.
 8. Save the PCR record to history.
 9. Export the PCR Excel report and confirm the workbook opens.
+
+## Plate / Lane Map Module
+
+1. Open Plate / Lane Map.
+2. Enter sample prefix, sample count, replicate count, and Blank / Positive Control / Negative Control counts.
+3. Generate the plate map.
+4. Confirm the 96-well table fills from A1 across each row.
+5. Confirm the result table shows `well`, `sample_id`, `role`, and `replicate`.
+6. Try a layout that exceeds 96 wells and confirm a friendly error appears.
+7. Save the plate map record to history.
+8. Export the plate map Excel report and confirm the workbook opens.
 
 ## History
 

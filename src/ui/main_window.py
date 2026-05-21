@@ -23,6 +23,7 @@ from src.ui.app_style import configure_application_font
 from src.ui.cfu_widget import CFUWidget
 from src.ui.dilution_widget import DilutionWidget
 from src.ui.history_widget import HistoryWidget
+from src.ui.plate_map_widget import PlateMapWidget
 from src.ui.pcr_widget import PCRWidget
 from src.ui.standard_curve_widget import StandardCurveWidget
 from src.utils import APP_NAME
@@ -55,7 +56,15 @@ class MainWindow(QMainWindow):
         self.navigation = QListWidget()
         self.navigation.setObjectName("Navigation")
         self.navigation.setFixedWidth(230)
-        for label in ["配液与稀释", "微生物 CFU", "标准曲线", "PCR Master Mix", "实验历史", "About"]:
+        for label in [
+            "配液与稀释",
+            "微生物 CFU",
+            "标准曲线",
+            "PCR Master Mix",
+            "Plate / Lane Map",
+            "实验历史",
+            "About",
+        ]:
             item = QListWidgetItem(label)
             item.setTextAlignment(Qt.AlignVCenter)
             self.navigation.addItem(item)
@@ -69,6 +78,7 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(CFUWidget(self.database))
         self.stack.addWidget(StandardCurveWidget(self.database))
         self.stack.addWidget(PCRWidget(self.database))
+        self.stack.addWidget(PlateMapWidget(self.database))
         self.stack.addWidget(HistoryWidget(self.database))
         self.stack.addWidget(AboutWidget())
 

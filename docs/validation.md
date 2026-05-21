@@ -10,6 +10,7 @@ BioLabMate is a teaching and portfolio project. These notes describe lightweight
 - CFU/mL calculation and multi-plate summary statistics.
 - Standard curve linear regression, R², and unknown concentration prediction.
 - PCR master mix per-reaction and total volume calculation.
+- Plate / Lane Map 96-well row-major layout calculation.
 - Excel export with required sheets.
 
 ## PCR Formula Checks
@@ -28,6 +29,23 @@ PCR boundary conditions:
 - Component volumes must be non-negative.
 - Negative water volume is invalid and should show a friendly error.
 
+## Plate / Lane Map Checks
+
+- Plate capacity is 96 wells.
+- Rows are `A` through `H`.
+- Columns are `1` through `12`.
+- Fill order is row-major from `A1` to `H12`.
+- Layout order is Blank, Positive Control, Negative Control, then Sample wells.
+- Sample wells use `sample_count x replicates` wells.
+- Output rows include `well`, `sample_id`, `role`, and `replicate`.
+
+Plate / Lane Map boundary conditions:
+
+- Sample prefix is required.
+- Sample count and replicate count must be positive integers.
+- Blank, Positive Control, and Negative Control counts must be non-negative integers.
+- Layouts requiring more than 96 wells are invalid and should show a friendly error.
+
 ## Manual Checks
 
 1. Run `pytest` and confirm all unit tests pass.
@@ -42,6 +60,7 @@ PCR boundary conditions:
 6. In the standard curve module, confirm a PNG chart is generated and can be exported.
 7. Save at least one record from each module and confirm it appears in History.
 8. In the PCR module, confirm negative water volume is rejected.
+9. In the Plate / Lane Map module, confirm layouts exceeding 96 wells are rejected.
 
 ## Important Boundary
 

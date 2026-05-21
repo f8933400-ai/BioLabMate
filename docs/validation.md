@@ -12,6 +12,7 @@ BioLabMate is a teaching and portfolio project. These notes describe lightweight
 - PCR master mix per-reaction and total volume calculation.
 - Plate / Lane Map 96-well row-major layout calculation.
 - Gel Lane Map lane assignment calculation.
+- Colony Counter traditional image-processing assisted count.
 - Excel export with required sheets.
 
 ## PCR Formula Checks
@@ -63,6 +64,30 @@ Gel Lane Map boundary conditions:
 - Marker / Ladder, Positive Control, and Negative Control counts must be non-negative integers.
 - Layouts requiring more lanes than the selected lane count are invalid and should show a friendly error.
 
+## Colony Counter Checks
+
+- Input images must be JPG or PNG.
+- The MVP uses traditional image processing only: grayscale, blur, thresholding, connected components, and region filtering.
+- Supported threshold modes are Otsu, adaptive, and manual.
+- Supported polarity modes are dark colonies on light background and light colonies on dark background.
+- Region filters include `min_area`, `max_area`, and `min_circularity`.
+- Watershed may be enabled for simple touching-colony separation, but it is still an assisted estimate.
+- Glare/artifact mask uses HSV high-value low-saturation detection plus closing and dilation.
+- `artifact_area_percent > 8` should show a manual-review warning.
+- `artifact_area_percent > 15` should mark `Poor image quality`.
+- The app must not claim to recover colonies blocked by glare, droplets, or occlusion.
+- Manual correction accepts removed `colony_id` values and a manual added count.
+- `corrected_count = auto_count - manual_removed_count + manual_added_count`.
+- `cfu_ml = selected_count / plated_volume_ml x dilution_factor`.
+
+Colony Counter boundary conditions:
+
+- `plated_volume_ml` must be greater than 0.
+- `dilution_factor` must be greater than 0.
+- Count below 30 should show a low-count warning.
+- Count above 300 should show a TNTC/crowded-plate warning.
+- Final count and CFU/mL require human review.
+
 ## Manual Checks
 
 1. Run `pytest` and confirm all unit tests pass.
@@ -79,6 +104,7 @@ Gel Lane Map boundary conditions:
 8. In the PCR module, confirm negative water volume is rejected.
 9. In the Plate / Lane Map module, confirm layouts exceeding 96 wells are rejected.
 10. In Gel Lane Map mode, confirm layouts exceeding the selected lane count are rejected.
+11. In Colony Counter, confirm synthetic blank, simple round colonies, area/circularity filtering, manual correction, CFU/mL, and glare quality warnings are covered by tests.
 
 ## Important Boundary
 

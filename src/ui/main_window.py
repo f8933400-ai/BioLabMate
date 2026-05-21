@@ -21,6 +21,7 @@ from src.database import DatabaseManager
 from src.ui.about_widget import AboutWidget
 from src.ui.app_style import configure_application_font
 from src.ui.cfu_widget import CFUWidget
+from src.ui.colony_counter_widget import ColonyCounterWidget
 from src.ui.dilution_widget import DilutionWidget
 from src.ui.history_widget import HistoryWidget
 from src.ui.plate_map_widget import PlateMapWidget
@@ -62,6 +63,7 @@ class MainWindow(QMainWindow):
             "标准曲线",
             "PCR Master Mix",
             "Plate / Lane Map",
+            "Colony Counter",
             "实验历史",
             "About",
         ]:
@@ -79,6 +81,7 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(StandardCurveWidget(self.database))
         self.stack.addWidget(PCRWidget(self.database))
         self.stack.addWidget(PlateMapWidget(self.database))
+        self.stack.addWidget(ColonyCounterWidget(self.database))
         self.stack.addWidget(HistoryWidget(self.database))
         self.stack.addWidget(AboutWidget())
 

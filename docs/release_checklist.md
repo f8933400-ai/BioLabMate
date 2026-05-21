@@ -1,6 +1,6 @@
-# BioLabMate v0.5.0-dev Development Checklist
+# BioLabMate v0.6.0-dev Development Checklist
 
-Use this checklist while developing and checking v0.5.0-dev. All demo data used during this checklist must remain simulated.
+Use this checklist while developing and checking v0.6.0-dev. All demo data used during this checklist must remain simulated.
 
 ## Current Verification Environment
 
@@ -12,9 +12,10 @@ Use this checklist while developing and checking v0.5.0-dev. All demo data used 
 ## Environment
 
 - [x] Install release/dev dependencies with `python -m pip install -r requirements-dev.txt -c constraints.txt`.
+- [x] Install Colony Counter image-processing dependencies: `opencv-python-headless`, `scikit-image`, and `scipy`.
 - [x] Run `python -m pytest` and confirm all tests pass.
 - [x] Run `python -m compileall src app.py` and confirm compilation passes.
-- [x] Run MainWindow smoke test and confirm 7 pages are present.
+- [x] Run MainWindow smoke test and confirm 8 pages are present.
 - [ ] Re-test on a clean Python 3.11 or 3.12 environment before public distribution.
 
 ## Launch App
@@ -22,7 +23,7 @@ Use this checklist while developing and checking v0.5.0-dev. All demo data used 
 - [x] Start the app from source with `python app.py` / `.venv/bin/python app.py` on macOS.
 - [x] macOS local manual UI test passed.
 - [x] Confirm the main window title shows `BioLabMate`.
-- [x] Confirm the left navigation contains dilution, CFU, standard curve, PCR Master Mix, Plate / Lane Map, history, and About.
+- [x] Confirm the left navigation contains dilution, CFU, standard curve, PCR Master Mix, Plate / Lane Map, Colony Counter, history, and About.
 - [x] Confirm the About page states the learning/portfolio boundary and simulated demo data disclaimer.
 
 ## Dilution Calculator
@@ -89,15 +90,30 @@ Use this checklist while developing and checking v0.5.0-dev. All demo data used 
 - [x] Select a saved record and confirm input data, calculation result, notes, and chart/attachment path appear in clearly labeled detail sections.
 - [x] Use "从历史重新导出 Excel" and confirm the generated workbook opens.
 
+## Colony Counter
+
+- [x] Open Colony Counter in a MainWindow smoke test.
+- [x] Run synthetic-image colony detection.
+- [x] Confirm original image, mask preview, and overlay preview can be rendered.
+- [x] Confirm empty synthetic image returns zero colonies.
+- [x] Confirm simple round synthetic colonies are detected.
+- [x] Confirm area and circularity filters remove artifacts.
+- [x] Confirm manual correction calculates corrected count.
+- [x] Confirm CFU/mL calculation uses selected count, dilution factor, and plated volume.
+- [x] Confirm low-count and TNTC/crowded warnings are tested.
+- [x] Confirm glare/artifact area quality flag is tested.
+- [x] Export Colony Counter Excel report and confirm `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes` sheets exist.
+- [ ] Manually test with simulated JPG/PNG images before treating this branch as a release candidate.
+
 ## macOS Packaging
 
-- [ ] Rebuild one-dir package on macOS with `pyinstaller --noconfirm packaging/BioLabMate.spec` after the v0.5.0-dev history changes.
+- [ ] Rebuild one-dir package on macOS with `pyinstaller --noconfirm packaging/BioLabMate.spec` after the v0.6.0-dev Colony Counter changes.
 - [ ] Open the rebuilt `dist/BioLabMate/BioLabMate`.
 - [ ] Confirm the rebuilt packaged one-dir executable starts the desktop UI.
 - [ ] Confirm the rebuilt `dist/BioLabMate/BioLabMate` exists and is executable.
 - [ ] Confirm the rebuilt `dist/BioLabMate/_internal/demo_data` contains `cfu_demo.csv`, `standard_curve_demo.csv`, and `pcr_demo.csv`.
 - [ ] Run an offscreen smoke test for the rebuilt `dist/BioLabMate/BioLabMate`.
-- [x] Current local note: an older `dist/BioLabMate/BioLabMate` exists, but it predates the v0.5.0-dev history re-export commit and should be treated as stale.
+- [x] Current local note: an older `dist/BioLabMate/BioLabMate` exists, but it predates the v0.6.0-dev Colony Counter commit and should be treated as stale.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.
 - [ ] Confirm the SQLite database is created under `~/Library/Application Support/BioLabMate`.
 
@@ -117,5 +133,5 @@ Use this checklist while developing and checking v0.5.0-dev. All demo data used 
 - [ ] Confirm no real experimental data is packaged.
 - [ ] Confirm `.venv`, `__pycache__`, `.pytest_cache`, `build`, and `dist` are not included in version control.
 - [ ] Confirm README, packaging notes, and this checklist match the final release commands.
-- [ ] Review `docs/roadmap_v0.5.0.md`.
-- [ ] Write v0.5.0-dev release notes before promoting this branch to a release candidate.
+- [ ] Review `docs/roadmap_v0.6.0.md`.
+- [ ] Write v0.6.0-dev release notes before promoting this branch to a release candidate.

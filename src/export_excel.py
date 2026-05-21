@@ -118,3 +118,42 @@ def export_experiment_to_excel(
 
     workbook.save(path)
     return path
+
+
+def export_colony_counter_to_excel(
+    output_path: str | Path,
+    experiment_info: dict[str, Any],
+    detection_settings: Any,
+    colony_table: Any,
+    cfu_result: Any,
+    notes: str = "",
+) -> Path:
+    """Create a Colony Counter report with review-oriented sheets."""
+
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    workbook = Workbook()
+    workbook.remove(workbook.active)
+
+    sheets = {
+        "Experiment_Info": experiment_info,
+        "Detection_Settings": detection_settings,
+        "Colony_Table": colony_table,
+        "CFU_Result": cfu_result,
+        "Notes": {
+            "notes": notes,
+            "review_statement": (
+                "Colony Counter is an assisted counting tool. Final counts require human review."
+            ),
+        },
+    }
+
+    for sheet_name, data in sheets.items():
+        sheet = workbook.create_sheet(sheet_name)
+        _write_title(sheet, sheet_name)
+        _write_rows(sheet, data)
+        _autosize(sheet)
+
+    workbook.save(path)
+    return path

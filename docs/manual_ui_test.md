@@ -16,6 +16,7 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
    - 标准曲线
    - PCR Master Mix
    - Plate / Lane Map
+   - Colony Counter
    - 实验历史
    - About
 
@@ -87,6 +88,21 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 7. Try a layout that exceeds the lane count and confirm a friendly error appears.
 8. Save the gel lane map record to history.
 9. Export the gel lane map Excel report and confirm the workbook opens.
+
+## Colony Counter Module
+
+1. Open Colony Counter.
+2. Choose a simulated JPG/PNG colony image.
+3. Fill `sample_id`, dilution factor, plated volume, medium, incubation time, and notes.
+4. Run colony detection.
+5. Confirm the original image, mask preview, and overlay annotation image are visible.
+6. Confirm the colony table shows `colony_id`, centroid, area, diameter, and circularity.
+7. Enter removed colony IDs such as `1,4,8` and a manual added count.
+8. Calculate corrected count and CFU/mL.
+9. Confirm low count or TNTC/crowded warnings appear when count is outside 30-300.
+10. Confirm artifact or glare warnings are reviewed manually; the app must not claim to recover blocked colonies.
+11. Save the Colony Counter record to history.
+12. Export the Colony Counter Excel report and confirm it contains `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes`.
 
 ## History
 

@@ -1,6 +1,6 @@
 from openpyxl import load_workbook
 
-from src.export_excel import export_experiment_to_excel
+from src.export_excel import export_colony_counter_to_excel, export_experiment_to_excel
 
 
 def test_excel_export_contains_required_sheets(tmp_path):
@@ -18,3 +18,29 @@ def test_excel_export_contains_required_sheets(tmp_path):
 
     assert {"Experiment_Info", "Input_Data", "Calculation_Result", "Notes"}.issubset(workbook.sheetnames)
 
+
+def test_colony_counter_export_contains_review_sheets(tmp_path):
+    output_path = tmp_path / "colony_report.xlsx"
+
+    export_colony_counter_to_excel(
+        output_path,
+        {"experiment_name": "Colony", "date": "2026-05-21", "operator": "Student", "experiment_type": "Colony Counter"},
+        {"threshold_method": "otsu", "artifact_area_percent": 4.2},
+        [{"colony_id": 1, "area": 120.0}],
+        {
+            "auto_count": 1,
+            "corrected_count": 1,
+            "manual_added_count": 0,
+            "manual_removed_count": 0,
+            "glare_area_percent": 4.2,
+            "image_quality_flag": "Acceptable",
+        },
+        "Assisted count only.",
+    )
+
+    workbook = load_workbook(output_path)
+
+    assert {"Experiment_Info", "Detection_Settings", "Colony_Table", "CFU_Result", "Notes"}.issubset(
+        workbook.sheetnames
+    )
+    assert workbook["Notes"]["B3"].value == "review_statement"

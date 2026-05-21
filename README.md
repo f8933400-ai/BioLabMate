@@ -2,7 +2,7 @@
 
 BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于辅助常见湿实验计算、数据整理、实验记录保存和 Excel 报告导出。项目仅用于学习、作品集展示和本科实验数据练习，不替代正式实验室 SOP、GMP 系统、LIMS 系统或授权实验复核。
 
-当前开发版本：v0.5.0-dev。稳定基线版本：v0.1.0 MVP。
+当前开发版本：v0.6.0-dev。稳定基线版本：v0.1.0 MVP。
 
 ## 功能列表
 
@@ -32,6 +32,13 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
   - Gel Lane Map MVP：Marker / Ladder、Positive Control、Negative Control、样本 lane 自动分配
   - 支持 expected_size_bp 和 notes 字段
   - 超过 lane 容量时友好报错
+- Colony Counter（v0.6.0-dev）
+  - JPG/PNG 菌落图片辅助计数
+  - grayscale、blur、Otsu/adaptive/manual threshold、polarity、connected components/regionprops
+  - min_area、max_area、min_circularity 过滤和可选 watershed
+  - glare/artifact 面积比例与图像质量 warning
+  - 人工删除 colony_id、人工新增数量和 corrected_count
+  - 基于 auto_count 或 corrected_count 计算 CFU/mL
 - 实验记录与 Excel 导出
   - SQLite 本地历史记录
   - 按实验类型筛选历史记录
@@ -39,11 +46,11 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
   - 支持从选中的历史记录重新导出 Excel
   - Excel 导出包含 `Experiment_Info`、`Input_Data`、`Calculation_Result`、`Notes`
 
-## v0.5.0-dev 开发说明
+## v0.6.0-dev 开发说明
 
-`v0.5.0-dev` 分支优先增强实验历史与报告复核体验，而不是继续新增计算器。v0.1.0 tag 不移动，仍代表已经完成 macOS 本地源码运行、打包版运行和人工 UI 测试的 MVP 基线。
+`v0.6.0-dev` 分支新增 Colony Counter 菌落图像计数助手。v0.1.0 tag 不移动，仍代表已经完成 macOS 本地源码运行、打包版运行和人工 UI 测试的 MVP 基线。
 
-v0.5.0-dev 保留 v0.4.0-dev 的 96 孔板排版和 Gel Lane Map MVP，并增强历史记录详情页：筛选后自动选择当前记录，详情区更清楚展示 input data、calculation result、notes 和附件路径，历史记录可重新导出为 Excel。Windows 验证仍为 pending。
+Colony Counter 第一版只使用传统图像处理和人工校正，不训练模型，也不引入本地 AI 小模型。它支持伪影提示，但不会尝试恢复被反光、水珠或遮挡影响的菌落；最终计数必须人工复核。Windows 验证仍为 pending。
 
 当前项目没有配置 GitHub remote，且暂时不上传 GitHub，因此 GitHub Actions Windows CI 和 Windows artifact 下载暂时无法执行。Windows 真实人工验证也仍为 pending。
 
@@ -107,13 +114,15 @@ dist/BioLabMate/BioLabMate
 
 如果生成的是 `.app`，也可以双击 `dist/BioLabMate.app`。人工测试步骤见 `docs/manual_ui_test.md`。
 
+注意：当前 `dist/` 如果存在，可能是旧版本构建产物。演示 v0.6.0-dev 前需要重新运行 PyInstaller 打包。
+
 ## 测试方法
 
 ```bash
 python -m pytest
 ```
 
-测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、SQLite 历史记录、历史筛选后重新导出和 Excel 导出。
+测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、SQLite 历史记录、历史筛选后重新导出和 Excel 导出。
 
 发布前建议同时运行：
 
@@ -185,8 +194,8 @@ pyinstaller --noconfirm packaging/BioLabMate.spec
 
 中文：
 
-> 开发 BioLabMate，本科生物实验计算与记录桌面应用，基于 Python、PySide6、SQLite、pandas、openpyxl 和 matplotlib，实现 C1V1 稀释、CFU/mL、多平板统计、标准曲线回归、PCR master mix、96 孔板排版和凝胶电泳 lane map 计算、实验历史保存与 Excel 报告导出，并使用 pytest 覆盖核心计算逻辑。
+> 开发 BioLabMate，本科生物实验计算与记录桌面应用，基于 Python、PySide6、SQLite、pandas、openpyxl、matplotlib、OpenCV 和 scikit-image，实现 C1V1 稀释、CFU/mL、多平板统计、标准曲线回归、PCR master mix、96 孔板排版、凝胶电泳 lane map 和菌落图像辅助计数、实验历史保存与 Excel 报告导出，并使用 pytest 覆盖核心计算逻辑。
 
 English:
 
-> Built BioLabMate, a local desktop toolkit for undergraduate biology lab calculation and record keeping. Implemented dilution calculation, CFU/mL analysis, multi-plate statistics, standard curve regression, PCR master mix planning, 96-well plate mapping, gel electrophoresis lane mapping, SQLite experiment history, and Excel report export using Python, PySide6, pandas, openpyxl, matplotlib, and pytest.
+> Built BioLabMate, a local desktop toolkit for undergraduate biology lab calculation and record keeping. Implemented dilution calculation, CFU/mL analysis, multi-plate statistics, standard curve regression, PCR master mix planning, 96-well plate mapping, gel electrophoresis lane mapping, assisted colony image counting, SQLite experiment history, and Excel report export using Python, PySide6, pandas, openpyxl, matplotlib, OpenCV, scikit-image, and pytest.

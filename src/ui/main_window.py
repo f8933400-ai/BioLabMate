@@ -12,6 +12,8 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QMainWindow,
+    QScrollArea,
+    QSizePolicy,
     QStackedWidget,
     QVBoxLayout,
     QWidget,
@@ -36,6 +38,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle(APP_NAME)
         self.resize(1180, 760)
+        self.setMinimumSize(900, 600)
         self.database = DatabaseManager()
 
         root = QWidget()
@@ -76,14 +79,15 @@ class MainWindow(QMainWindow):
         divider.setObjectName("Divider")
 
         self.stack = QStackedWidget()
-        self.stack.addWidget(DilutionWidget(self.database))
-        self.stack.addWidget(CFUWidget(self.database))
-        self.stack.addWidget(StandardCurveWidget(self.database))
-        self.stack.addWidget(PCRWidget(self.database))
-        self.stack.addWidget(PlateMapWidget(self.database))
-        self.stack.addWidget(ColonyCounterWidget(self.database))
-        self.stack.addWidget(HistoryWidget(self.database))
-        self.stack.addWidget(AboutWidget())
+        self.stack.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.stack.addWidget(self._scrollable_page(DilutionWidget(self.database)))
+        self.stack.addWidget(self._scrollable_page(CFUWidget(self.database)))
+        self.stack.addWidget(self._scrollable_page(StandardCurveWidget(self.database)))
+        self.stack.addWidget(self._scrollable_page(PCRWidget(self.database)))
+        self.stack.addWidget(self._scrollable_page(PlateMapWidget(self.database)))
+        self.stack.addWidget(self._scrollable_page(ColonyCounterWidget(self.database)))
+        self.stack.addWidget(self._scrollable_page(HistoryWidget(self.database)))
+        self.stack.addWidget(self._scrollable_page(AboutWidget()))
 
         body_layout.addWidget(self.navigation)
         body_layout.addWidget(divider)
@@ -95,9 +99,23 @@ class MainWindow(QMainWindow):
         self.navigation.setCurrentRow(0)
         self.setStyleSheet(self._stylesheet())
 
+    def _scrollable_page(self, widget: QWidget) -> QScrollArea:
+        area = QScrollArea()
+        area.setWidgetResizable(True)
+        area.setFrameShape(QFrame.NoFrame)
+        area.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        area.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        area.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        area.setMinimumSize(0, 0)
+        widget.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        area.setWidget(widget)
+        return area
+
     def _change_page(self, row: int) -> None:
         self.stack.setCurrentIndex(row)
         current = self.stack.currentWidget()
+        if isinstance(current, QScrollArea):
+            current = current.widget()
         refresh = getattr(current, "refresh_records", None)
         if callable(refresh):
             refresh()

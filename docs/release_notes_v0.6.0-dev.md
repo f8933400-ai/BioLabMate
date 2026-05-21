@@ -23,6 +23,11 @@ v0.6.0-dev adds Colony Counter, an assisted colony image counting MVP. It uses t
 - SQLite history save.
 - Excel export with `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes`.
 
+## UI Fixes
+
+- The main window is resizable down to `900 x 600`.
+- Module pages are wrapped in scrollable containers so large pages such as Colony Counter no longer force an oversized minimum window.
+
 ## What This Is Not
 
 - It does not use AI models.
@@ -51,6 +56,7 @@ The Colony Counter MVP detects glare-like artifacts with an HSV high-value low-s
 - `demo_data/colony_counter_demo.png` loads in the Colony Counter workflow.
 - Demo image detection returns auto count 8 with image quality flag `Good`.
 - Manual correction, CFU/mL calculation, history save, Colony Counter Excel export, and history re-export pass in local smoke tests.
+- MainWindow resize smoke test passes at `900 x 600`.
 - macOS one-dir package starts in an offscreen smoke test.
 - `dist/BioLabMate/_internal/demo_data` contains `colony_counter_demo.png`.
 

@@ -24,6 +24,7 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 
 1. Click each item in the left navigation.
 2. Confirm the right-side content changes and no Python traceback appears.
+3. Resize the main window smaller and larger. Confirm the frame can be resized and large pages remain usable with scroll bars when needed.
 
 ## Dilution Module
 

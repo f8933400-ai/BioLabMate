@@ -16,6 +16,7 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Run `python -m pytest` and confirm all tests pass.
 - [x] Run `python -m compileall src app.py` and confirm compilation passes.
 - [x] Run MainWindow smoke test and confirm 8 pages are present.
+- [x] Run MainWindow resize smoke test and confirm the window can resize to `900 x 600`.
 - [x] Complete visible macOS manual UI acceptance before treating this branch as a completed release candidate.
 - [ ] Re-test on a clean Python 3.11 or 3.12 environment before public distribution.
 

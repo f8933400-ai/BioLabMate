@@ -1,6 +1,6 @@
-# BioLabMate v0.1.0 Manual Release Checklist
+# BioLabMate v0.3.0-dev Release Candidate Checklist
 
-Use this checklist before tagging or distributing a Windows `.exe` or macOS `.app`. All demo data used during this checklist must remain simulated.
+Use this checklist before treating v0.3.0-dev as a local release candidate. All demo data used during this checklist must remain simulated.
 
 ## Current Verification Environment
 
@@ -13,6 +13,8 @@ Use this checklist before tagging or distributing a Windows `.exe` or macOS `.ap
 
 - [x] Install release/dev dependencies with `python -m pip install -r requirements-dev.txt -c constraints.txt`.
 - [x] Run `python -m pytest` and confirm all tests pass.
+- [x] Run `python -m compileall src app.py` and confirm compilation passes.
+- [x] Run MainWindow smoke test and confirm 7 pages are present.
 - [ ] Re-test on a clean Python 3.11 or 3.12 environment before public distribution.
 
 ## Launch App
@@ -20,7 +22,7 @@ Use this checklist before tagging or distributing a Windows `.exe` or macOS `.ap
 - [x] Start the app from source with `python app.py` / `.venv/bin/python app.py` on macOS.
 - [x] macOS local manual UI test passed.
 - [x] Confirm the main window title shows `BioLabMate`.
-- [x] Confirm the left navigation contains the MVP modules only: dilution, CFU, standard curve, history, and About.
+- [x] Confirm the left navigation contains dilution, CFU, standard curve, PCR Master Mix, Plate / Lane Map, history, and About.
 - [x] Confirm the About page states the learning/portfolio boundary and simulated demo data disclaimer.
 
 ## Dilution Calculator
@@ -50,11 +52,30 @@ Use this checklist before tagging or distributing a Windows `.exe` or macOS `.ap
 - [ ] Export the Excel report and confirm the chart sheet or external chart image path is handled as expected.
 - [ ] Export the PNG chart.
 
+## PCR Master Mix
+
+- [ ] Open PCR Master Mix.
+- [ ] Run the default PCR master mix calculation.
+- [ ] Confirm water volume and total mix volumes are shown.
+- [ ] Try component volumes that exceed reaction volume and confirm a friendly validation message appears.
+- [ ] Export an Excel report.
+
+## Plate / Lane Map
+
+- [x] Open Plate / Lane Map on macOS local source UI.
+- [x] Run the default plate map generation.
+- [x] Confirm a 96-well table and result table are shown.
+- [x] Try a layout over 96 wells and confirm a friendly validation message appears.
+- [x] Save a plate map to history.
+- [x] Export a plate map Excel report.
+
 ## History And Traceability
 
 - [ ] Save one dilution calculation to history.
 - [ ] Save one CFU calculation to history.
 - [ ] Save one standard curve calculation to history.
+- [ ] Save one PCR calculation to history.
+- [x] Save one Plate / Lane Map record to history.
 - [ ] Open the history page and filter by experiment type.
 - [ ] Select each saved record and confirm full input data, calculation result, notes, and chart/attachment path appear in the detail panel.
 - [ ] Use "从历史重新导出 Excel" and confirm the generated workbook opens.
@@ -82,3 +103,4 @@ Use this checklist before tagging or distributing a Windows `.exe` or macOS `.ap
 - [ ] Confirm no real experimental data is packaged.
 - [ ] Confirm `.venv`, `__pycache__`, `.pytest_cache`, `build`, and `dist` are not included in version control.
 - [ ] Confirm README, packaging notes, and this checklist match the final release commands.
+- [ ] Review `docs/release_notes_v0.3.0-dev.md`.

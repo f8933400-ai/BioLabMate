@@ -26,6 +26,16 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 2. Confirm the right-side content changes and no Python traceback appears.
 3. Resize the main window smaller and larger. Confirm the frame can be resized and large pages remain usable with scroll bars when needed.
 
+## Language Switch
+
+1. Confirm the default language is Chinese.
+2. Use the top language selector to choose `English`.
+3. Confirm the left navigation changes to `Dilution`, `Microbial CFU`, `Standard Curve`, `PCR Master Mix`, `Plate / Lane Map`, `Colony Counter`, `History`, and `About`.
+4. Confirm the About page boundary statement is shown in English.
+5. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
+6. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
+7. Confirm scientific fields remain stable, including `CFU/mL`, `PCR`, `R²`, `colony_id`, `auto_count`, and `corrected_count`.
+
 ## Dilution Module
 
 1. Open 配液与稀释.
@@ -133,4 +143,15 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 - Basic Colony Counter record without advanced settings: passed. Save history and Excel export both work from the quick flow.
 - Advanced settings: passed. Threshold, area filters, watershed, removed colony IDs, and manual added count remain available in the secondary tab.
 - History traceability: passed. The saved Colony Counter record can be filtered, inspected, and re-exported.
+- Windows validation: pending. This checklist does not claim Windows has been verified.
+
+## v0.7.0-dev Bilingual UI Conclusion
+
+- Date checked: 2026-05-21
+- Default Chinese UI: passed.
+- English navigation labels: passed.
+- Language switching without clearing current user input: passed.
+- About page English boundary statement: passed.
+- Colony Counter quick entry and quick status in English: passed.
+- Colony Counter scientific fields remain stable: passed.
 - Windows validation: pending. This checklist does not claim Windows has been verified.

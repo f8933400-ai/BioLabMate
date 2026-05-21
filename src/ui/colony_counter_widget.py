@@ -43,15 +43,17 @@ from src.calculations.colony_counter import (
 )
 from src.database import DatabaseManager, ExperimentRecord, to_json
 from src.export_excel import export_colony_counter_to_excel
+from src.i18n import normalize_language, tr
 from src.utils import timestamp_for_filename
 
 
 class ColonyCounterWidget(QWidget):
     experiment_type = "Colony Counter"
 
-    def __init__(self, database: DatabaseManager) -> None:
+    def __init__(self, database: DatabaseManager, language: str | None = None) -> None:
         super().__init__()
         self.database = database
+        self.language = normalize_language(language)
         self.image_path: Path | None = None
         self.image_array: np.ndarray | None = None
         self.detection_result: DetectionResult | None = None
@@ -62,9 +64,9 @@ class ColonyCounterWidget(QWidget):
         layout.setContentsMargins(26, 22, 26, 22)
         layout.setSpacing(12)
 
-        title = QLabel("Colony Counter")
-        title.setStyleSheet("font-size: 20px; font-weight: 700;")
-        layout.addWidget(title)
+        self.title = QLabel()
+        self.title.setStyleSheet("font-size: 20px; font-weight: 700;")
+        layout.addWidget(self.title)
 
         layout.addWidget(self._build_metadata_group())
 
@@ -74,10 +76,11 @@ class ColonyCounterWidget(QWidget):
         layout.addLayout(top, stretch=2)
 
         layout.addWidget(self._build_result_group(), stretch=1)
+        self.set_language(self.language)
 
     def _build_metadata_group(self) -> QGroupBox:
-        group = QGroupBox("实验信息")
-        grid = QGridLayout(group)
+        self.metadata_group = QGroupBox()
+        grid = QGridLayout(self.metadata_group)
         self.experiment_name = QLineEdit("Colony Count Practice")
         self.sample_id = QLineEdit("Sample-1")
         self.operator = QLineEdit("Student")
@@ -87,39 +90,46 @@ class ColonyCounterWidget(QWidget):
         self.incubation_time = QLineEdit("24 h")
         self.notes = QTextEdit()
         self.notes.setFixedHeight(58)
-        grid.addWidget(QLabel("实验名称"), 0, 0)
+        self.experiment_name_label = QLabel()
+        self.date_label = QLabel()
+        self.sample_id_label = QLabel()
+        self.operator_label = QLabel()
+        self.medium_label = QLabel()
+        self.incubation_time_label = QLabel()
+        self.notes_label = QLabel()
+        grid.addWidget(self.experiment_name_label, 0, 0)
         grid.addWidget(self.experiment_name, 0, 1)
-        grid.addWidget(QLabel("日期"), 0, 2)
+        grid.addWidget(self.date_label, 0, 2)
         grid.addWidget(self.date, 0, 3)
-        grid.addWidget(QLabel("样本编号"), 1, 0)
+        grid.addWidget(self.sample_id_label, 1, 0)
         grid.addWidget(self.sample_id, 1, 1)
-        grid.addWidget(QLabel("操作者"), 1, 2)
+        grid.addWidget(self.operator_label, 1, 2)
         grid.addWidget(self.operator, 1, 3)
-        grid.addWidget(QLabel("培养基"), 2, 0)
+        grid.addWidget(self.medium_label, 2, 0)
         grid.addWidget(self.medium, 2, 1)
-        grid.addWidget(QLabel("培养时间"), 2, 2)
+        grid.addWidget(self.incubation_time_label, 2, 2)
         grid.addWidget(self.incubation_time, 2, 3)
-        grid.addWidget(QLabel("备注"), 3, 0)
+        grid.addWidget(self.notes_label, 3, 0)
         grid.addWidget(self.notes, 3, 1, 1, 3)
-        return group
+        return self.metadata_group
 
     def _build_input_group(self) -> QGroupBox:
-        group = QGroupBox("计数控制")
-        layout = QVBoxLayout(group)
+        self.input_group = QGroupBox()
+        layout = QVBoxLayout(self.input_group)
         self.input_tabs = QTabWidget()
-        self.input_tabs.addTab(self._build_quick_count_tab(), "快速计数")
-        self.input_tabs.addTab(self._build_advanced_settings_tab(), "高级设置")
+        self.input_tabs.addTab(self._build_quick_count_tab(), "")
+        self.input_tabs.addTab(self._build_advanced_settings_tab(), "")
         layout.addWidget(self.input_tabs)
-        return group
+        return self.input_group
 
     def _build_quick_count_tab(self) -> QWidget:
         tab = QWidget()
         form = QFormLayout(tab)
-        choose_button = QPushButton("导入图片并计数")
-        choose_button.clicked.connect(self.choose_image)
-        form.addRow(choose_button)
+        self.choose_button = QPushButton()
+        self.choose_button.clicked.connect(self.choose_image)
+        form.addRow(self.choose_button)
 
-        self.quick_status = QLabel("等待导入：选择图片后会自动计数并计算 CFU/mL")
+        self.quick_status = QLabel()
         self.quick_status.setWordWrap(True)
         self.quick_status.setMinimumHeight(52)
         self.quick_status.setStyleSheet(
@@ -131,23 +141,26 @@ class ColonyCounterWidget(QWidget):
         self.selected_count_source.addItems(["corrected_count", "auto_count"])
         self.dilution_factor = QLineEdit("1000")
         self.plated_volume_ml = QLineEdit("0.1")
-        form.addRow("CFU 使用计数", self.selected_count_source)
-        form.addRow("稀释倍数", self.dilution_factor)
-        form.addRow("涂布体积 mL", self.plated_volume_ml)
+        self.count_source_label = QLabel()
+        self.dilution_factor_label = QLabel()
+        self.plated_volume_label = QLabel()
+        form.addRow(self.count_source_label, self.selected_count_source)
+        form.addRow(self.dilution_factor_label, self.dilution_factor)
+        form.addRow(self.plated_volume_label, self.plated_volume_ml)
 
         buttons = QHBoxLayout()
-        detect_button = QPushButton("重新计数")
-        detect_button.clicked.connect(self.detect)
-        cfu_button = QPushButton("刷新 CFU")
-        cfu_button.clicked.connect(self.calculate_counts)
-        save_button = QPushButton("保存历史")
-        save_button.clicked.connect(self.save_record)
-        export_button = QPushButton("导出 Excel")
-        export_button.clicked.connect(self.export_excel)
-        buttons.addWidget(detect_button)
-        buttons.addWidget(cfu_button)
-        buttons.addWidget(save_button)
-        buttons.addWidget(export_button)
+        self.detect_button = QPushButton()
+        self.detect_button.clicked.connect(self.detect)
+        self.cfu_button = QPushButton()
+        self.cfu_button.clicked.connect(self.calculate_counts)
+        self.save_button = QPushButton()
+        self.save_button.clicked.connect(self.save_record)
+        self.export_button = QPushButton()
+        self.export_button.clicked.connect(self.export_excel)
+        buttons.addWidget(self.detect_button)
+        buttons.addWidget(self.cfu_button)
+        buttons.addWidget(self.save_button)
+        buttons.addWidget(self.export_button)
         form.addRow(buttons)
         return tab
 
@@ -165,7 +178,7 @@ class ColonyCounterWidget(QWidget):
         self.min_area = QLineEdit("20")
         self.max_area = QLineEdit("5000")
         self.min_circularity = QLineEdit("0.35")
-        self.use_watershed = QCheckBox("启用 watershed 分割")
+        self.use_watershed = QCheckBox()
         form.addRow("Threshold", self.threshold_method)
         form.addRow("Polarity", self.polarity)
         form.addRow("Blur", self.blur_method)
@@ -177,32 +190,37 @@ class ColonyCounterWidget(QWidget):
 
         self.removed_ids = QLineEdit("")
         self.manual_added_count = QLineEdit("0")
-        form.addRow("删除 colony_id", self.removed_ids)
-        form.addRow("人工新增数量", self.manual_added_count)
+        self.removed_ids_label = QLabel()
+        self.manual_added_count_label = QLabel()
+        form.addRow(self.removed_ids_label, self.removed_ids)
+        form.addRow(self.manual_added_count_label, self.manual_added_count)
 
         buttons = QHBoxLayout()
-        detect_button = QPushButton("用高级参数重新计数")
-        detect_button.clicked.connect(self.detect)
-        cfu_button = QPushButton("应用人工校正")
-        cfu_button.clicked.connect(self.calculate_counts)
-        buttons.addWidget(detect_button)
-        buttons.addWidget(cfu_button)
+        self.advanced_detect_button = QPushButton()
+        self.advanced_detect_button.clicked.connect(self.detect)
+        self.apply_manual_button = QPushButton()
+        self.apply_manual_button.clicked.connect(self.calculate_counts)
+        buttons.addWidget(self.advanced_detect_button)
+        buttons.addWidget(self.apply_manual_button)
         form.addRow(buttons)
         return tab
 
     def _build_preview_group(self) -> QGroupBox:
-        group = QGroupBox("图像预览")
-        layout = QGridLayout(group)
-        self.original_preview = self._preview_label("原图")
+        self.preview_group = QGroupBox()
+        layout = QGridLayout(self.preview_group)
+        self.original_preview = self._preview_label("")
         self.mask_preview = self._preview_label("Mask")
         self.overlay_preview = self._preview_label("Overlay")
-        layout.addWidget(QLabel("原图"), 0, 0)
-        layout.addWidget(QLabel("mask 预览"), 0, 1)
-        layout.addWidget(QLabel("overlay 标注图"), 0, 2)
+        self.original_preview_label = QLabel()
+        self.mask_preview_label = QLabel()
+        self.overlay_preview_label = QLabel()
+        layout.addWidget(self.original_preview_label, 0, 0)
+        layout.addWidget(self.mask_preview_label, 0, 1)
+        layout.addWidget(self.overlay_preview_label, 0, 2)
         layout.addWidget(self.original_preview, 1, 0)
         layout.addWidget(self.mask_preview, 1, 1)
         layout.addWidget(self.overlay_preview, 1, 2)
-        return group
+        return self.preview_group
 
     def _preview_label(self, text: str) -> QLabel:
         label = QLabel(text)
@@ -212,8 +230,8 @@ class ColonyCounterWidget(QWidget):
         return label
 
     def _build_result_group(self) -> QGroupBox:
-        group = QGroupBox("检测结果")
-        layout = QVBoxLayout(group)
+        self.result_group = QGroupBox()
+        layout = QVBoxLayout(self.result_group)
         self.result_table = QTableWidget(0, 6)
         self.result_table.setHorizontalHeaderLabels(
             ["colony_id", "centroid_x", "centroid_y", "area", "diameter", "circularity"]
@@ -225,7 +243,43 @@ class ColonyCounterWidget(QWidget):
         self.result_box.setReadOnly(True)
         self.result_box.setFixedHeight(86)
         layout.addWidget(self.result_box)
-        return group
+        return self.result_group
+
+    def set_language(self, language: str) -> None:
+        self.language = normalize_language(language)
+        self.title.setText(tr("colony.title", self.language))
+        self.metadata_group.setTitle(tr("colony.experiment_info", self.language))
+        self.experiment_name_label.setText(tr("colony.experiment_name", self.language))
+        self.date_label.setText(tr("colony.date", self.language))
+        self.sample_id_label.setText(tr("colony.sample_id", self.language))
+        self.operator_label.setText(tr("colony.operator", self.language))
+        self.medium_label.setText(tr("colony.medium", self.language))
+        self.incubation_time_label.setText(tr("colony.incubation_time", self.language))
+        self.notes_label.setText(tr("colony.notes", self.language))
+        self.input_group.setTitle(tr("colony.count_controls", self.language))
+        self.input_tabs.setTabText(0, tr("colony.quick_tab", self.language))
+        self.input_tabs.setTabText(1, tr("colony.advanced_tab", self.language))
+        self.choose_button.setText(tr("colony.import_and_count", self.language))
+        self.count_source_label.setText(tr("colony.count_source", self.language))
+        self.dilution_factor_label.setText(tr("colony.dilution_factor", self.language))
+        self.plated_volume_label.setText(tr("colony.plated_volume", self.language))
+        self.detect_button.setText(tr("colony.recount", self.language))
+        self.cfu_button.setText(tr("colony.refresh_cfu", self.language))
+        self.save_button.setText(tr("colony.save_history", self.language))
+        self.export_button.setText(tr("colony.export_excel", self.language))
+        self.use_watershed.setText(tr("colony.use_watershed", self.language))
+        self.removed_ids_label.setText(tr("colony.removed_ids", self.language))
+        self.manual_added_count_label.setText(tr("colony.manual_added", self.language))
+        self.advanced_detect_button.setText(tr("colony.advanced_recount", self.language))
+        self.apply_manual_button.setText(tr("colony.apply_manual", self.language))
+        self.preview_group.setTitle(tr("colony.preview", self.language))
+        self.original_preview_label.setText(tr("colony.original", self.language))
+        self.mask_preview_label.setText(tr("colony.mask_preview", self.language))
+        self.overlay_preview_label.setText(tr("colony.overlay_preview", self.language))
+        if self.original_preview.pixmap() is None:
+            self.original_preview.setText(tr("colony.original", self.language))
+        self.result_group.setTitle(tr("colony.results", self.language))
+        self._update_summary()
 
     def set_image_array(self, image: np.ndarray, image_name: str = "synthetic.png") -> None:
         self.image_path = Path(image_name)
@@ -235,7 +289,9 @@ class ColonyCounterWidget(QWidget):
         self.overlay_preview.setText("Overlay")
 
     def choose_image(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, "选择菌落图片", "", "Images (*.png *.jpg *.jpeg)")
+        path, _ = QFileDialog.getOpenFileName(
+            self, tr("colony.choose_image_title", self.language), "", "Images (*.png *.jpg *.jpeg)"
+        )
         if not path:
             return
         try:
@@ -263,7 +319,7 @@ class ColonyCounterWidget(QWidget):
 
     def detect(self) -> None:
         if self.image_array is None:
-            self._show_error("请先选择 JPG/PNG 图片。")
+            self._show_error(tr("colony.error.choose_image_first", self.language))
             return
         try:
             self.detection_result = detect_colonies(self.image_array, self._settings())
@@ -333,7 +389,7 @@ class ColonyCounterWidget(QWidget):
         if self.detection_result is None:
             self.result_box.clear()
             if hasattr(self, "quick_status"):
-                self.quick_status.setText("等待导入图片")
+                self.quick_status.setText(tr("colony.quick_status.waiting", self.language))
             return
         lines = [
             f"auto_count: {self.detection_result.auto_count}",
@@ -360,16 +416,23 @@ class ColonyCounterWidget(QWidget):
         if hasattr(self, "quick_status"):
             if self.cfu_result:
                 self.quick_status.setText(
-                    "已完成："
+                    tr("colony.quick_status.done", self.language)
+                    + (
                     f"auto_count={self.cfu_result['auto_count']} | "
                     f"corrected_count={self.cfu_result['corrected_count']} | "
                     f"CFU/mL={float(self.cfu_result['cfu_ml']):.3g} | "
                     f"image_quality_flag={self.detection_result.image_quality_flag}"
+                    )
                 )
             else:
                 self.quick_status.setText(
-                    f"已完成自动计数：{self.detection_result.auto_count}，"
-                    f"图像质量 {self.detection_result.image_quality_flag}"
+                    tr(
+                        "colony.quick_status.detected",
+                        self.language,
+                    ).format(
+                        auto_count=self.detection_result.auto_count,
+                        quality=self.detection_result.image_quality_flag,
+                    )
                 )
 
     def _experiment_info(self) -> dict[str, object]:
@@ -405,7 +468,7 @@ class ColonyCounterWidget(QWidget):
 
     def save_record(self) -> None:
         if self.detection_result is None:
-            self._show_error("请先检测菌落，再保存实验记录。")
+            self._show_error(tr("colony.error.detect_before_save", self.language))
             return
         if not self.cfu_result:
             self.calculate_counts()
@@ -431,11 +494,15 @@ class ColonyCounterWidget(QWidget):
                 attachment_path=str(self.image_path or ""),
             )
         )
-        QMessageBox.information(self, "已保存", "Colony Counter 记录已保存到历史。")
+        QMessageBox.information(
+            self,
+            tr("colony.saved_title", self.language),
+            tr("colony.saved_message", self.language),
+        )
 
     def export_excel(self) -> None:
         if self.detection_result is None:
-            self._show_error("请先检测菌落，再导出 Excel。")
+            self._show_error(tr("colony.error.detect_before_export", self.language))
             return
         if not self.cfu_result:
             self.calculate_counts()
@@ -455,9 +522,13 @@ class ColonyCounterWidget(QWidget):
                 self.notes.toPlainText(),
             )
         except Exception as exc:  # noqa: BLE001
-            self._show_error(f"导出失败：{exc}")
+            self._show_error(tr("colony.export_failed", self.language).format(error=exc))
             return
-        QMessageBox.information(self, "导出完成", f"Excel 已导出到：\n{path}")
+        QMessageBox.information(
+            self,
+            tr("colony.export_done_title", self.language),
+            tr("colony.export_done_message", self.language).format(path=path),
+        )
 
     def _render_image(self, label: QLabel, image: np.ndarray) -> None:
         array = np.asarray(image)
@@ -475,4 +546,4 @@ class ColonyCounterWidget(QWidget):
         label.setPixmap(pixmap)
 
     def _show_error(self, message: str) -> None:
-        QMessageBox.warning(self, "输入需要检查", message)
+        QMessageBox.warning(self, tr("colony.error_title", self.language), message)

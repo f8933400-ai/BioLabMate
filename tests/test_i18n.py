@@ -1,0 +1,13 @@
+from src.i18n import language_options, supported_languages, tr
+
+
+def test_supported_languages_include_zh_and_en():
+    assert supported_languages() == ("zh", "en")
+    assert language_options() == [("zh", "中文"), ("en", "English")]
+
+
+def test_translation_falls_back_safely():
+    assert tr("nav.dilution", "zh") == "配液与稀释"
+    assert tr("nav.dilution", "en") == "Dilution"
+    assert tr("nav.dilution", "not-a-language") == "配液与稀释"
+    assert tr("missing.translation.key", "en") == "missing.translation.key"

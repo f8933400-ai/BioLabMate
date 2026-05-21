@@ -6,20 +6,16 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
 
 ## Planned Scope
 
-- Add a language selector in the main window or About/settings area:
+- Add a language selector in the main window header:
   - `中文`
   - `English`
 - Default language should remain Chinese for the current student workflow.
 - Support switching visible UI labels without changing saved experiment data or calculation results.
 - Localize core UI surfaces first:
-  - left navigation labels
-  - page titles
-  - button text
-  - form labels
-  - result summary labels
-  - friendly validation messages
-  - About page boundary statement
-  - Colony Counter quick-count status
+  - left navigation labels: completed in first pass
+  - About page boundary statement: completed in first pass
+  - Colony Counter quick-count entry and status: completed in first pass
+  - broader page titles, button text, form labels, result summaries, and friendly validation messages: later passes
 - Keep scientific field names stable where appropriate:
   - `CFU/mL`
   - `OD600`
@@ -39,13 +35,20 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - translation dictionary
    - `tr(key, language)` helper
    - fallback behavior when a key is missing
+   - Status: completed.
 2. Add a lightweight settings helper for the selected language.
+   - Status: completed with local user settings.
 3. Add a language selector to the main window header or About/settings area.
+   - Status: completed in the main window header.
 4. Refactor one page first, preferably About or Colony Counter, to validate the pattern.
+   - Status: completed for About and Colony Counter quick workflow.
 5. Expand translations module by module:
    - MainWindow navigation
+     - Status: completed.
    - About
+     - Status: completed.
    - Colony Counter
+     - Status: partial; quick workflow, status, preview labels, and core messages completed.
    - Dilution
    - CFU
    - Standard Curve
@@ -57,6 +60,15 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - supported language switching
    - MainWindow navigation labels in Chinese and English
    - Colony Counter quick status in Chinese and English
+   - Status: completed.
+
+## Current Implementation Notes
+
+- Chinese remains the default UI language.
+- The selected language is stored locally with `QSettings`.
+- The main window updates visible labels in place, so switching language does not recreate pages or clear current user input.
+- First-pass English coverage is intentionally scoped to navigation, About, and the Colony Counter quick-count workflow.
+- Scientific and data fields remain stable: `CFU/mL`, `PCR`, `R²`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Out Of Scope
 

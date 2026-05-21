@@ -49,3 +49,26 @@ def test_colony_counter_quick_flow_updates_count_summary(tmp_path, monkeypatch):
     assert "corrected_count=3" in widget.quick_status.text()
     assert "CFU/mL" in widget.quick_status.text()
     assert "image_quality_flag" in widget.quick_status.text()
+
+
+def test_colony_counter_quick_status_switches_between_chinese_and_english(tmp_path, monkeypatch):
+    monkeypatch.setenv("BIOLABMATE_DATA_DIR", str(tmp_path))
+    _app()
+    widget = ColonyCounterWidget(DatabaseManager(), language="en")
+
+    assert widget.input_tabs.tabText(0) == "Quick Count"
+    assert widget.quick_status.text() == "Ready: import an image to count colonies and calculate CFU/mL"
+
+    widget.set_image_array(_demo_plate())
+    widget.detect()
+
+    assert "Done:" in widget.quick_status.text()
+    assert "auto_count=3" in widget.quick_status.text()
+    assert "corrected_count=3" in widget.quick_status.text()
+    assert "image_quality_flag=Good" in widget.quick_status.text()
+
+    widget.set_language("zh")
+
+    assert widget.input_tabs.tabText(0) == "快速计数"
+    assert "已完成：" in widget.quick_status.text()
+    assert "auto_count=3" in widget.quick_status.text()

@@ -41,6 +41,11 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
   - glare/artifact 面积比例与图像质量 warning
   - 人工删除 colony_id、人工新增数量和 corrected_count
   - 基于 auto_count 或 corrected_count 计算 CFU/mL
+- 中英文界面切换（v0.7.0-dev）
+  - 默认中文界面
+  - 主窗口顶部可切换 `中文` / `English`
+  - 第一阶段已覆盖主窗口导航、About 页面、Colony Counter 快速计数入口和状态摘要
+  - 切换语言不会清空用户当前输入
 - 实验记录与 Excel 导出
   - SQLite 本地历史记录
   - 按实验类型筛选历史记录
@@ -58,7 +63,7 @@ Colony Counter 第一版只使用传统图像处理和人工校正，不训练�
 
 ## v0.7.0-dev 规划
 
-`v0.7.0-dev` 进入双语界面开发阶段，目标是在不改变核心计算逻辑的前提下增加中文/English 语言选项。优先支持导航、页面标题、按钮、表单标签、结果摘要、错误提示、About 页面和导出说明的双语切换。详细计划见 `docs/roadmap_v0.7.0.md`。
+`v0.7.0-dev` 进入双语界面开发阶段，目标是在不改变核心计算逻辑的前提下增加中文/English 语言选项。第一阶段已经实现本地翻译层、语言设置保存、主窗口语言选择、导航栏、About 页面以及 Colony Counter 快速计数入口和状态摘要的双语切换。科学字段如 `CFU/mL`、`PCR`、`R²`、`colony_id`、`auto_count`、`corrected_count` 保持稳定。详细计划见 `docs/roadmap_v0.7.0.md`。
 
 ## 安装方法
 
@@ -128,7 +133,7 @@ dist/BioLabMate/BioLabMate
 python -m pytest
 ```
 
-测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、SQLite 历史记录、历史筛选后重新导出和 Excel 导出。
+测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、SQLite 历史记录、历史筛选后重新导出、Excel 导出和 v0.7.0-dev 双语界面切换。
 
 发布前建议同时运行：
 

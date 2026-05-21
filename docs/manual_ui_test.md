@@ -14,6 +14,7 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
    - 配液与稀释
    - 微生物 CFU
    - 标准曲线
+   - PCR Master Mix
    - 实验历史
    - About
 

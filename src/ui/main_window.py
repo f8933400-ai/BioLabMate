@@ -5,7 +5,9 @@ from __future__ import annotations
 import sys
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
+    QApplication,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -29,6 +31,7 @@ from src.utils import APP_NAME
 
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
+        self._set_application_font()
         super().__init__()
         self.setWindowTitle(APP_NAME)
         self.resize(1180, 760)
@@ -87,10 +90,18 @@ class MainWindow(QMainWindow):
         if callable(refresh):
             refresh()
 
+    @staticmethod
+    def _set_application_font() -> None:
+        app = QApplication.instance()
+        if app is None:
+            return
+        family = "Microsoft YaHei" if sys.platform.startswith("win") else "Arial"
+        app.setFont(QFont(family, 10))
+
     def _stylesheet(self) -> str:
-        font_family = 'Arial, "PingFang SC", "Helvetica Neue", sans-serif'
+        font_family = 'Arial, "PingFang SC", "Helvetica Neue"'
         if sys.platform.startswith("win"):
-            font_family = '"Microsoft YaHei", Arial, sans-serif'
+            font_family = '"Microsoft YaHei", Arial'
 
         stylesheet = """
         QMainWindow, QWidget {

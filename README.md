@@ -2,7 +2,7 @@
 
 BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于辅助常见湿实验计算、数据整理、实验记录保存和 Excel 报告导出。项目仅用于学习、作品集展示和本科实验数据练习，不替代正式实验室 SOP、GMP 系统、LIMS 系统或授权实验复核。
 
-当前版本：v0.1.0 MVP。
+当前开发版本：v0.2.0-dev。稳定基线版本：v0.1.0 MVP。
 
 ## 功能列表
 
@@ -102,7 +102,7 @@ dist/BioLabMate/BioLabMate
 python -m pytest
 ```
 
-测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、SQLite 历史记录和 Excel 导出。
+测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、SQLite 历史记录和 Excel 导出。
 
 发布前建议同时运行：
 
@@ -129,7 +129,7 @@ pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data;demo_
 
 Windows 打包与人工 UI 验收仍需在真实 Windows 机器上完成。请按 [docs/windows_validation.md](docs/windows_validation.md) 执行源码启动、`run_windows.bat`、PyInstaller 打包、`dist\BioLabMate\BioLabMate.exe` 启动和人工功能检查。
 
-如果暂时没有 Windows 电脑，可以推送到 GitHub 后运行 `Windows Build` GitHub Actions workflow。该 CI 会在 `windows-latest` 上安装依赖、运行 `pytest`、执行 PyInstaller 打包，并上传名为 `BioLabMate-windows-v0.1.0-ci` 的 artifact。CI 不能替代真实 Windows 桌面人工点击测试，因此 Windows manual UI validation 仍为 pending。
+如果暂时没有 Windows 电脑，可以推送到 GitHub 后运行 `Windows Build` GitHub Actions workflow。该 CI 会在 `windows-latest` 上安装依赖、运行 `pytest`、执行 PyInstaller 打包，并上传名为 `BioLabMate-windows-v0.2.0-dev-ci` 的 artifact。CI 不能替代真实 Windows 桌面人工点击测试，因此 Windows manual UI validation 仍为 pending。
 
 ## macOS 打包
 
@@ -153,7 +153,7 @@ pyinstaller --noconfirm packaging/BioLabMate.spec
 
 ## Demo 数据说明
 
-`demo_data/cfu_demo.csv` 和 `demo_data/standard_curve_demo.csv` 均为模拟数据，仅用于界面演示、测试和本科实验数据练习。请勿把 demo 数据当作真实实验结果。
+`demo_data/cfu_demo.csv`、`demo_data/standard_curve_demo.csv` 和 `demo_data/pcr_demo.csv` 均为模拟数据，仅用于界面演示、测试和本科实验数据练习。请勿把 demo 数据当作真实实验结果。
 
 ## 项目边界声明
 
@@ -174,8 +174,8 @@ pyinstaller --noconfirm packaging/BioLabMate.spec
 
 中文：
 
-> 开发 BioLabMate，本科生物实验计算与记录桌面应用，基于 Python、PySide6、SQLite、pandas、openpyxl 和 matplotlib，实现 C1V1 稀释、CFU/mL、多平板统计、标准曲线回归、实验历史保存与 Excel 报告导出，并使用 pytest 覆盖核心计算逻辑。
+> 开发 BioLabMate，本科生物实验计算与记录桌面应用，基于 Python、PySide6、SQLite、pandas、openpyxl 和 matplotlib，实现 C1V1 稀释、CFU/mL、多平板统计、标准曲线回归、PCR master mix 计算、实验历史保存与 Excel 报告导出，并使用 pytest 覆盖核心计算逻辑。
 
 English:
 
-> Built BioLabMate, a local desktop toolkit for undergraduate biology lab calculation and record keeping. Implemented dilution calculation, CFU/mL analysis, multi-plate statistics, standard curve regression, SQLite experiment history, and Excel report export using Python, PySide6, pandas, openpyxl, matplotlib, and pytest.
+> Built BioLabMate, a local desktop toolkit for undergraduate biology lab calculation and record keeping. Implemented dilution calculation, CFU/mL analysis, multi-plate statistics, standard curve regression, PCR master mix planning, SQLite experiment history, and Excel report export using Python, PySide6, pandas, openpyxl, matplotlib, and pytest.

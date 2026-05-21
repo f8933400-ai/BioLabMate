@@ -165,6 +165,7 @@ class PlateMapWidget(QWidget):
 
     def calculate(self) -> None:
         payload = self._input_payload()
+        self._clear_results()
         try:
             rows = create_plate_map(**payload)
         except PlateMapError as exc:
@@ -176,6 +177,18 @@ class PlateMapWidget(QWidget):
         self.result_summary = f"{len(rows)} wells planned"
         self._render_plate(rows)
         self._render_results(rows)
+
+    def _clear_results(self) -> None:
+        self.input_data = []
+        self.result_data = []
+        self.result_summary = ""
+        for row_index in range(len(ROWS)):
+            for column_index in range(len(COLUMNS)):
+                item = self.plate_table.item(row_index, column_index)
+                item.setText("")
+                item.setBackground(QColor("#ffffff"))
+        self.result_table.setRowCount(0)
+        self.result_box.clear()
 
     def _render_plate(self, rows: list[dict[str, int | str]]) -> None:
         for row_index in range(len(ROWS)):

@@ -66,3 +66,29 @@ def test_plate_map_rejects_capacity_overflow():
             positive_control_count=0,
             negative_control_count=0,
         )
+
+
+def test_plate_map_accepts_exact_capacity():
+    rows = create_plate_map(
+        sample_prefix="S",
+        sample_count=48,
+        replicates=2,
+        blank_count=0,
+        positive_control_count=0,
+        negative_control_count=0,
+    )
+
+    assert len(rows) == 96
+    assert rows[-1]["well"] == "H12"
+
+
+def test_plate_map_rejects_empty_sample_prefix():
+    with pytest.raises(PlateMapError):
+        create_plate_map(
+            sample_prefix=" ",
+            sample_count=1,
+            replicates=1,
+            blank_count=0,
+            positive_control_count=0,
+            negative_control_count=0,
+        )

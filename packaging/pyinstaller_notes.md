@@ -2,6 +2,12 @@
 
 ## Example Commands
 
+Install packaging dependencies first:
+
+```bash
+python -m pip install -r requirements-dev.txt -c constraints.txt
+```
+
 Windows:
 
 ```powershell

@@ -44,6 +44,12 @@ Windows PowerShell 激活虚拟环境：
 .\.venv\Scripts\Activate.ps1
 ```
 
+开发、测试或打包时安装开发依赖：
+
+```bash
+python -m pip install -r requirements-dev.txt -c constraints.txt
+```
+
 ## 本地运行
 
 ```bash
@@ -69,6 +75,12 @@ python -c "import app; from src.ui.main_window import MainWindow; print('import 
 
 ## Windows 打包
 
+打包前请安装开发依赖：
+
+```powershell
+python -m pip install -r requirements-dev.txt -c constraints.txt
+```
+
 ```powershell
 pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data;demo_data" app.py
 ```
@@ -76,6 +88,12 @@ pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data;demo_
 更多说明见 `packaging/build_windows.md`。
 
 ## macOS 打包
+
+打包前请安装开发依赖：
+
+```bash
+python -m pip install -r requirements-dev.txt -c constraints.txt
+```
 
 ```bash
 pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data:demo_data" app.py

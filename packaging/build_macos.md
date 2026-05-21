@@ -12,11 +12,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-3. Install dependencies:
+3. Install development and packaging dependencies:
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt -c constraints.txt
+python -m pip install -r requirements-dev.txt -c constraints.txt
 ```
 
 4. Run tests:

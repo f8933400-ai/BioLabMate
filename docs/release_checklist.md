@@ -1,6 +1,6 @@
-# BioLabMate v0.4.0-dev Development Checklist
+# BioLabMate v0.5.0-dev Development Checklist
 
-Use this checklist while developing and checking v0.4.0-dev. All demo data used during this checklist must remain simulated.
+Use this checklist while developing and checking v0.5.0-dev. All demo data used during this checklist must remain simulated.
 
 ## Current Verification Environment
 
@@ -84,9 +84,10 @@ Use this checklist while developing and checking v0.4.0-dev. All demo data used 
 - [ ] Save one PCR calculation to history.
 - [x] Save one Plate / Lane Map record to history.
 - [x] Save one Gel Lane Map record to history.
-- [ ] Open the history page and filter by experiment type.
-- [ ] Select each saved record and confirm full input data, calculation result, notes, and chart/attachment path appear in the detail panel.
-- [ ] Use "从历史重新导出 Excel" and confirm the generated workbook opens.
+- [x] Open the history page and filter by experiment type.
+- [x] Confirm filtering by experiment type keeps the correct selected record.
+- [x] Select a saved record and confirm input data, calculation result, notes, and chart/attachment path appear in clearly labeled detail sections.
+- [x] Use "从历史重新导出 Excel" and confirm the generated workbook opens.
 
 ## macOS Packaging
 
@@ -115,5 +116,5 @@ Use this checklist while developing and checking v0.4.0-dev. All demo data used 
 - [ ] Confirm no real experimental data is packaged.
 - [ ] Confirm `.venv`, `__pycache__`, `.pytest_cache`, `build`, and `dist` are not included in version control.
 - [ ] Confirm README, packaging notes, and this checklist match the final release commands.
-- [ ] Review `docs/roadmap_v0.4.0.md`.
-- [ ] Write v0.4.0-dev release notes before promoting this branch to a release candidate.
+- [ ] Review `docs/roadmap_v0.5.0.md`.
+- [ ] Write v0.5.0-dev release notes before promoting this branch to a release candidate.

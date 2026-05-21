@@ -2,7 +2,7 @@
 
 BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于辅助常见湿实验计算、数据整理、实验记录保存和 Excel 报告导出。项目仅用于学习、作品集展示和本科实验数据练习，不替代正式实验室 SOP、GMP 系统、LIMS 系统或授权实验复核。
 
-当前开发版本：v0.4.0-dev。稳定基线版本：v0.1.0 MVP。
+当前开发版本：v0.5.0-dev。稳定基线版本：v0.1.0 MVP。
 
 ## 功能列表
 
@@ -35,13 +35,15 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
 - 实验记录与 Excel 导出
   - SQLite 本地历史记录
   - 按实验类型筛选历史记录
+  - 历史详情按实验信息、输入数据、计算结果、备注和附件路径分区展示
+  - 支持从选中的历史记录重新导出 Excel
   - Excel 导出包含 `Experiment_Info`、`Input_Data`、`Calculation_Result`、`Notes`
 
-## v0.4.0-dev 开发说明
+## v0.5.0-dev 开发说明
 
-`v0.4.0-dev` 分支用于在现有 Plate / Lane Map 页面中补充 Gel Lane Map MVP。v0.1.0 tag 不移动，仍代表已经完成 macOS 本地源码运行、打包版运行和人工 UI 测试的 MVP 基线。
+`v0.5.0-dev` 分支优先增强实验历史与报告复核体验，而不是继续新增计算器。v0.1.0 tag 不移动，仍代表已经完成 macOS 本地源码运行、打包版运行和人工 UI 测试的 MVP 基线。
 
-v0.4.0-dev 保留基础 96 孔板排版，并新增凝胶电泳 lane 排版。Gel Lane Map 只做 lane 编号、Marker / Ladder、Positive Control、Negative Control、样本编号、expected_size_bp 和 notes，不做凝胶图像渲染、条带检测或分析判读。Windows 验证仍为 pending。
+v0.5.0-dev 保留 v0.4.0-dev 的 96 孔板排版和 Gel Lane Map MVP，并增强历史记录详情页：筛选后自动选择当前记录，详情区更清楚展示 input data、calculation result、notes 和附件路径，历史记录可重新导出为 Excel。Windows 验证仍为 pending。
 
 当前项目没有配置 GitHub remote，且暂时不上传 GitHub，因此 GitHub Actions Windows CI 和 Windows artifact 下载暂时无法执行。Windows 真实人工验证也仍为 pending。
 
@@ -111,7 +113,7 @@ dist/BioLabMate/BioLabMate
 python -m pytest
 ```
 
-测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、SQLite 历史记录和 Excel 导出。
+测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、SQLite 历史记录、历史筛选后重新导出和 Excel 导出。
 
 发布前建议同时运行：
 

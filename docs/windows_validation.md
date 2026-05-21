@@ -119,7 +119,7 @@ dist\BioLabMate\BioLabMate.exe
 If successful, GitHub Actions uploads the one-dir package as an artifact named:
 
 ```text
-BioLabMate-windows-v0.4.0-dev-ci
+BioLabMate-windows-v0.5.0-dev-ci
 ```
 
 CI can verify Windows dependency installation, automated tests, PyInstaller packaging, expected output paths, and bundled files. CI cannot replace real manual UI clicking, chart rendering inspection, Excel export inspection, or Windows Defender/SmartScreen behavior checks on a real Windows desktop. Windows manual UI validation remains pending until completed on a real Windows machine.

@@ -92,6 +92,36 @@ dist\BioLabMate\BioLabMate.exe
 
 The packaged app should open the same desktop UI as the source version.
 
+## CI Validation Without A Windows Computer
+
+If you do not have a Windows computer, push the repository to GitHub and run the `Windows Build` GitHub Actions workflow. The workflow file is:
+
+```text
+.github/workflows/windows-build.yml
+```
+
+The workflow uses `windows-latest` and Python 3.11 to run:
+
+```powershell
+python -m pip install -r requirements-dev.txt -c constraints.txt
+python -m pytest
+pyinstaller --noconfirm packaging\BioLabMate.spec
+```
+
+It then checks that this executable exists:
+
+```text
+dist\BioLabMate\BioLabMate.exe
+```
+
+If successful, GitHub Actions uploads the one-dir package as an artifact named:
+
+```text
+BioLabMate-windows-v0.1.0-ci
+```
+
+CI can verify Windows dependency installation, automated tests, PyInstaller packaging, expected output paths, and bundled files. CI cannot replace real manual UI clicking, chart rendering inspection, Excel export inspection, or Windows Defender/SmartScreen behavior checks on a real Windows desktop. Windows manual UI validation remains pending until completed on a real Windows machine.
+
 ## Manual Test Checklist
 
 Complete these checks from the source app and repeat the key checks from the packaged app.

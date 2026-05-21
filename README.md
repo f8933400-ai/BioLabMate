@@ -119,6 +119,8 @@ pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data;demo_
 
 Windows 打包与人工 UI 验收仍需在真实 Windows 机器上完成。请按 [docs/windows_validation.md](docs/windows_validation.md) 执行源码启动、`run_windows.bat`、PyInstaller 打包、`dist\BioLabMate\BioLabMate.exe` 启动和人工功能检查。
 
+如果暂时没有 Windows 电脑，可以推送到 GitHub 后运行 `Windows Build` GitHub Actions workflow。该 CI 会在 `windows-latest` 上安装依赖、运行 `pytest`、执行 PyInstaller 打包，并上传名为 `BioLabMate-windows-v0.1.0-ci` 的 artifact。CI 不能替代真实 Windows 桌面人工点击测试，因此 Windows manual UI validation 仍为 pending。
+
 ## macOS 打包
 
 打包前请安装开发依赖：

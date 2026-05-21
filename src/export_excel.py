@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -33,6 +34,12 @@ def _normalise_rows(data: Any) -> list[dict[str, Any]]:
     return [{"value": data}]
 
 
+def _excel_value(value: Any) -> Any:
+    if isinstance(value, (dict, list, tuple)):
+        return json.dumps(value, ensure_ascii=False, default=str)
+    return value
+
+
 def _write_title(sheet, title: str) -> None:
     sheet["A1"] = title
     sheet["A1"].fill = TITLE_FILL
@@ -61,7 +68,7 @@ def _write_rows(sheet, data: Any, start_row: int = 3) -> int:
 
     for row_index, row in enumerate(rows, start=start_row + 1):
         for column_index, header in enumerate(headers, start=1):
-            sheet.cell(row=row_index, column=column_index, value=row.get(header))
+            sheet.cell(row=row_index, column=column_index, value=_excel_value(row.get(header)))
     return start_row + len(rows) + 1
 
 

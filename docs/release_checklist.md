@@ -89,6 +89,8 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Confirm filtering by experiment type keeps the correct selected record.
 - [x] Select a saved record and confirm input data, calculation result, notes, and chart/attachment path appear in clearly labeled detail sections.
 - [x] Use "从历史重新导出 Excel" and confirm the generated workbook opens.
+- [x] Filter by `Colony Counter` and confirm the selected record detail shows input, result, notes, and attachment path.
+- [x] Re-export a Colony Counter history record with nested result payloads.
 
 ## Colony Counter
 
@@ -103,6 +105,10 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Confirm low-count and TNTC/crowded warnings are tested.
 - [x] Confirm glare/artifact area quality flag is tested.
 - [x] Confirm `demo_data/colony_counter_demo.png` is simulated and detectable.
+- [x] Run `demo_data/colony_counter_demo.png` release-candidate smoke flow and confirm auto count is 8.
+- [x] Confirm `demo_data/colony_counter_demo.png` quality flag is `Good`.
+- [x] Apply manual correction and confirm corrected count and CFU/mL.
+- [x] Save a Colony Counter demo result to history.
 - [x] Export Colony Counter Excel report and confirm `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes` sheets exist.
 - [ ] Manually test with simulated JPG/PNG images before treating this branch as a release candidate.
 
@@ -134,5 +140,5 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [ ] Confirm no real experimental data is packaged.
 - [ ] Confirm `.venv`, `__pycache__`, `.pytest_cache`, `build`, and `dist` are not included in version control.
 - [ ] Confirm README, packaging notes, and this checklist match the final release commands.
-- [ ] Review `docs/roadmap_v0.6.0.md`.
-- [ ] Write v0.6.0-dev release notes before promoting this branch to a release candidate.
+- [x] Review `docs/roadmap_v0.6.0.md`.
+- [x] Write v0.6.0-dev release notes before promoting this branch to a release candidate.

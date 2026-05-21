@@ -44,3 +44,20 @@ def test_colony_counter_export_contains_review_sheets(tmp_path):
         workbook.sheetnames
     )
     assert workbook["Notes"]["B3"].value == "review_statement"
+
+
+def test_excel_export_serializes_nested_history_payloads(tmp_path):
+    output_path = tmp_path / "nested_history_report.xlsx"
+
+    export_experiment_to_excel(
+        output_path,
+        {"experiment_name": "Nested", "date": "2026-05-21", "operator": "Student", "experiment_type": "Colony Counter"},
+        [{"settings": {"threshold_method": "otsu"}}],
+        [{"cfu_result": {"corrected_count": 9}, "colony_table": [{"colony_id": 1}]}],
+        "Nested payload export test.",
+    )
+
+    workbook = load_workbook(output_path)
+
+    assert '"corrected_count": 9' in workbook["Calculation_Result"]["A4"].value
+    assert '"colony_id": 1' in workbook["Calculation_Result"]["B4"].value

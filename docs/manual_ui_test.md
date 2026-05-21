@@ -92,7 +92,7 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 ## Colony Counter Module
 
 1. Open Colony Counter.
-2. Choose a simulated JPG/PNG colony image.
+2. Choose `demo_data/colony_counter_demo.png`.
 3. Fill `sample_id`, dilution factor, plated volume, medium, incubation time, and notes.
 4. Run colony detection.
 5. Confirm the original image, mask preview, and overlay annotation image are visible.

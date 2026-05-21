@@ -102,6 +102,7 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Confirm CFU/mL calculation uses selected count, dilution factor, and plated volume.
 - [x] Confirm low-count and TNTC/crowded warnings are tested.
 - [x] Confirm glare/artifact area quality flag is tested.
+- [x] Confirm `demo_data/colony_counter_demo.png` is simulated and detectable.
 - [x] Export Colony Counter Excel report and confirm `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes` sheets exist.
 - [ ] Manually test with simulated JPG/PNG images before treating this branch as a release candidate.
 
@@ -111,7 +112,7 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Open the rebuilt `dist/BioLabMate/BioLabMate`.
 - [x] Confirm the rebuilt packaged one-dir executable starts the desktop UI.
 - [x] Confirm the rebuilt `dist/BioLabMate/BioLabMate` exists and is executable.
-- [x] Confirm the rebuilt `dist/BioLabMate/_internal/demo_data` contains `cfu_demo.csv`, `standard_curve_demo.csv`, and `pcr_demo.csv`.
+- [x] Confirm the rebuilt `dist/BioLabMate/_internal/demo_data` contains `cfu_demo.csv`, `standard_curve_demo.csv`, `pcr_demo.csv`, and `colony_counter_demo.png`.
 - [x] Run an offscreen smoke test for the rebuilt `dist/BioLabMate/BioLabMate`.
 - [x] Current local note: `dist/BioLabMate/BioLabMate` was rebuilt after the v0.6.0-dev Colony Counter commit and starts in an offscreen smoke test.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.

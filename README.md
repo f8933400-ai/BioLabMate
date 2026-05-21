@@ -173,7 +173,7 @@ pyinstaller --noconfirm packaging/BioLabMate.spec
 
 ## Demo 数据说明
 
-`demo_data/cfu_demo.csv`、`demo_data/standard_curve_demo.csv` 和 `demo_data/pcr_demo.csv` 均为模拟数据，仅用于界面演示、测试和本科实验数据练习。请勿把 demo 数据当作真实实验结果。
+`demo_data/cfu_demo.csv`、`demo_data/standard_curve_demo.csv`、`demo_data/pcr_demo.csv` 和 `demo_data/colony_counter_demo.png` 均为模拟数据，仅用于界面演示、测试和本科实验数据练习。请勿把 demo 数据当作真实实验结果。
 
 ## 项目边界声明
 

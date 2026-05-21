@@ -6,6 +6,7 @@ from src.calculations.colony_counter import (
     apply_manual_correction,
     calculate_cfu_ml,
     detect_colonies,
+    load_image,
 )
 
 
@@ -79,3 +80,12 @@ def test_glare_area_sets_image_quality_warning():
     assert result.artifact_area_percent > 15
     assert result.image_quality_flag == "Poor"
     assert result.warnings
+
+
+def test_demo_colony_image_is_detectable():
+    image = load_image("demo_data/colony_counter_demo.png")
+
+    result = detect_colonies(image, DetectionSettings(min_area=80, max_area=900, min_circularity=0.45))
+
+    assert result.auto_count == 8
+    assert result.image_quality_flag == "Good"

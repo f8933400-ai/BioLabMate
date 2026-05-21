@@ -11,4 +11,5 @@ data/
 *.db
 *.xlsx
 *.png
+!demo_data/colony_counter_demo.png
 !docs/screenshots/.gitkeep

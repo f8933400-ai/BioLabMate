@@ -88,6 +88,7 @@ Colony Counter boundary conditions:
 - Count below 30 should show a low-count warning.
 - Count above 300 should show a TNTC/crowded-plate warning.
 - Final count and CFU/mL require human review.
+- `demo_data/colony_counter_demo.png` is a synthetic image only and must not be treated as experimental data.
 
 ## Manual Checks
 

@@ -58,6 +58,32 @@ python app.py
 
 应用本地运行，不依赖云服务，也不需要用户部署服务器。SQLite 数据库默认保存在用户本地应用数据目录；测试时可用 `BIOLABMATE_DATA_DIR` 指定其他目录。
 
+## 如何打开 UI 测试
+
+`pytest` 只验证计算逻辑和部分导出逻辑，不代表桌面窗口已经完成了人工验收。发布前请至少实际打开一次 PySide6 桌面窗口。
+
+1. 源码运行：
+
+```bash
+python app.py
+```
+
+2. macOS 双击启动：
+
+双击 `run_macos.command`。如果 macOS 提示没有执行权限，先在项目目录运行：
+
+```bash
+chmod +x run_macos.command
+```
+
+3. 打包后运行：
+
+```bash
+dist/BioLabMate/BioLabMate
+```
+
+如果生成的是 `.app`，也可以双击 `dist/BioLabMate.app`。人工测试步骤见 `docs/manual_ui_test.md`。
+
 ## 测试方法
 
 ```bash

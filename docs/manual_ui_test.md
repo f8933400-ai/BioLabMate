@@ -32,9 +32,11 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 2. Use the top language selector to choose `English`.
 3. Confirm the left navigation changes to `Dilution`, `Microbial CFU`, `Standard Curve`, `PCR Master Mix`, `Plate / Lane Map`, `Colony Counter`, `History`, and `About`.
 4. Confirm the About page boundary statement is shown in English.
-5. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
-6. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
-7. Confirm scientific fields remain stable, including `CFU/mL`, `PCR`, `R²`, `colony_id`, `auto_count`, and `corrected_count`.
+5. Open Dilution and confirm the page title is `Dilution Calculator`, the C1V1 group remains `C1V1 = C2V2`, and the primary button reads `Calculate Dilution`.
+6. Enter a value in the Dilution stock concentration field, switch back to `中文`, and confirm the typed value remains in the field.
+7. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
+8. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
+9. Confirm scientific fields remain stable, including `CFU/mL`, `C1V1 = C2V2`, `PCR`, `R²`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Dilution Module
 
@@ -45,6 +47,8 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
    - Final volume: `50`
 3. Click the dilution calculation button.
 4. Confirm the result shows stock volume, diluent volume, and calculation process.
+5. Switch to `English` and confirm Dilution labels, buttons, result text, save/export prompts, and friendly validation messages are shown in English.
+6. Confirm switching languages does not clear entered values in the Dilution module.
 
 ## CFU Module
 
@@ -153,5 +157,6 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 - Language switching without clearing current user input: passed.
 - About page English boundary statement: passed.
 - Colony Counter quick entry and quick status in English: passed.
+- Dilution full bilingual pass: passed for title, groups, labels, buttons, result text, validation, save/export prompts, and input preservation.
 - Colony Counter scientific fields remain stable: passed.
 - Windows validation: pending. This checklist does not claim Windows has been verified.

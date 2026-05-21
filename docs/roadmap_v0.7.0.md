@@ -15,9 +15,11 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
   - left navigation labels: completed in first pass
   - About page boundary statement: completed in first pass
   - Colony Counter quick-count entry and status: completed in first pass
-  - broader page titles, button text, form labels, result summaries, and friendly validation messages: later passes
+  - Dilution page title, group titles, form labels, buttons, result summaries, friendly validation messages, and save/export prompts: completed in second pass
+  - broader page titles, button text, form labels, result summaries, and friendly validation messages for remaining modules: later passes
 - Keep scientific field names stable where appropriate:
   - `CFU/mL`
+  - `C1V1 = C2V2`
   - `OD600`
   - `PCR`
   - `R²`
@@ -50,6 +52,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - Colony Counter
      - Status: partial; quick workflow, status, preview labels, and core messages completed.
    - Dilution
+     - Status: completed as the second-pass full-module example.
    - CFU
    - Standard Curve
    - PCR
@@ -60,6 +63,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - supported language switching
    - MainWindow navigation labels in Chinese and English
    - Colony Counter quick status in Chinese and English
+   - Dilution Chinese/English labels, input preservation, and English error prompts
    - Status: completed.
 
 ## Current Implementation Notes
@@ -67,8 +71,9 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
 - Chinese remains the default UI language.
 - The selected language is stored locally with `QSettings`.
 - The main window updates visible labels in place, so switching language does not recreate pages or clear current user input.
-- First-pass English coverage is intentionally scoped to navigation, About, and the Colony Counter quick-count workflow.
-- Scientific and data fields remain stable: `CFU/mL`, `PCR`, `R²`, `colony_id`, `auto_count`, and `corrected_count`.
+- First-pass English coverage was intentionally scoped to navigation, About, and the Colony Counter quick-count workflow.
+- Second-pass English coverage uses Dilution as the first complete module example.
+- Scientific and data fields remain stable: `CFU/mL`, `C1V1 = C2V2`, `PCR`, `R²`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Out Of Scope
 

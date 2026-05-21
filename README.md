@@ -45,6 +45,7 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
   - 默认中文界面
   - 主窗口顶部可切换 `中文` / `English`
   - 第一阶段已覆盖主窗口导航、About 页面、Colony Counter 快速计数入口和状态摘要
+  - 第二阶段以 Dilution 模块作为完整示范，覆盖页面标题、分组标题、表单标签、按钮、结果摘要、友好错误、保存和导出提示
   - 切换语言不会清空用户当前输入
 - 实验记录与 Excel 导出
   - SQLite 本地历史记录
@@ -63,7 +64,7 @@ Colony Counter 第一版只使用传统图像处理和人工校正，不训练�
 
 ## v0.7.0-dev 规划
 
-`v0.7.0-dev` 进入双语界面开发阶段，目标是在不改变核心计算逻辑的前提下增加中文/English 语言选项。第一阶段已经实现本地翻译层、语言设置保存、主窗口语言选择、导航栏、About 页面以及 Colony Counter 快速计数入口和状态摘要的双语切换。科学字段如 `CFU/mL`、`PCR`、`R²`、`colony_id`、`auto_count`、`corrected_count` 保持稳定。详细计划见 `docs/roadmap_v0.7.0.md`。
+`v0.7.0-dev` 进入双语界面开发阶段，目标是在不改变核心计算逻辑的前提下增加中文/English 语言选项。第一阶段已经实现本地翻译层、语言设置保存、主窗口语言选择、导航栏、About 页面以及 Colony Counter 快速计数入口和状态摘要的双语切换。第二阶段选择 Dilution 模块做完整双语示范。科学字段如 `CFU/mL`、`C1V1 = C2V2`、`PCR`、`R²`、`OD600`、`colony_id`、`auto_count`、`corrected_count` 保持稳定。详细计划见 `docs/roadmap_v0.7.0.md`。
 
 ## 安装方法
 

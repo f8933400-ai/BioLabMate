@@ -5,6 +5,8 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel, QScrollArea, QVBoxLayout, QWidget
 
+from src.version import APP_DISPLAY_NAME
+
 
 class AboutWidget(QWidget):
     def __init__(self) -> None:
@@ -18,7 +20,7 @@ class AboutWidget(QWidget):
         content_layout = QVBoxLayout(content)
         content_layout.setAlignment(Qt.AlignTop)
 
-        title = QLabel("BioLabMate")
+        title = QLabel(APP_DISPLAY_NAME)
         title.setStyleSheet("font-size: 24px; font-weight: 700; color: #0f766e;")
         content_layout.addWidget(title)
 
@@ -40,4 +42,3 @@ class AboutWidget(QWidget):
 
         scroll.setWidget(content)
         layout.addWidget(scroll)
-

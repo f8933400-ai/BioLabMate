@@ -2,18 +2,26 @@
 
 Use this checklist before tagging or distributing a Windows `.exe` or macOS `.app`. All demo data used during this checklist must remain simulated.
 
+## Current Verification Environment
+
+- macOS local development environment
+- Python 3.14.4
+- PySide6 6.11.1
+- PyInstaller 6.20.0
+
 ## Environment
 
-- [ ] Create a clean virtual environment with Python 3.11 or 3.12.
-- [ ] Install release/dev dependencies with `python -m pip install -r requirements-dev.txt -c constraints.txt`.
-- [ ] Run `python -m pytest` and confirm all tests pass.
+- [x] Install release/dev dependencies with `python -m pip install -r requirements-dev.txt -c constraints.txt`.
+- [x] Run `python -m pytest` and confirm all tests pass.
+- [ ] Re-test on a clean Python 3.11 or 3.12 environment before public distribution.
 
 ## Launch App
 
-- [ ] Start the app with `python app.py`.
-- [ ] Confirm the main window title shows `BioLabMate`.
-- [ ] Confirm the left navigation contains the MVP modules only: dilution, CFU, standard curve, history, and About.
-- [ ] Confirm the About page states the learning/portfolio boundary and simulated demo data disclaimer.
+- [x] Start the app from source with `python app.py` / `.venv/bin/python app.py` on macOS.
+- [x] macOS local manual UI test passed.
+- [x] Confirm the main window title shows `BioLabMate`.
+- [x] Confirm the left navigation contains the MVP modules only: dilution, CFU, standard curve, history, and About.
+- [x] Confirm the About page states the learning/portfolio boundary and simulated demo data disclaimer.
 
 ## Dilution Calculator
 
@@ -53,15 +61,15 @@ Use this checklist before tagging or distributing a Windows `.exe` or macOS `.ap
 
 ## macOS Packaging
 
-- [ ] Build on a real macOS machine with Python 3.11 or 3.12.
-- [ ] Run `pyinstaller --noconfirm packaging/BioLabMate.spec`.
-- [ ] Open `dist/BioLabMate/BioLabMate` or the generated app bundle, depending on the chosen PyInstaller mode.
+- [x] Build one-dir package on macOS with `pyinstaller --noconfirm packaging/BioLabMate.spec`.
+- [x] Open `dist/BioLabMate/BioLabMate`.
+- [x] Confirm the packaged one-dir executable starts the desktop UI.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.
 - [ ] Confirm the SQLite database is created under `~/Library/Application Support/BioLabMate`.
 
 ## Windows Packaging
 
-- [ ] Build on a real Windows machine with Python 3.11 or 3.12.
+- [ ] Build on a real Windows machine with Python 3.11 or 3.12. Pending verification.
 - [ ] Run `pyinstaller --noconfirm packaging\BioLabMate.spec`.
 - [ ] Open the generated `BioLabMate.exe`.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.

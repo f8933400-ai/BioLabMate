@@ -2,6 +2,8 @@
 
 BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于辅助常见湿实验计算、数据整理、实验记录保存和 Excel 报告导出。项目仅用于学习、作品集展示和本科实验数据练习，不替代正式实验室 SOP、GMP 系统、LIMS 系统或授权实验复核。
 
+当前版本：v0.1.0 MVP。
+
 ## 功能列表
 
 - 配液与稀释计算器
@@ -150,6 +152,7 @@ pyinstaller --noconfirm packaging/BioLabMate.spec
 - 仅保存本地 SQLite 历史记录；没有云同步。
 - 图表与 Excel 导出用于课程练习和作品集展示，不用于正式放行记录。
 - 打包命令需在真实 Windows/macOS 机器上分别验证。
+- Windows 打包与人工 UI 验收仍需在真实 Windows 机器上完成。
 
 ## 简历项目描述
 

@@ -1,0 +1,2 @@
+"""BioLabMate application package."""
+

@@ -1,0 +1,8 @@
+type,sample_id,concentration,absorbance
+standard,STD-0,0,0.050
+standard,STD-1,1,0.180
+standard,STD-2,2,0.310
+standard,STD-4,4,0.580
+standard,STD-8,8,1.100
+unknown,U1,,0.450
+unknown,U2,,0.760

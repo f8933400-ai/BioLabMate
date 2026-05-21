@@ -1,0 +1,118 @@
+# BioLabMate
+
+BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于辅助常见湿实验计算、数据整理、实验记录保存和 Excel 报告导出。项目仅用于学习、作品集展示和本科实验数据练习，不替代正式实验室 SOP、GMP 系统、LIMS 系统或授权实验复核。
+
+## 功能列表
+
+- 配液与稀释计算器
+  - C1V1 = C2V2 稀释计算
+  - 质量、摩尔浓度、分子量基础换算
+  - 连续梯度稀释计算
+  - 负体积、0 体积和无效浓度校验
+- 微生物 CFU 计算器
+  - CFU/mL 自动计算
+  - 多平板平均值、SD、CV
+  - 低菌落数和高菌落数 warning
+  - demo CSV 导入和结果导出
+- 标准曲线分析器
+  - 标准品浓度与吸光度线性回归
+  - 输出斜率、截距、R²
+  - 根据未知样品吸光度反推浓度
+  - 生成和导出标准曲线图
+- 实验记录与 Excel 导出
+  - SQLite 本地历史记录
+  - 按实验类型筛选历史记录
+  - Excel 导出包含 `Experiment_Info`、`Input_Data`、`Calculation_Result`、`Notes`
+
+## 安装方法
+
+发布目标版本为 Python 3.11 或 Python 3.12。当前开发机器没有 `python3.11` 或 `python3.12` 命令，因此本轮本机验证使用 Python 3.14.4；正式发布前仍需在 Python 3.11/3.12 的 Windows 与 macOS 环境重新验证。
+
+```bash
+cd biolabmate
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt -c constraints.txt
+```
+
+如果你的 macOS 或 Linux 环境没有 `python` 命令，请把上面的 `python` 换成 `python3`。
+
+Windows PowerShell 激活虚拟环境：
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+## 本地运行
+
+```bash
+python app.py
+```
+
+应用本地运行，不依赖云服务，也不需要用户部署服务器。SQLite 数据库默认保存在用户本地应用数据目录；测试时可用 `BIOLABMATE_DATA_DIR` 指定其他目录。
+
+## 测试方法
+
+```bash
+python -m pytest
+```
+
+测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、SQLite 历史记录和 Excel 导出。
+
+发布前建议同时运行：
+
+```bash
+python -m compileall src app.py
+python -c "import app; from src.ui.main_window import MainWindow; print('import ok')"
+```
+
+## Windows 打包
+
+```powershell
+pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data;demo_data" app.py
+```
+
+更多说明见 `packaging/build_windows.md`。
+
+## macOS 打包
+
+```bash
+pyinstaller --noconfirm --windowed --name BioLabMate --add-data "demo_data:demo_data" app.py
+```
+
+更多说明见 `packaging/build_macos.md`。
+
+也可以从项目根目录使用 one-dir spec：
+
+```bash
+pyinstaller packaging/BioLabMate.spec
+```
+
+## Demo 数据说明
+
+`demo_data/cfu_demo.csv` 和 `demo_data/standard_curve_demo.csv` 均为模拟数据，仅用于界面演示、测试和本科实验数据练习。请勿把 demo 数据当作真实实验结果。
+
+## 项目边界声明
+
+- 本项目仅用于学习和作品集展示。
+- demo 数据均为模拟数据。
+- 本项目不替代正式实验室 SOP、GMP、LIMS 或授权复核。
+- 计算结果需要人工检查。
+
+## 当前 MVP 限制
+
+- 未实现认证、权限管理、审计追踪、电子签名或 LIMS 工作流。
+- 仅保存本地 SQLite 历史记录；没有云同步。
+- 图表与 Excel 导出用于课程练习和作品集展示，不用于正式放行记录。
+- 打包命令需在真实 Windows/macOS 机器上分别验证。
+
+## 简历项目描述
+
+中文：
+
+> 开发 BioLabMate，本科生物实验计算与记录桌面应用，基于 Python、PySide6、SQLite、pandas、openpyxl 和 matplotlib，实现 C1V1 稀释、CFU/mL、多平板统计、标准曲线回归、实验历史保存与 Excel 报告导出，并使用 pytest 覆盖核心计算逻辑。
+
+English:
+
+> Built BioLabMate, a local desktop toolkit for undergraduate biology lab calculation and record keeping. Implemented dilution calculation, CFU/mL analysis, multi-plate statistics, standard curve regression, SQLite experiment history, and Excel report export using Python, PySide6, pandas, openpyxl, matplotlib, and pytest.

@@ -1,0 +1,7 @@
+PySide6==6.11.1
+pandas==3.0.3
+openpyxl==3.1.5
+matplotlib==3.10.9
+Pillow==12.2.0
+pytest==9.0.3
+pyinstaller==6.20.0

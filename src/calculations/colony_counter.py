@@ -117,17 +117,17 @@ def detect_glare_mask(image: np.ndarray) -> tuple[np.ndarray, float, float, str,
 
     warnings: list[str] = []
     if artifact_area_percent > 15.0:
-        quality = "Poor image quality"
+        quality = "Poor"
         warnings.append(
             "Artifact area is above 15%. Use manual review or retake the image; blocked colonies are not recovered."
         )
     elif artifact_area_percent > 8.0:
-        quality = "Review recommended"
+        quality = "Moderate"
         warnings.append(
             "Artifact area is above 8%. Review glare or droplets manually before using the count."
         )
     else:
-        quality = "Acceptable"
+        quality = "Good"
     return glare.astype(bool), glare_area_percent, artifact_area_percent, quality, warnings
 
 

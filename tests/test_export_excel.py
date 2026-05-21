@@ -33,7 +33,7 @@ def test_colony_counter_export_contains_review_sheets(tmp_path):
             "manual_added_count": 0,
             "manual_removed_count": 0,
             "glare_area_percent": 4.2,
-            "image_quality_flag": "Acceptable",
+            "image_quality_flag": "Good",
         },
         "Assisted count only.",
     )

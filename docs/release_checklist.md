@@ -107,13 +107,13 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 
 ## macOS Packaging
 
-- [ ] Rebuild one-dir package on macOS with `pyinstaller --noconfirm packaging/BioLabMate.spec` after the v0.6.0-dev Colony Counter changes.
-- [ ] Open the rebuilt `dist/BioLabMate/BioLabMate`.
-- [ ] Confirm the rebuilt packaged one-dir executable starts the desktop UI.
-- [ ] Confirm the rebuilt `dist/BioLabMate/BioLabMate` exists and is executable.
-- [ ] Confirm the rebuilt `dist/BioLabMate/_internal/demo_data` contains `cfu_demo.csv`, `standard_curve_demo.csv`, and `pcr_demo.csv`.
-- [ ] Run an offscreen smoke test for the rebuilt `dist/BioLabMate/BioLabMate`.
-- [x] Current local note: an older `dist/BioLabMate/BioLabMate` exists, but it predates the v0.6.0-dev Colony Counter commit and should be treated as stale.
+- [x] Rebuild one-dir package on macOS with `pyinstaller --noconfirm packaging/BioLabMate.spec` after the v0.6.0-dev Colony Counter changes.
+- [x] Open the rebuilt `dist/BioLabMate/BioLabMate`.
+- [x] Confirm the rebuilt packaged one-dir executable starts the desktop UI.
+- [x] Confirm the rebuilt `dist/BioLabMate/BioLabMate` exists and is executable.
+- [x] Confirm the rebuilt `dist/BioLabMate/_internal/demo_data` contains `cfu_demo.csv`, `standard_curve_demo.csv`, and `pcr_demo.csv`.
+- [x] Run an offscreen smoke test for the rebuilt `dist/BioLabMate/BioLabMate`.
+- [x] Current local note: `dist/BioLabMate/BioLabMate` was rebuilt after the v0.6.0-dev Colony Counter commit and starts in an offscreen smoke test.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.
 - [ ] Confirm the SQLite database is created under `~/Library/Application Support/BioLabMate`.
 

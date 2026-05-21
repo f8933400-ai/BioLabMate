@@ -77,5 +77,5 @@ def test_glare_area_sets_image_quality_warning():
     result = detect_colonies(image, DetectionSettings(min_area=20, max_area=500))
 
     assert result.artifact_area_percent > 15
-    assert result.image_quality_flag == "Poor image quality"
+    assert result.image_quality_flag == "Poor"
     assert result.warnings

@@ -74,7 +74,8 @@ Gel Lane Map boundary conditions:
 - Watershed may be enabled for simple touching-colony separation, but it is still an assisted estimate.
 - Glare/artifact mask uses HSV high-value low-saturation detection plus closing and dilation.
 - `artifact_area_percent > 8` should show a manual-review warning.
-- `artifact_area_percent > 15` should mark `Poor image quality`.
+- Image quality flags should be `Good`, `Moderate`, or `Poor`.
+- `artifact_area_percent > 15` should mark `Poor`.
 - The app must not claim to recover colonies blocked by glare, droplets, or occlusion.
 - Manual correction accepts removed `colony_id` values and a manual added count.
 - `corrected_count = auto_count - manual_removed_count + manual_added_count`.

@@ -27,7 +27,8 @@ v0.6.0-dev adds a Colony Counter MVP for assisted colony image counting. The fir
 - Detect likely glare or water-drop artifacts with HSV high-value low-saturation masking, closing, and dilation.
 - Record `glare_area_percent`, `artifact_area_percent`, and `image_quality_flag`.
 - Warn when artifact area is above 8%.
-- Mark `Poor image quality` when artifact area is above 15%.
+- Use `Good`, `Moderate`, and `Poor` as the image quality flags.
+- Mark `Poor` when artifact area is above 15%.
 - Provide manual correction:
   - remove detected colony IDs
   - add a manual count

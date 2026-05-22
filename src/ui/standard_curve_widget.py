@@ -35,15 +35,17 @@ from src.calculations.standard_curve import (
 )
 from src.database import DatabaseManager, ExperimentRecord, to_json
 from src.export_excel import export_experiment_to_excel
+from src.i18n import normalize_language, tr
 from src.utils import ensure_directory, get_user_data_dir, resource_path, timestamp_for_filename
 
 
 class StandardCurveWidget(QWidget):
     experiment_type = "Standard Curve"
 
-    def __init__(self, database: DatabaseManager) -> None:
+    def __init__(self, database: DatabaseManager, language: str | None = None) -> None:
         super().__init__()
         self.database = database
+        self.language = normalize_language(language)
         self.input_data: list[dict[str, object]] = []
         self.result_data: list[dict[str, object]] = []
         self.result_summary = ""
@@ -53,9 +55,9 @@ class StandardCurveWidget(QWidget):
         layout.setContentsMargins(26, 22, 26, 22)
         layout.setSpacing(12)
 
-        title = QLabel("标准曲线分析器")
-        title.setStyleSheet("font-size: 20px; font-weight: 700;")
-        layout.addWidget(title)
+        self.title = QLabel()
+        self.title.setStyleSheet("font-size: 20px; font-weight: 700;")
+        layout.addWidget(self.title)
 
         layout.addWidget(self._build_metadata_group())
 
@@ -64,73 +66,76 @@ class StandardCurveWidget(QWidget):
         splitter.addWidget(self._build_result_group())
         splitter.setSizes([560, 520])
         layout.addWidget(splitter, stretch=1)
+        self.set_language(self.language)
 
     def _build_metadata_group(self) -> QGroupBox:
-        group = QGroupBox("实验信息")
-        grid = QGridLayout(group)
+        self.metadata_group = QGroupBox()
+        grid = QGridLayout(self.metadata_group)
         self.experiment_name = QLineEdit("Standard Curve Practice")
         self.operator = QLineEdit("Student")
         self.date = QDateEdit(QDate.currentDate())
         self.date.setCalendarPopup(True)
         self.notes = QTextEdit()
         self.notes.setFixedHeight(58)
-        grid.addWidget(QLabel("实验名称"), 0, 0)
+        self.experiment_name_label = QLabel()
+        self.date_label = QLabel()
+        self.operator_label = QLabel()
+        self.notes_label = QLabel()
+        grid.addWidget(self.experiment_name_label, 0, 0)
         grid.addWidget(self.experiment_name, 0, 1)
-        grid.addWidget(QLabel("日期"), 0, 2)
+        grid.addWidget(self.date_label, 0, 2)
         grid.addWidget(self.date, 0, 3)
-        grid.addWidget(QLabel("操作者"), 1, 0)
+        grid.addWidget(self.operator_label, 1, 0)
         grid.addWidget(self.operator, 1, 1)
-        grid.addWidget(QLabel("备注"), 1, 2)
+        grid.addWidget(self.notes_label, 1, 2)
         grid.addWidget(self.notes, 1, 3)
-        return group
+        return self.metadata_group
 
     def _build_input_group(self) -> QWidget:
         container = QWidget()
         layout = QVBoxLayout(container)
         layout.setContentsMargins(0, 0, 8, 0)
 
-        standards_group = QGroupBox("标准品")
-        standards_layout = QVBoxLayout(standards_group)
+        self.standards_group = QGroupBox()
+        standards_layout = QVBoxLayout(self.standards_group)
         self.standard_table = QTableWidget(0, 2)
-        self.standard_table.setHorizontalHeaderLabels(["浓度", "吸光度"])
         self.standard_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.standard_table.setSelectionBehavior(QAbstractItemView.SelectRows)
         standards_layout.addWidget(self.standard_table)
         standard_buttons = QHBoxLayout()
-        add_standard = QPushButton("添加标准品")
-        add_standard.clicked.connect(lambda: self.add_standard_row())
-        remove_standard = QPushButton("删除选中")
-        remove_standard.clicked.connect(lambda: self.remove_selected_rows(self.standard_table))
-        standard_buttons.addWidget(add_standard)
-        standard_buttons.addWidget(remove_standard)
+        self.add_standard_button = QPushButton()
+        self.add_standard_button.clicked.connect(lambda: self.add_standard_row())
+        self.remove_standard_button = QPushButton()
+        self.remove_standard_button.clicked.connect(lambda: self.remove_selected_rows(self.standard_table))
+        standard_buttons.addWidget(self.add_standard_button)
+        standard_buttons.addWidget(self.remove_standard_button)
         standard_buttons.addStretch(1)
         standards_layout.addLayout(standard_buttons)
 
-        unknown_group = QGroupBox("未知样品")
-        unknown_layout = QVBoxLayout(unknown_group)
+        self.unknown_group = QGroupBox()
+        unknown_layout = QVBoxLayout(self.unknown_group)
         self.unknown_table = QTableWidget(0, 2)
-        self.unknown_table.setHorizontalHeaderLabels(["样本编号", "吸光度"])
         self.unknown_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.unknown_table.setSelectionBehavior(QAbstractItemView.SelectRows)
         unknown_layout.addWidget(self.unknown_table)
         unknown_buttons = QHBoxLayout()
-        add_unknown = QPushButton("添加未知样品")
-        add_unknown.clicked.connect(lambda: self.add_unknown_row())
-        remove_unknown = QPushButton("删除选中")
-        remove_unknown.clicked.connect(lambda: self.remove_selected_rows(self.unknown_table))
-        demo_button = QPushButton("导入 demo CSV")
-        demo_button.clicked.connect(self.load_demo_csv)
-        calculate_button = QPushButton("分析标准曲线")
-        calculate_button.clicked.connect(self.calculate)
-        unknown_buttons.addWidget(add_unknown)
-        unknown_buttons.addWidget(remove_unknown)
-        unknown_buttons.addWidget(demo_button)
-        unknown_buttons.addWidget(calculate_button)
+        self.add_unknown_button = QPushButton()
+        self.add_unknown_button.clicked.connect(lambda: self.add_unknown_row())
+        self.remove_unknown_button = QPushButton()
+        self.remove_unknown_button.clicked.connect(lambda: self.remove_selected_rows(self.unknown_table))
+        self.demo_button = QPushButton()
+        self.demo_button.clicked.connect(self.load_demo_csv)
+        self.calculate_button = QPushButton()
+        self.calculate_button.clicked.connect(self.calculate)
+        unknown_buttons.addWidget(self.add_unknown_button)
+        unknown_buttons.addWidget(self.remove_unknown_button)
+        unknown_buttons.addWidget(self.demo_button)
+        unknown_buttons.addWidget(self.calculate_button)
         unknown_buttons.addStretch(1)
         unknown_layout.addLayout(unknown_buttons)
 
-        layout.addWidget(standards_group, stretch=1)
-        layout.addWidget(unknown_group, stretch=1)
+        layout.addWidget(self.standards_group, stretch=1)
+        layout.addWidget(self.unknown_group, stretch=1)
 
         for concentration, absorbance in [(0, 0.05), (1, 0.18), (2, 0.31), (4, 0.58), (8, 1.1)]:
             self.add_standard_row({"concentration": concentration, "absorbance": absorbance})
@@ -142,33 +147,73 @@ class StandardCurveWidget(QWidget):
         layout = QVBoxLayout(container)
         layout.setContentsMargins(8, 0, 0, 0)
 
-        result_group = QGroupBox("结果")
-        result_layout = QVBoxLayout(result_group)
+        self.result_group = QGroupBox()
+        result_layout = QVBoxLayout(self.result_group)
         self.result_box = QTextEdit()
         self.result_box.setReadOnly(True)
         result_layout.addWidget(self.result_box)
 
-        self.chart_label = QLabel("标准曲线图将在这里显示")
+        self.chart_label = QLabel()
         self.chart_label.setAlignment(Qt.AlignCenter)
         self.chart_label.setMinimumHeight(260)
         self.chart_label.setStyleSheet("background: white; border: 1px solid #cfd9d6; border-radius: 6px;")
         result_layout.addWidget(self.chart_label)
 
         buttons = QHBoxLayout()
-        save_button = QPushButton("保存到历史")
-        save_button.clicked.connect(self.save_record)
-        export_excel_button = QPushButton("导出 Excel")
-        export_excel_button.clicked.connect(self.export_excel)
-        export_chart_button = QPushButton("导出图表 PNG")
-        export_chart_button.clicked.connect(self.export_chart)
-        buttons.addWidget(save_button)
-        buttons.addWidget(export_excel_button)
-        buttons.addWidget(export_chart_button)
+        self.save_button = QPushButton()
+        self.save_button.clicked.connect(self.save_record)
+        self.export_excel_button = QPushButton()
+        self.export_excel_button.clicked.connect(self.export_excel)
+        self.export_chart_button = QPushButton()
+        self.export_chart_button.clicked.connect(self.export_chart)
+        buttons.addWidget(self.save_button)
+        buttons.addWidget(self.export_excel_button)
+        buttons.addWidget(self.export_chart_button)
         buttons.addStretch(1)
         result_layout.addLayout(buttons)
 
-        layout.addWidget(result_group)
+        layout.addWidget(self.result_group)
         return container
+
+    def set_language(self, language: str) -> None:
+        self.language = normalize_language(language)
+        self.title.setText(tr("standard.title", self.language))
+        self.metadata_group.setTitle(tr("standard.experiment_info", self.language))
+        self.experiment_name_label.setText(tr("standard.experiment_name", self.language))
+        self.date_label.setText(tr("standard.date", self.language))
+        self.operator_label.setText(tr("standard.operator", self.language))
+        self.notes_label.setText(tr("standard.notes", self.language))
+        self.standards_group.setTitle(tr("standard.standards_group", self.language))
+        self.unknown_group.setTitle(tr("standard.unknowns_group", self.language))
+        self._refresh_table_headers()
+        self.add_standard_button.setText(tr("standard.add_standard", self.language))
+        self.remove_standard_button.setText(tr("standard.remove_selected", self.language))
+        self.add_unknown_button.setText(tr("standard.add_unknown", self.language))
+        self.remove_unknown_button.setText(tr("standard.remove_selected", self.language))
+        self.demo_button.setText(tr("standard.import_demo_csv", self.language))
+        self.calculate_button.setText(tr("standard.calculate", self.language))
+        self.result_group.setTitle(tr("standard.results", self.language))
+        self.save_button.setText(tr("standard.save_history", self.language))
+        self.export_excel_button.setText(tr("standard.export_excel", self.language))
+        self.export_chart_button.setText(tr("standard.export_chart", self.language))
+        if self.result_data:
+            self._refresh_result_text()
+        elif not self.chart_path:
+            self.chart_label.setText(tr("standard.chart_placeholder", self.language))
+
+    def _refresh_table_headers(self) -> None:
+        self.standard_table.setHorizontalHeaderLabels(
+            [
+                tr("standard.table.concentration", self.language),
+                tr("standard.table.absorbance", self.language),
+            ]
+        )
+        self.unknown_table.setHorizontalHeaderLabels(
+            [
+                tr("standard.table.sample_id", self.language),
+                tr("standard.table.absorbance", self.language),
+            ]
+        )
 
     def add_standard_row(self, values: dict[str, object] | None = None) -> None:
         values = values or {"concentration": "", "absorbance": ""}
@@ -197,7 +242,7 @@ class StandardCurveWidget(QWidget):
             standards = frame[frame["type"] == "standard"]
             unknowns = frame[frame["type"] == "unknown"]
         except Exception as exc:  # noqa: BLE001
-            self._show_error(f"无法读取 demo CSV：{exc}")
+            self._show_error(tr("standard.error.demo_load_failed", self.language).format(error=exc))
             return
 
         self.standard_table.setRowCount(0)
@@ -217,9 +262,11 @@ class StandardCurveWidget(QWidget):
             try:
                 rows.append({"concentration": float(concentration_text), "absorbance": float(absorbance_text)})
             except ValueError as exc:
-                raise StandardCurveError(f"标准品第 {row + 1} 行包含无效数字。") from exc
+                raise StandardCurveError(
+                    tr("standard.error.standard_row_invalid", self.language).format(row=row + 1)
+                ) from exc
         if len(rows) < 2:
-            raise StandardCurveError("请至少输入两个标准品点。")
+            raise StandardCurveError(tr("standard.error.need_two_standards", self.language))
         return rows
 
     def _read_unknowns(self) -> list[dict[str, object]]:
@@ -232,7 +279,9 @@ class StandardCurveWidget(QWidget):
             try:
                 rows.append({"sample_id": sample_id or f"Unknown {row + 1}", "absorbance": float(absorbance_text)})
             except ValueError as exc:
-                raise StandardCurveError(f"未知样品第 {row + 1} 行包含无效数字。") from exc
+                raise StandardCurveError(
+                    tr("standard.error.unknown_row_invalid", self.language).format(row=row + 1)
+                ) from exc
         return rows
 
     def calculate(self) -> None:
@@ -253,7 +302,7 @@ class StandardCurveWidget(QWidget):
                 predictions,
             )
         except (ValueError, StandardCurveError) as exc:
-            self._show_error(str(exc))
+            self._show_error(self._translate_error(str(exc)))
             return
 
         self.input_data = [{"section": "standard", **row} for row in standard_rows]
@@ -270,35 +319,107 @@ class StandardCurveWidget(QWidget):
         ]
         self.result_data.extend({"section": "Unknown Prediction", **row} for row in predictions)
 
-        lines = [
-            "线性回归结果：",
-            f"斜率 slope = {regression.slope:.6g}",
-            f"截距 intercept = {regression.intercept:.6g}",
-            f"R² = {regression.r_squared:.6f}",
-        ]
-        if regression.warning:
-            lines.append(regression.warning)
-        lines.extend(["", "未知样品浓度："])
-        if predictions:
-            for row in predictions:
-                lines.append(
-                    f"{row['sample_id']}: absorbance={row['absorbance']:.6g}, "
-                    f"concentration={row['predicted_concentration']:.6g}, status={row['status']}"
-                )
-                if row["warning"]:
-                    lines.append(f"  {row['warning']}")
-        else:
-            lines.append("未输入未知样品。")
-        self.result_summary = f"slope={regression.slope:.4g}, R2={regression.r_squared:.5f}"
-        self.result_box.setPlainText("\n".join(lines))
+        self.result_summary = tr("standard.result.summary", self.language).format(
+            slope=regression.slope,
+            r_squared=regression.r_squared,
+        )
+        self._refresh_result_text()
         self._show_chart()
+
+    def _refresh_result_text(self) -> None:
+        regression_rows = [row for row in self.result_data if row.get("section") == "Regression"]
+        if not regression_rows:
+            return
+        regression = regression_rows[0]
+        self.result_summary = tr("standard.result.summary", self.language).format(
+            slope=regression["slope"],
+            r_squared=regression["r_squared"],
+        )
+        lines = [
+            tr("standard.result.regression_heading", self.language),
+            tr("standard.result.slope_line", self.language).format(slope=regression["slope"]),
+            tr("standard.result.intercept_line", self.language).format(intercept=regression["intercept"]),
+            tr("standard.result.r_squared_line", self.language).format(r_squared=regression["r_squared"]),
+        ]
+        warning = str(regression.get("warning", ""))
+        if warning:
+            lines.append(self._translate_warning(warning))
+
+        prediction_rows = [row for row in self.result_data if row.get("section") == "Unknown Prediction"]
+        lines.extend(["", tr("standard.result.unknown_heading", self.language)])
+        if prediction_rows:
+            for row in prediction_rows:
+                lines.append(
+                    tr("standard.result.unknown_line", self.language).format(
+                        sample_id=row["sample_id"],
+                        absorbance=row["absorbance"],
+                        concentration=row["predicted_concentration"],
+                        status=self._translate_status(str(row["status"])),
+                    )
+                )
+                if row.get("warning"):
+                    lines.append(f"  {self._translate_warning(str(row['warning']))}")
+        else:
+            lines.append(tr("standard.result.no_unknowns", self.language))
+        self.result_box.setPlainText("\n".join(lines))
+
+    def _translate_status(self, status: str) -> str:
+        status_keys = {
+            "Not checked": "standard.status.not_checked",
+            "In range": "standard.status.in_range",
+            "Out of standard range": "standard.status.out_of_range",
+        }
+        if status in status_keys:
+            return tr(status_keys[status], self.language)
+        return status
+
+    def _translate_warning(self, message: str) -> str:
+        if message == "Warning: R² is below 0.98; review standard points and fit quality.":
+            return tr("standard.warning.low_r_squared", self.language)
+        prefix = "Predicted concentration is outside the standard range ("
+        suffix = ")."
+        if message.startswith(prefix) and message.endswith(suffix):
+            range_text = message[len(prefix) : -len(suffix)]
+            return tr("standard.warning.out_of_range", self.language).format(range=range_text)
+        return message
+
+    def _translate_error(self, message: str) -> str:
+        direct_messages = {
+            "Concentration and absorbance lists must have the same length.": "standard.error.length_mismatch",
+            "At least two standard points are required.": "standard.error.need_two_standards",
+            "Standard concentrations must not all be identical.": "standard.error.identical_concentrations",
+            "Slope cannot be zero when predicting concentration.": "standard.error.zero_slope",
+        }
+        if message in direct_messages:
+            return tr(direct_messages[message], self.language)
+
+        field_keys = {
+            "Concentrations": "standard.table.concentration",
+            "Standard concentrations": "standard.table.concentration",
+            "Absorbances": "standard.table.absorbance",
+            "Absorbance": "standard.table.absorbance",
+            "Unknown absorbance": "standard.table.absorbance",
+            "Slope": "standard.field.slope",
+            "Intercept": "standard.field.intercept",
+        }
+        for english_field, field_key in field_keys.items():
+            field_name = tr(field_key, self.language)
+            if message == f"{english_field} contains a non-numeric value.":
+                return tr("standard.error.contains_non_numeric", self.language).format(field=field_name)
+            if message == f"{english_field} contains a non-finite value.":
+                return tr("standard.error.contains_non_finite", self.language).format(field=field_name)
+            if message == f"{english_field} must be numeric.":
+                return tr("standard.error.must_be_numeric", self.language).format(field=field_name)
+            if message == f"{english_field} must be finite.":
+                return tr("standard.error.must_be_finite", self.language).format(field=field_name)
+        return message
 
     def _show_chart(self) -> None:
         if not self.chart_path:
             return
         pixmap = QPixmap(str(self.chart_path))
         if pixmap.isNull():
-            self.chart_label.setText("图表生成失败。")
+            self.chart_label.setText(tr("standard.chart_failed", self.language))
             return
         scaled = pixmap.scaled(self.chart_label.width(), 300, Qt.KeepAspectRatio, Qt.SmoothTransformation)
         self.chart_label.setPixmap(scaled)
@@ -313,7 +434,7 @@ class StandardCurveWidget(QWidget):
 
     def save_record(self) -> None:
         if not self.result_data:
-            self._show_error("请先完成标准曲线分析，再保存实验记录。")
+            self._show_error(tr("standard.error.calculate_before_save", self.language))
             return
         info = self._experiment_info()
         self.database.add_experiment(
@@ -329,14 +450,23 @@ class StandardCurveWidget(QWidget):
                 chart_path=str(self.chart_path) if self.chart_path else None,
             )
         )
-        QMessageBox.information(self, "已保存", "实验记录已保存到历史。")
+        QMessageBox.information(
+            self,
+            tr("standard.saved_title", self.language),
+            tr("standard.saved_message", self.language),
+        )
 
     def export_excel(self) -> None:
         if not self.result_data:
-            self._show_error("请先完成标准曲线分析，再导出 Excel。")
+            self._show_error(tr("standard.error.calculate_before_export_excel", self.language))
             return
         default_name = timestamp_for_filename(self.experiment_name.text()) + "_standard_curve.xlsx"
-        path, _ = QFileDialog.getSaveFileName(self, "导出 Excel", default_name, "Excel Workbook (*.xlsx)")
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("standard.export_excel_dialog_title", self.language),
+            default_name,
+            "Excel Workbook (*.xlsx)",
+        )
         if not path:
             return
         try:
@@ -349,24 +479,37 @@ class StandardCurveWidget(QWidget):
                 self.chart_path,
             )
         except Exception as exc:  # noqa: BLE001
-            self._show_error(f"导出失败：{exc}")
+            self._show_error(tr("standard.error.export_failed", self.language).format(error=exc))
             return
-        QMessageBox.information(self, "导出完成", f"Excel 已导出到：\n{path}")
+        QMessageBox.information(
+            self,
+            tr("standard.export_done_title", self.language),
+            tr("standard.export_excel_done_message", self.language).format(path=path),
+        )
 
     def export_chart(self) -> None:
         if not self.chart_path:
-            self._show_error("请先完成标准曲线分析，再导出图表。")
+            self._show_error(tr("standard.error.calculate_before_export_chart", self.language))
             return
         default_name = timestamp_for_filename(self.experiment_name.text()) + "_standard_curve.png"
-        path, _ = QFileDialog.getSaveFileName(self, "导出图表 PNG", default_name, "PNG Image (*.png)")
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("standard.export_chart_dialog_title", self.language),
+            default_name,
+            "PNG Image (*.png)",
+        )
         if not path:
             return
         try:
             copyfile(self.chart_path, path)
         except OSError as exc:
-            self._show_error(f"导出失败：{exc}")
+            self._show_error(tr("standard.error.export_failed", self.language).format(error=exc))
             return
-        QMessageBox.information(self, "导出完成", f"图表已导出到：\n{path}")
+        QMessageBox.information(
+            self,
+            tr("standard.export_done_title", self.language),
+            tr("standard.export_chart_done_message", self.language).format(path=path),
+        )
 
     def _show_error(self, message: str) -> None:
-        QMessageBox.warning(self, "输入需要检查", message)
+        QMessageBox.warning(self, tr("standard.error_title", self.language), message)

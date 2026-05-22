@@ -17,6 +17,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
   - Colony Counter quick-count entry and status: completed in first pass
   - Dilution page title, group titles, form labels, buttons, result summaries, friendly validation messages, and save/export prompts: completed in second pass
   - CFU page title, experiment info, table headers, buttons, result summaries, save/export prompts, and friendly validation messages: completed in third pass
+  - Standard Curve page title, experiment info, standard/unknown tables, buttons, chart prompt, result summaries, save/export prompts, and friendly validation messages: completed in fourth pass
   - broader page titles, button text, form labels, result summaries, and friendly validation messages for remaining modules: later passes
 - Keep scientific field names stable where appropriate:
   - `CFU/mL`
@@ -25,7 +26,11 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
   - `sample_id`
   - `dilution_factor`
   - `plated_volume_ml`
+  - `slope`
+  - `intercept`
   - `C1V1 = C2V2`
+  - `absorbance`
+  - `concentration`
   - `OD600`
   - `PCR`
   - `R²`
@@ -62,6 +67,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - CFU
      - Status: completed in the third pass.
    - Standard Curve
+     - Status: completed in the fourth pass.
    - PCR
    - Plate / Lane Map
    - History
@@ -72,6 +78,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - Colony Counter quick status in Chinese and English
    - Dilution Chinese/English labels, input preservation, and English error prompts
    - CFU Chinese/English labels, table input preservation, result rerendering, and English error prompts
+   - Standard Curve Chinese/English labels, table and notes preservation, result rerendering, and English error prompts
    - Status: completed.
 
 ## Current Implementation Notes
@@ -82,7 +89,8 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
 - First-pass English coverage was intentionally scoped to navigation, About, and the Colony Counter quick-count workflow.
 - Second-pass English coverage uses Dilution as the first complete module example.
 - Third-pass English coverage localizes CFU while keeping table data in place during language switching.
-- Scientific and data fields remain stable: `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `C1V1 = C2V2`, `PCR`, `R²`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
+- Fourth-pass English coverage localizes Standard Curve and rerenders calculated results after language switching.
+- Scientific and data fields remain stable: `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Out Of Scope
 

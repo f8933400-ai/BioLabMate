@@ -105,7 +105,7 @@ class MainWindow(QMainWindow):
         self.stack.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.stack.addWidget(self._scrollable_page(DilutionWidget(self.database, self.language)))
         self.stack.addWidget(self._scrollable_page(CFUWidget(self.database, self.language)))
-        self.stack.addWidget(self._scrollable_page(StandardCurveWidget(self.database)))
+        self.stack.addWidget(self._scrollable_page(StandardCurveWidget(self.database, self.language)))
         self.stack.addWidget(self._scrollable_page(PCRWidget(self.database)))
         self.stack.addWidget(self._scrollable_page(PlateMapWidget(self.database)))
         self.stack.addWidget(self._scrollable_page(ColonyCounterWidget(self.database, self.language)))

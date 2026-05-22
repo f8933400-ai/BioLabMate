@@ -36,9 +36,11 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 6. Enter a value in the Dilution stock concentration field, switch back to `中文`, and confirm the typed value remains in the field.
 7. Open Microbial CFU and confirm the page title is `Microbial CFU Calculator`, the input group is `Plate Data`, and table headers keep `sample_id`, `dilution_factor`, and `plated_volume_ml` stable.
 8. Enter a CFU table value, switch back to `中文`, and confirm the typed table value remains in place.
-9. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
-10. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
-11. Confirm scientific fields remain stable, including `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `C1V1 = C2V2`, `PCR`, `R²`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
+9. Open Standard Curve and confirm the page title is `Standard Curve Analyzer`, the standards group is `Standards`, and table headers keep `concentration`, `absorbance`, and `sample_id` stable.
+10. Enter a standard or unknown table value and a note, switch back to `中文`, and confirm the typed values remain in place.
+11. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
+12. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
+13. Confirm scientific fields remain stable, including `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Dilution Module
 
@@ -70,7 +72,9 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 3. Run the standard curve analysis.
 4. Confirm slope, intercept, R², unknown sample results, and range warnings appear.
 5. Confirm the chart appears in the right-side chart area.
-6. Export the chart PNG and Excel report.
+6. Switch to `English` and confirm Standard Curve labels, table headers, result text, chart prompt/failure text, save/export prompts, and friendly validation messages are shown in English.
+7. Confirm switching languages does not clear standard rows, unknown rows, notes, or calculated results.
+8. Export the chart PNG and Excel report.
 
 ## PCR Master Mix Module
 
@@ -163,5 +167,6 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 - Colony Counter quick entry and quick status in English: passed.
 - Dilution full bilingual pass: passed for title, groups, labels, buttons, result text, validation, save/export prompts, and input preservation.
 - CFU bilingual automated/offscreen check: passed for title, experiment info, table headers, buttons, result text, validation, save/export prompts, and table input preservation; include this flow in the next visible manual UI run.
+- Standard Curve bilingual automated/offscreen check: passed for title, experiment info, table headers, buttons, chart prompt, result rerendering, validation, save/export prompts, and table/notes preservation; include this flow in the next visible manual UI run.
 - Colony Counter scientific fields remain stable: passed.
 - Windows validation: pending. This checklist does not claim Windows has been verified.

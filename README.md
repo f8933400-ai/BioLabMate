@@ -131,6 +131,15 @@ dist/BioLabMate/BioLabMate
 
 当前 `dist/BioLabMate/BioLabMate` 已在 macOS 上从 v0.7.0-dev 当前源码重新构建并通过启动烟测。注意：如果之后继续修改源码，演示前需要重新运行 PyInstaller 打包，确保 `dist/BioLabMate/BioLabMate` 与源码一致。
 
+v0.7.0-dev 本地交付包：
+
+```text
+release_artifacts/BioLabMate-v0.7.0-dev-macos.zip
+release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256
+```
+
+可视化验收清单见 `docs/manual_ui_acceptance_v0.7.0-dev.md`，自动截图见 `docs/screenshots/v0.7.0-dev/`。
+
 ## 测试方法
 
 ```bash

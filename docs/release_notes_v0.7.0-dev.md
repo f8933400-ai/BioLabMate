@@ -46,10 +46,20 @@ History re-export keeps these workbook sheet names stable:
 - Full automated test suite
 - Python compile check
 - macOS one-dir PyInstaller rebuild and packaged startup smoke test
+- Automated screenshot set saved in `docs/screenshots/v0.7.0-dev/`
+- Local macOS delivery zip created in `release_artifacts/`
+
+## Local Delivery Artifact
+
+- Package: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip`
+- Checksum: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256`
+- SHA-256: `f3895b139e8625accc48696547484fad4d17b74ec80552021da7baba00308688`
+
+The zip contains the one-dir macOS build under `BioLabMate/` and includes simulated demo data under `BioLabMate/_internal/demo_data/`.
 
 ## Known Limits
 
-- v0.7.0-dev still needs a visible macOS manual bilingual walkthrough before it should be treated as a polished public demo.
+- v0.7.0-dev still needs the visible macOS manual bilingual checklist in `docs/manual_ui_acceptance_v0.7.0-dev.md` to be fully checked before it should be treated as a polished public demo.
 - Windows validation remains pending because the project is not uploaded to GitHub and no Windows machine has run the app.
 - GitHub Actions Windows CI cannot be executed in the current local-only workflow.
 - Colony Counter remains a traditional image processing plus manual correction MVP. It does not use AI models, and reflective glare, droplets, low contrast, crowded plates, or touching colonies require manual review.

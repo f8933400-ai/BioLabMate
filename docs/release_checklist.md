@@ -44,6 +44,8 @@ Use this checklist while checking the v0.7.0-dev bilingual release candidate. Al
 - [x] Confirm scientific/data fields stay stable: `CFU/mL`, `R²`, `sample_id`, `well`, `lane`, `auto_count`, and `corrected_count`.
 - [x] Confirm shared numeric validation fallback can return English text when a caller requests English UI.
 - [ ] Complete a visible macOS bilingual UI walkthrough from `docs/manual_ui_test.md`.
+- [x] Generate automated UI screenshot set in `docs/screenshots/v0.7.0-dev/`.
+- [x] Add focused visible acceptance checklist: `docs/manual_ui_acceptance_v0.7.0-dev.md`.
 
 ## Dilution Calculator
 
@@ -143,6 +145,11 @@ Use this checklist while checking the v0.7.0-dev bilingual release candidate. Al
 - [x] Confirm the rebuilt `dist/BioLabMate/_internal/demo_data` contains `cfu_demo.csv`, `standard_curve_demo.csv`, `pcr_demo.csv`, and `colony_counter_demo.png`.
 - [x] Run an offscreen smoke test for the rebuilt `dist/BioLabMate/BioLabMate`.
 - [x] Current local note: `dist/BioLabMate/BioLabMate` was rebuilt from the latest v0.7.0-dev source on 2026-05-23 and starts in an offscreen smoke test.
+- [x] Create local delivery directory `release_artifacts/`.
+- [x] Create macOS one-dir zip: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip`.
+- [x] Generate SHA-256 checksum file: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256`.
+- [x] Confirm the zip includes `BioLabMate/_internal/demo_data` with CFU, standard curve, PCR, and Colony Counter demo files.
+- [x] Confirm the zip was created without `__MACOSX` or `._` resource-fork entries.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.
 - [ ] Confirm the SQLite database is created under `~/Library/Application Support/BioLabMate`.
 
@@ -159,8 +166,8 @@ Use this checklist while checking the v0.7.0-dev bilingual release candidate. Al
 
 ## Final Release Notes
 
-- [ ] Confirm no real experimental data is packaged.
-- [ ] Confirm `.venv`, `__pycache__`, `.pytest_cache`, `build`, and `dist` are not included in version control.
-- [ ] Confirm README, packaging notes, and this checklist match the final release commands.
+- [x] Confirm no real experimental data is packaged.
+- [x] Confirm `.venv`, `__pycache__`, `.pytest_cache`, `build`, `dist`, and `release_artifacts` are not included in version control.
+- [x] Confirm README, packaging notes, and this checklist match the final release commands.
 - [x] Review `docs/roadmap_v0.7.0.md`.
 - [x] Write v0.7.0-dev release notes before promoting this branch to a local bilingual release candidate.

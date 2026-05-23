@@ -2,6 +2,8 @@
 
 This checklist verifies the visible desktop interface. Passing `pytest` confirms calculation logic, but it does not replace opening and manually checking the PySide6 window.
 
+For the focused v0.7.0-dev release-candidate walkthrough, use `docs/manual_ui_acceptance_v0.7.0-dev.md`. Automated reference screenshots are saved in `docs/screenshots/v0.7.0-dev/`.
+
 ## Open The App
 
 1. Start BioLabMate with one of these methods:
@@ -189,5 +191,6 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 - MainWindow bilingual release-candidate smoke: passed for Chinese startup, English startup, all 8 pages, and one-page input/result preservation after language switching.
 - Shared numeric validation fallback: passed. Future callers can request English error text instead of leaking Chinese fallback text.
 - macOS one-dir packaging: rebuilt from current v0.7.0-dev source on 2026-05-23 and passed offscreen startup smoke. Rerun this smoke check after future rebuilds.
+- Local delivery package: created at `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip` with checksum file `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256`.
 - Colony Counter scientific fields remain stable: passed.
 - Windows validation: pending. This checklist does not claim Windows has been verified.

@@ -57,7 +57,7 @@ History re-export keeps these workbook sheet names stable:
 
 - Package: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip`
 - Checksum: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256`
-- SHA-256: `f3895b139e8625accc48696547484fad4d17b74ec80552021da7baba00308688`
+- SHA-256: `cf4eecbbb4acbb2a06b451a117269fe0e51eb9866529f81ef15b7a5bcde5782b`
 
 The zip contains the one-dir macOS build under `BioLabMate/` and includes simulated demo data under `BioLabMate/_internal/demo_data/`.
 

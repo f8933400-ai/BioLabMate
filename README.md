@@ -64,7 +64,7 @@ Colony Counter 第一版只使用传统图像处理和人工校正，不训练�
 
 ## v0.7.0-dev 规划
 
-`v0.7.0-dev` 进入双语界面开发阶段，目标是在不改变核心计算逻辑的前提下增加中文/English 语言选项。第一阶段已经实现本地翻译层、语言设置保存、主窗口语言选择、导航栏、About 页面以及 Colony Counter 快速计数入口和状态摘要的双语切换。第二阶段选择 Dilution 模块做完整双语示范。第三阶段已完成 CFU 模块的页面标题、实验信息区、表格列名、按钮、结果摘要、保存/导出提示和友好错误提示双语化。第四阶段已完成 Standard Curve 模块的页面标题、实验信息区、标准品/未知样品表格、按钮、图表提示、结果摘要、保存/导出提示和友好错误提示双语化。第五阶段已完成 PCR Master Mix 模块的反应参数、组分体积、结果摘要、保存/导出提示和友好错误提示双语化。科学字段如 `CFU/mL`、`SD`、`CV`、`sample_id`、`dilution_factor`、`plated_volume_ml`、`slope`、`intercept`、`R²`、`absorbance`、`concentration`、`C1V1 = C2V2`、`PCR`、`master mix`、`buffer`、`dNTP`、`primer`、`polymerase`、`template`、`water`、`overage`、`uL`、`OD600`、`colony_id`、`auto_count`、`corrected_count` 保持稳定。详细计划见 `docs/roadmap_v0.7.0.md`。
+`v0.7.0-dev` 进入双语界面开发阶段，目标是在不改变核心计算逻辑的前提下增加中文/English 语言选项。第一阶段已经实现本地翻译层、语言设置保存、主窗口语言选择、导航栏、About 页面以及 Colony Counter 快速计数入口和状态摘要的双语切换。第二阶段选择 Dilution 模块做完整双语示范。第三阶段已完成 CFU 模块的页面标题、实验信息区、表格列名、按钮、结果摘要、保存/导出提示和友好错误提示双语化。第四阶段已完成 Standard Curve 模块的页面标题、实验信息区、标准品/未知样品表格、按钮、图表提示、结果摘要、保存/导出提示和友好错误提示双语化。第五阶段已完成 PCR Master Mix 模块的反应参数、组分体积、结果摘要、保存/导出提示和友好错误提示双语化。第六阶段已完成 Plate / Lane Map 模块的 96-well plate、Gel lane map、生成/清空/保存/导出和错误提示双语化。科学字段如 `CFU/mL`、`SD`、`CV`、`sample_id`、`dilution_factor`、`plated_volume_ml`、`slope`、`intercept`、`R²`、`absorbance`、`concentration`、`C1V1 = C2V2`、`PCR`、`master mix`、`buffer`、`dNTP`、`primer`、`polymerase`、`template`、`water`、`overage`、`uL`、`well`、`lane`、`role`、`replicate`、`Blank`、`Positive Control`、`Negative Control`、`Marker / Ladder`、`expected_size_bp`、`OD600`、`colony_id`、`auto_count`、`corrected_count` 保持稳定。详细计划见 `docs/roadmap_v0.7.0.md`。
 
 ## 安装方法
 
@@ -134,7 +134,7 @@ dist/BioLabMate/BioLabMate
 python -m pytest
 ```
 
-测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、SQLite 历史记录、历史筛选后重新导出、Excel 导出，以及 v0.7.0-dev 双语界面切换、Dilution/CFU/Standard Curve/PCR 页面输入保留、结果重渲染和英文错误提示。
+测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、SQLite 历史记录、历史筛选后重新导出、Excel 导出，以及 v0.7.0-dev 双语界面切换、Dilution/CFU/Standard Curve/PCR/Plate-Lane Map 页面输入保留、结果重渲染和英文错误提示。
 
 发布前建议同时运行：
 

@@ -40,9 +40,12 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 10. Enter a standard or unknown table value and a note, switch back to `中文`, and confirm the typed values remain in place.
 11. Open PCR Master Mix and confirm the page title is `PCR Master Mix Calculator`, the reaction group is `Reaction Setup`, and component labels keep `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, and `uL` stable where applicable.
 12. Enter a PCR reaction parameter, component volume, and note, switch back to `中文`, and confirm the typed values remain in place.
-13. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
-14. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
-15. Confirm scientific fields remain stable, including `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `master mix`, `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, `uL`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
+13. Open Plate / Lane Map and confirm `Mode`, `Generate Map`, `Clear Results`, `Save to History`, and `Export Excel` appear in English.
+14. Generate a 96-well plate map, switch back to `中文`, and confirm the selected mode, input values, generated wells, and result summary remain in place.
+15. Switch to Gel Lane Map, generate a lane map, switch to `English`, and confirm generated lanes remain in place.
+16. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
+17. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
+18. Confirm scientific fields remain stable, including `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `master mix`, `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, `uL`, `well`, `lane`, `role`, `replicate`, `Blank`, `Positive Control`, `Negative Control`, `Marker / Ladder`, `expected_size_bp`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Dilution Module
 
@@ -100,9 +103,11 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 4. Generate the plate map.
 5. Confirm the 96-well table fills from A1 across each row.
 6. Confirm the result table shows `well`, `sample_id`, `role`, and `replicate`.
-7. Try a layout that exceeds 96 wells and confirm a friendly error appears.
-8. Save the plate map record to history.
-9. Export the plate map Excel report and confirm the workbook opens.
+7. Switch to `English` and confirm Plate / Lane Map labels, mode names, button text, result text, and friendly validation messages are shown in English.
+8. Confirm switching languages does not clear the selected mode, input values, notes, generated map, or result summary.
+9. Try a layout that exceeds 96 wells and confirm a friendly error appears.
+10. Save the plate map record to history.
+11. Export the plate map Excel report and confirm the workbook opens.
 
 ## Gel Lane Map Mode
 
@@ -112,9 +117,10 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 4. Generate the lane map.
 5. Confirm the lane table fills from lane 1 downward.
 6. Confirm the result table shows `lane`, `sample_id`, `role`, `expected_size_bp`, and `notes`.
-7. Try a layout that exceeds the lane count and confirm a friendly error appears.
-8. Save the gel lane map record to history.
-9. Export the gel lane map Excel report and confirm the workbook opens.
+7. Switch languages and confirm generated lane rows, selected mode, input values, notes, and result summary remain in place.
+8. Try a layout that exceeds the lane count and confirm a friendly error appears.
+9. Save the gel lane map record to history.
+10. Export the gel lane map Excel report and confirm the workbook opens.
 
 ## Colony Counter Module
 
@@ -173,5 +179,6 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 - CFU bilingual automated/offscreen check: passed for title, experiment info, table headers, buttons, result text, validation, save/export prompts, and table input preservation; include this flow in the next visible manual UI run.
 - Standard Curve bilingual automated/offscreen check: passed for title, experiment info, table headers, buttons, chart prompt, result rerendering, validation, save/export prompts, and table/notes preservation; include this flow in the next visible manual UI run.
 - PCR bilingual automated/offscreen check: passed for title, experiment info, reaction/component labels, result rerendering, validation, save/export prompts, and reaction/component input preservation; include this flow in the next visible manual UI run.
+- Plate / Lane Map bilingual automated/offscreen check: passed for title, experiment info, mode labels, action buttons, result rerendering, validation, mode/input/notes/map preservation, and stable export fields; include this flow in the next visible manual UI run.
 - Colony Counter scientific fields remain stable: passed.
 - Windows validation: pending. This checklist does not claim Windows has been verified.

@@ -19,6 +19,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
   - CFU page title, experiment info, table headers, buttons, result summaries, save/export prompts, and friendly validation messages: completed in third pass
   - Standard Curve page title, experiment info, standard/unknown tables, buttons, chart prompt, result summaries, save/export prompts, and friendly validation messages: completed in fourth pass
   - PCR Master Mix page title, experiment info, reaction parameters, component volume inputs, buttons, result summaries, save/export prompts, and friendly validation messages: completed in fifth pass
+  - Plate / Lane Map page title, experiment info, 96-well plate mode, gel lane map mode, map controls, result summaries, warnings, and friendly validation messages: completed in sixth pass
   - broader page titles, button text, form labels, result summaries, and friendly validation messages for remaining modules: later passes
 - Keep scientific field names stable where appropriate:
   - `CFU/mL`
@@ -43,6 +44,15 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
   - `water`
   - `overage`
   - `uL`
+  - `well`
+  - `lane`
+  - `role`
+  - `replicate`
+  - `Blank`
+  - `Positive Control`
+  - `Negative Control`
+  - `Marker / Ladder`
+  - `expected_size_bp`
   - `R²`
   - `colony_id`
   - `auto_count`
@@ -81,6 +91,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - PCR
      - Status: completed in the fifth pass.
    - Plate / Lane Map
+     - Status: completed in the sixth pass.
    - History
 6. Add tests for:
    - translation fallback
@@ -91,6 +102,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - CFU Chinese/English labels, table input preservation, result rerendering, and English error prompts
    - Standard Curve Chinese/English labels, table and notes preservation, result rerendering, and English error prompts
    - PCR Chinese/English labels, reaction/component input preservation, result rerendering, and English error prompts
+   - Plate / Lane Map Chinese/English labels, mode preservation, map result preservation, result rerendering, and English error prompts
    - Status: completed.
 
 ## Current Implementation Notes
@@ -103,7 +115,8 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
 - Third-pass English coverage localizes CFU while keeping table data in place during language switching.
 - Fourth-pass English coverage localizes Standard Curve and rerenders calculated results after language switching.
 - Fifth-pass English coverage localizes PCR Master Mix and rerenders calculated master mix results after language switching.
-- Scientific and data fields remain stable: `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `master mix`, `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, `uL`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
+- Sixth-pass English coverage localizes Plate / Lane Map and rerenders generated plate/lane planning results after language switching.
+- Scientific and data fields remain stable: `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `master mix`, `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, `uL`, `well`, `lane`, `role`, `replicate`, `Blank`, `Positive Control`, `Negative Control`, `Marker / Ladder`, `expected_size_bp`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Out Of Scope
 

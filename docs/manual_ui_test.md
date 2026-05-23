@@ -43,9 +43,11 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 13. Open Plate / Lane Map and confirm `Mode`, `Generate Map`, `Clear Results`, `Save to History`, and `Export Excel` appear in English.
 14. Generate a 96-well plate map, switch back to `中文`, and confirm the selected mode, input values, generated wells, and result summary remain in place.
 15. Switch to Gel Lane Map, generate a lane map, switch to `English`, and confirm generated lanes remain in place.
-16. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
-17. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
-18. Confirm scientific fields remain stable, including `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `master mix`, `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, `uL`, `well`, `lane`, `role`, `replicate`, `Blank`, `Positive Control`, `Negative Control`, `Marker / Ladder`, `expected_size_bp`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
+16. Open History and confirm `History`, `Experiment Type`, `All`, `Refresh`, and `Re-export Excel from History` appear in English.
+17. Select a filtered history record, switch back to `中文`, and confirm the filter, selected record, detail content, and table rows remain in place.
+18. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
+19. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
+20. Confirm scientific fields remain stable, including `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `master mix`, `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, `uL`, `well`, `lane`, `role`, `replicate`, `Blank`, `Positive Control`, `Negative Control`, `Marker / Ladder`, `expected_size_bp`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Dilution Module
 
@@ -148,8 +150,11 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 2. Open 实验历史.
 3. Select the saved record.
 4. Confirm the detail panel shows input data, calculation result, notes, and attachment/chart path if applicable.
-5. Click 从历史重新导出 Excel.
-6. Confirm the exported workbook opens.
+5. Switch to `English` and confirm History labels, table headers, detail section titles, and export prompts are shown in English.
+6. Confirm switching languages does not clear the current experiment-type filter, selected record, detail content, or loaded table rows.
+7. Confirm `全部` / `All` uses the same all-records filter and does not hide saved records.
+8. Click 从历史重新导出 Excel / `Re-export Excel from History`.
+9. Confirm the exported workbook opens and still contains `Experiment_Info`, `Input_Data`, `Calculation_Result`, and `Notes`.
 
 ## Close The App
 
@@ -180,5 +185,6 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 - Standard Curve bilingual automated/offscreen check: passed for title, experiment info, table headers, buttons, chart prompt, result rerendering, validation, save/export prompts, and table/notes preservation; include this flow in the next visible manual UI run.
 - PCR bilingual automated/offscreen check: passed for title, experiment info, reaction/component labels, result rerendering, validation, save/export prompts, and reaction/component input preservation; include this flow in the next visible manual UI run.
 - Plate / Lane Map bilingual automated/offscreen check: passed for title, experiment info, mode labels, action buttons, result rerendering, validation, mode/input/notes/map preservation, and stable export fields; include this flow in the next visible manual UI run.
+- History bilingual automated/offscreen check: passed for title, filter label, stable `全部`/`All` filter data, table headers, detail sections, selected-record preservation, re-export prompts, and unchanged Excel sheet names; include this flow in the next visible manual UI run.
 - Colony Counter scientific fields remain stable: passed.
 - Windows validation: pending. This checklist does not claim Windows has been verified.

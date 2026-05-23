@@ -26,7 +26,11 @@ from PySide6.QtWidgets import (
 
 from src.database import DatabaseManager, from_json
 from src.export_excel import export_experiment_to_excel
+from src.i18n import normalize_language, tr
 from src.utils import timestamp_for_filename
+
+
+ALL_FILTER = "__all__"
 
 
 def _experiment_info_from_record(record) -> dict[str, object]:
@@ -66,9 +70,9 @@ def _format_scalar(value: Any) -> str:
     return str(value)
 
 
-def _format_rows(data: Any) -> str:
+def _format_rows(data: Any, language: str) -> str:
     if data in (None, "", []):
-        return "No data"
+        return tr("history.detail.no_data", language)
     if isinstance(data, dict):
         return "\n".join(f"- {key}: {_format_scalar(value)}" for key, value in data.items())
     if isinstance(data, list):
@@ -79,70 +83,72 @@ def _format_rows(data: Any) -> str:
                 lines.append(f"{index}. {values}")
             else:
                 lines.append(f"{index}. {_format_scalar(row)}")
-        return "\n".join(lines) if lines else "No data"
+        return "\n".join(lines) if lines else tr("history.detail.no_data", language)
     return _format_scalar(data)
 
 
-def format_history_detail(record) -> str:
+def format_history_detail(record, language: str | None = "en") -> str:
     """Build a readable detail view for a history record."""
 
+    language = normalize_language(language)
     info = _experiment_info_from_record(record)
     input_data = from_json(record["input_data_json"])
     result_data = from_json(record["result_data_json"])
-    notes = record["notes"] or "No notes"
-    chart_path = record["chart_path"] or "None"
-    attachment_path = record["attachment_path"] or "None"
+    notes = record["notes"] or tr("history.detail.no_notes", language)
+    chart_path = record["chart_path"] or tr("history.detail.none", language)
+    attachment_path = record["attachment_path"] or tr("history.detail.none", language)
 
     sections = [
-        "Experiment Info",
-        _format_rows(info),
+        tr("history.detail.experiment_info", language),
+        _format_rows(info, language),
         "",
-        "Input Data",
-        _format_rows(input_data),
+        tr("history.detail.input_data", language),
+        _format_rows(input_data, language),
         "",
-        "Calculation Result",
-        _format_rows(result_data),
+        tr("history.detail.calculation_result", language),
+        _format_rows(result_data, language),
         "",
-        "Notes",
+        tr("history.detail.notes", language),
         notes,
         "",
-        "Attachments",
+        tr("history.detail.attachments", language),
         f"- chart_path: {chart_path}\n- attachment_path: {attachment_path}",
     ]
     return "\n".join(sections)
 
 
 class HistoryWidget(QWidget):
-    def __init__(self, database: DatabaseManager) -> None:
+    def __init__(self, database: DatabaseManager, language: str | None = None) -> None:
         super().__init__()
         self.database = database
+        self.language = normalize_language(language)
         self.current_record_id: int | None = None
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(26, 22, 26, 22)
         layout.setSpacing(12)
 
-        title = QLabel("实验历史")
-        title.setStyleSheet("font-size: 20px; font-weight: 700;")
-        layout.addWidget(title)
+        self.title = QLabel()
+        self.title.setStyleSheet("font-size: 20px; font-weight: 700;")
+        layout.addWidget(self.title)
 
         toolbar = QHBoxLayout()
-        toolbar.addWidget(QLabel("实验类型"))
+        self.filter_label = QLabel()
+        toolbar.addWidget(self.filter_label)
         self.filter_combo = QComboBox()
-        self.filter_combo.currentTextChanged.connect(self.refresh_records)
+        self.filter_combo.currentIndexChanged.connect(self.refresh_records)
         toolbar.addWidget(self.filter_combo)
-        refresh_button = QPushButton("刷新")
-        refresh_button.clicked.connect(self.refresh_records)
-        toolbar.addWidget(refresh_button)
-        export_button = QPushButton("从历史重新导出 Excel")
-        export_button.clicked.connect(self.export_selected_record)
-        toolbar.addWidget(export_button)
+        self.refresh_button = QPushButton()
+        self.refresh_button.clicked.connect(self.refresh_records)
+        toolbar.addWidget(self.refresh_button)
+        self.export_button = QPushButton()
+        self.export_button.clicked.connect(self.export_selected_record)
+        toolbar.addWidget(self.export_button)
         toolbar.addStretch(1)
         layout.addLayout(toolbar)
 
         splitter = QSplitter(Qt.Vertical)
         self.table = QTableWidget(0, 7)
-        self.table.setHorizontalHeaderLabels(["ID", "实验名称", "日期", "操作者", "类型", "结果摘要", "备注"])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
@@ -151,25 +157,62 @@ class HistoryWidget(QWidget):
 
         self.detail_box = QPlainTextEdit()
         self.detail_box.setReadOnly(True)
-        self.detail_box.setPlaceholderText("选中一条历史记录后，这里会按分区显示实验信息、输入、结果、备注和附件路径。")
         splitter.addWidget(self.detail_box)
         splitter.setSizes([440, 220])
         layout.addWidget(splitter, stretch=1)
 
+        self.set_language(self.language, refresh_detail=False)
         self.refresh_records()
 
-    def refresh_records(self, *_args) -> None:
-        current = self.filter_combo.currentText() or "All"
+    def set_language(self, language: str, refresh_detail: bool = True) -> None:
+        self.language = normalize_language(language)
+        self.title.setText(tr("history.title", self.language))
+        self.filter_label.setText(tr("history.filter_label", self.language))
+        self.refresh_button.setText(tr("history.refresh", self.language))
+        self.export_button.setText(tr("history.reexport_excel", self.language))
+        self.detail_box.setPlaceholderText(tr("history.detail_placeholder", self.language))
+        self._configure_table_headers()
+        self._populate_filter_combo(self._selected_filter_value())
+        if refresh_detail:
+            self._refresh_current_detail()
+
+    def _configure_table_headers(self) -> None:
+        self.table.setHorizontalHeaderLabels(
+            [
+                tr("history.table.id", self.language),
+                tr("history.table.experiment_name", self.language),
+                tr("history.table.date", self.language),
+                tr("history.table.operator", self.language),
+                tr("history.table.type", self.language),
+                tr("history.table.result_summary", self.language),
+                tr("history.table.notes", self.language),
+            ]
+        )
+        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+
+    def _selected_filter_value(self) -> str:
+        data = self.filter_combo.currentData()
+        if data in (None, ""):
+            return ALL_FILTER
+        return str(data)
+
+    def _populate_filter_combo(self, current_filter: str | None = None) -> None:
+        selected_filter = current_filter or ALL_FILTER
         self.filter_combo.blockSignals(True)
         self.filter_combo.clear()
-        self.filter_combo.addItem("All")
+        self.filter_combo.addItem(tr("history.filter_all", self.language), ALL_FILTER)
         for experiment_type in self.database.experiment_types():
-            self.filter_combo.addItem(experiment_type)
-        index = self.filter_combo.findText(current)
+            self.filter_combo.addItem(experiment_type, experiment_type)
+        index = self.filter_combo.findData(selected_filter)
         self.filter_combo.setCurrentIndex(index if index >= 0 else 0)
         self.filter_combo.blockSignals(False)
 
-        selected_type = self.filter_combo.currentText()
+    def refresh_records(self, *_args) -> None:
+        current_filter = self._selected_filter_value()
+        selected_record_id = self.current_record_id
+        self._populate_filter_combo(current_filter)
+
+        selected_type = None if self._selected_filter_value() == ALL_FILTER else self._selected_filter_value()
         rows = self.database.list_experiments(selected_type)
         self.current_record_id = None
         self.detail_box.clear()
@@ -187,9 +230,15 @@ class HistoryWidget(QWidget):
             for column_index, value in enumerate(values):
                 self.table.setItem(row_index, column_index, QTableWidgetItem(str(value or "")))
         if rows:
-            self.table.selectRow(0)
-            self.current_record_id = int(rows[0]["id"])
-            self._show_record_detail(rows[0])
+            row_to_select = 0
+            if selected_record_id is not None:
+                for row_index, row in enumerate(rows):
+                    if int(row["id"]) == selected_record_id:
+                        row_to_select = row_index
+                        break
+            self.table.selectRow(row_to_select)
+            self.current_record_id = int(rows[row_to_select]["id"])
+            self._show_record_detail(rows[row_to_select])
 
     def show_selected_record(self) -> None:
         selected_rows = self.table.selectionModel().selectedRows()
@@ -204,32 +253,62 @@ class HistoryWidget(QWidget):
         self.current_record_id = int(record_id_item.text())
         record = self.database.get_experiment(self.current_record_id)
         if record is None:
-            self.detail_box.setPlainText("未找到选中的历史记录。")
+            self.detail_box.setPlainText(tr("history.error.record_not_found", self.language))
             return
         self._show_record_detail(record)
 
     def _show_record_detail(self, record) -> None:
-        self.detail_box.setPlainText(format_history_detail(record))
+        self.detail_box.setPlainText(format_history_detail(record, self.language))
 
-    def export_selected_record(self) -> None:
+    def _refresh_current_detail(self) -> None:
         if self.current_record_id is None:
-            QMessageBox.warning(self, "请选择记录", "请先选中一条历史记录。")
             return
         record = self.database.get_experiment(self.current_record_id)
         if record is None:
-            QMessageBox.warning(self, "无法导出", "未找到选中的历史记录。")
+            self.detail_box.setPlainText(tr("history.error.record_not_found", self.language))
+            return
+        self._show_record_detail(record)
+
+    def export_selected_record(self) -> None:
+        if self.current_record_id is None:
+            QMessageBox.warning(
+                self,
+                tr("history.select_record_title", self.language),
+                tr("history.select_record_message", self.language),
+            )
+            return
+        record = self.database.get_experiment(self.current_record_id)
+        if record is None:
+            QMessageBox.warning(
+                self,
+                tr("history.export_unavailable_title", self.language),
+                tr("history.error.record_not_found", self.language),
+            )
             return
 
         default_name = timestamp_for_filename(record["experiment_name"]) + "_history_export.xlsx"
-        path, _ = QFileDialog.getSaveFileName(self, "从历史重新导出 Excel", default_name, "Excel Workbook (*.xlsx)")
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("history.export_dialog_title", self.language),
+            default_name,
+            "Excel Workbook (*.xlsx)",
+        )
         if not path:
             return
         try:
             export_history_record_to_excel(self.database, int(record["id"]), path)
         except Exception as exc:  # noqa: BLE001
-            QMessageBox.warning(self, "导出失败", f"导出失败：{exc}")
+            QMessageBox.warning(
+                self,
+                tr("history.export_failed_title", self.language),
+                tr("history.export_failed_message", self.language).format(error=exc),
+            )
             return
-        QMessageBox.information(self, "导出完成", f"Excel 已导出到：\n{path}")
+        QMessageBox.information(
+            self,
+            tr("history.export_done_title", self.language),
+            tr("history.export_done_message", self.language).format(path=path),
+        )
 
     def _experiment_info_from_record(self, record) -> dict[str, object]:
         return _experiment_info_from_record(record)

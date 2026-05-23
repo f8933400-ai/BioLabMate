@@ -109,7 +109,7 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(self._scrollable_page(PCRWidget(self.database, self.language)))
         self.stack.addWidget(self._scrollable_page(PlateMapWidget(self.database, self.language)))
         self.stack.addWidget(self._scrollable_page(ColonyCounterWidget(self.database, self.language)))
-        self.stack.addWidget(self._scrollable_page(HistoryWidget(self.database)))
+        self.stack.addWidget(self._scrollable_page(HistoryWidget(self.database, self.language)))
         self.stack.addWidget(self._scrollable_page(AboutWidget(self.language)))
 
         body_layout.addWidget(self.navigation)

@@ -37,6 +37,7 @@ def test_colony_counter_defaults_to_student_friendly_quick_tab(tmp_path, monkeyp
     assert widget.min_area.text() == "8"
     assert widget.min_circularity.text() == "0.25"
     assert widget.quick_status.text() == "等待导入：选择图片后会自动计数并计算 CFU/mL"
+    assert widget.quick_review_hint.text() == "候选计数需人工复核，漏检可在高级设置中补加。"
 
 
 def test_colony_counter_quick_flow_updates_count_summary(tmp_path, monkeypatch):
@@ -55,6 +56,7 @@ def test_colony_counter_quick_flow_updates_count_summary(tmp_path, monkeypatch):
     assert "corrected_count=3" in widget.quick_status.text()
     assert "CFU/mL" in widget.quick_status.text()
     assert "image_quality_flag" in widget.quick_status.text()
+    assert "复核提示" in widget.quick_status.text()
 
 
 def test_colony_counter_quick_status_switches_between_chinese_and_english(tmp_path, monkeypatch):
@@ -64,6 +66,9 @@ def test_colony_counter_quick_status_switches_between_chinese_and_english(tmp_pa
 
     assert widget.input_tabs.tabText(0) == "Quick Count"
     assert widget.quick_status.text() == "Ready: import an image to count colonies and calculate CFU/mL"
+    assert widget.quick_review_hint.text() == (
+        "Candidate counts require human review; add missed colonies in Advanced Settings."
+    )
 
     widget.set_image_array(_demo_plate())
     widget.detect()

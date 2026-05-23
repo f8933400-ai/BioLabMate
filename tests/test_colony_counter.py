@@ -5,6 +5,7 @@ import pytest
 from src.calculations.colony_counter import (
     ColonyCounterError,
     DetectionSettings,
+    LOW_RESOLUTION_WARNING,
     apply_manual_correction,
     calculate_cfu_ml,
     detect_colonies,
@@ -67,6 +68,16 @@ def test_auto_detection_counts_bright_colonies_on_dark_plate_photo():
     assert result.auto_count >= 10
     assert result.mask.mean() > 1
     assert result.image_quality_flag == "Good"
+    assert LOW_RESOLUTION_WARNING in result.warnings
+
+
+def test_low_resolution_images_get_review_warning():
+    image = _dark_photo_plate()
+
+    result = detect_colonies(image, DetectionSettings())
+
+    assert result.auto_count > 0
+    assert LOW_RESOLUTION_WARNING in result.warnings
 
 
 def test_area_and_circularity_filters_remove_artifacts():
@@ -142,3 +153,12 @@ def test_demo_colony_image_is_detectable():
 
     assert result.auto_count == 8
     assert result.image_quality_flag == "Good"
+
+
+def test_demo_colony_image_default_auto_count_is_stable():
+    image = load_image("demo_data/colony_counter_demo.png")
+
+    result = detect_colonies(image, DetectionSettings())
+
+    assert result.auto_count == 8
+    assert result.mask.mean() > 1

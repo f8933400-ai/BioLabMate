@@ -359,6 +359,13 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "colony.quick_status.waiting": "等待导入：选择图片后会自动计数并计算 CFU/mL",
         "colony.quick_status.done": "已完成：",
         "colony.quick_status.detected": "已完成自动计数：{auto_count}，图像质量 {quality}",
+        "colony.quick_review_hint": "候选计数需人工复核，漏检可在高级设置中补加。",
+        "colony.quick_warning_prefix": "复核提示：",
+        "colony.image_warnings": "图像提示",
+        "colony.warning.artifact_retake": "伪影区域超过 15%。请人工复核或重新拍摄；遮挡菌落不会自动恢复。",
+        "colony.warning.artifact_review": "伪影区域超过 8%。使用计数前请人工复核反光或水珠。",
+        "colony.warning.low_resolution": "图片分辨率较低，候选菌落可能粘连或漏检。请人工复核或重新拍摄更清晰图片。",
+        "colony.warning.low_candidate_count": "候选菌落数量很少。请检查 overlay，并在需要时手动补加漏检菌落。",
         "colony.count_source": "CFU 使用计数",
         "colony.dilution_factor": "稀释倍数",
         "colony.plated_volume": "涂布体积 mL",
@@ -739,6 +746,23 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "colony.quick_status.waiting": "Ready: import an image to count colonies and calculate CFU/mL",
         "colony.quick_status.done": "Done: ",
         "colony.quick_status.detected": "Auto count complete: {auto_count}; image quality {quality}",
+        "colony.quick_review_hint": (
+            "Candidate counts require human review; add missed colonies in Advanced Settings."
+        ),
+        "colony.quick_warning_prefix": "Review note:",
+        "colony.image_warnings": "Image notes",
+        "colony.warning.artifact_retake": (
+            "Artifact area is above 15%. Use manual review or retake the image; blocked colonies are not recovered."
+        ),
+        "colony.warning.artifact_review": (
+            "Artifact area is above 8%. Review glare or droplets manually before using the count."
+        ),
+        "colony.warning.low_resolution": (
+            "Low image resolution: candidate colonies may be merged or missed. Use manual review or retake a sharper image."
+        ),
+        "colony.warning.low_candidate_count": (
+            "Very few candidate colonies were detected. Review the overlay and add missed colonies manually if needed."
+        ),
         "colony.count_source": "CFU count source",
         "colony.dilution_factor": "Dilution factor",
         "colony.plated_volume": "Plated volume mL",

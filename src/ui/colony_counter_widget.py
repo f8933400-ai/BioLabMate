@@ -32,9 +32,13 @@ from PySide6.QtWidgets import (
 )
 
 from src.calculations.colony_counter import (
+    ARTIFACT_RETAKE_WARNING,
+    ARTIFACT_REVIEW_WARNING,
     ColonyCounterError,
     DetectionResult,
     DetectionSettings,
+    LOW_CANDIDATE_COUNT_WARNING,
+    LOW_RESOLUTION_WARNING,
     apply_manual_correction,
     calculate_cfu_ml,
     detect_colonies,
@@ -136,6 +140,10 @@ class ColonyCounterWidget(QWidget):
             "font-weight: 600; color: #0f766e; background: #eef8f5; border-radius: 5px; padding: 6px;"
         )
         form.addRow(self.quick_status)
+        self.quick_review_hint = QLabel()
+        self.quick_review_hint.setWordWrap(True)
+        self.quick_review_hint.setStyleSheet("color: #475569; padding: 2px;")
+        form.addRow(self.quick_review_hint)
 
         self.selected_count_source = QComboBox()
         self.selected_count_source.addItems(["corrected_count", "auto_count"])
@@ -260,6 +268,7 @@ class ColonyCounterWidget(QWidget):
         self.input_tabs.setTabText(0, tr("colony.quick_tab", self.language))
         self.input_tabs.setTabText(1, tr("colony.advanced_tab", self.language))
         self.choose_button.setText(tr("colony.import_and_count", self.language))
+        self.quick_review_hint.setText(tr("colony.quick_review_hint", self.language))
         self.count_source_label.setText(tr("colony.count_source", self.language))
         self.dilution_factor_label.setText(tr("colony.dilution_factor", self.language))
         self.plated_volume_label.setText(tr("colony.plated_volume", self.language))
@@ -411,29 +420,53 @@ class ColonyCounterWidget(QWidget):
                 ]
             )
         if self.detection_result.warnings:
-            lines.append("image warnings: " + "; ".join(self.detection_result.warnings))
+            lines.append(
+                tr("colony.image_warnings", self.language)
+                + ": "
+                + "; ".join(self._localized_warning(item) for item in self.detection_result.warnings)
+            )
         self.result_box.setPlainText("\n".join(lines))
         if hasattr(self, "quick_status"):
             if self.cfu_result:
                 self.quick_status.setText(
-                    tr("colony.quick_status.done", self.language)
-                    + (
+                    self._quick_status_with_warnings(
+                        tr("colony.quick_status.done", self.language)
+                        + (
                         f"auto_count={self.cfu_result['auto_count']} | "
                         f"corrected_count={self.cfu_result['corrected_count']} | "
                         f"CFU/mL={float(self.cfu_result['cfu_ml']):.3g} | "
                         f"image_quality_flag={self.detection_result.image_quality_flag}"
+                        )
                     )
                 )
             else:
                 self.quick_status.setText(
-                    tr(
-                        "colony.quick_status.detected",
-                        self.language,
-                    ).format(
-                        auto_count=self.detection_result.auto_count,
-                        quality=self.detection_result.image_quality_flag,
+                    self._quick_status_with_warnings(
+                        tr(
+                            "colony.quick_status.detected",
+                            self.language,
+                        ).format(
+                            auto_count=self.detection_result.auto_count,
+                            quality=self.detection_result.image_quality_flag,
+                        )
                     )
                 )
+
+    def _quick_status_with_warnings(self, message: str) -> str:
+        if not self.detection_result or not self.detection_result.warnings:
+            return message
+        warning_text = "; ".join(self._localized_warning(item) for item in self.detection_result.warnings)
+        return f"{message}\n{tr('colony.quick_warning_prefix', self.language)} {warning_text}"
+
+    def _localized_warning(self, warning: str) -> str:
+        warning_keys = {
+            ARTIFACT_RETAKE_WARNING: "colony.warning.artifact_retake",
+            ARTIFACT_REVIEW_WARNING: "colony.warning.artifact_review",
+            LOW_RESOLUTION_WARNING: "colony.warning.low_resolution",
+            LOW_CANDIDATE_COUNT_WARNING: "colony.warning.low_candidate_count",
+        }
+        key = warning_keys.get(warning)
+        return tr(key, self.language) if key else warning
 
     def _experiment_info(self) -> dict[str, object]:
         return {

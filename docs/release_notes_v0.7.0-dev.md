@@ -52,12 +52,14 @@ History re-export keeps these workbook sheet names stable:
 - macOS packaged app opened from `dist/BioLabMate/BioLabMate`
 - macOS default SQLite path confirmed at `~/Library/Application Support/BioLabMate/biolabmate.sqlite3`
 - Packaged app restart smoke test confirmed the acceptance history record persisted
+- Colony Counter validation on simulated demo image and user-provided low-resolution plate photo is documented in `docs/colony_counter_validation.md`
+- Colony Counter quick mode now shows a concise human-review hint and low-resolution review warnings
 
 ## Local Delivery Artifact
 
 - Package: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip`
 - Checksum: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256`
-- SHA-256: `ecdd3299d02eb203f619fd2ffc8ccd909bc44424fab448a43ff7fa49fa8cb792`
+- SHA-256: `60e485ce62a3c8d78010d9ac3f7902eac229ae02c205da18c427c4fe6c38a971`
 
 The zip contains the one-dir macOS build under `BioLabMate/` and includes simulated demo data under `BioLabMate/_internal/demo_data/`.
 

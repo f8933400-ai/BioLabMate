@@ -18,6 +18,18 @@ class ColonyCounterError(ValueError):
     """Raised when colony counter inputs are invalid."""
 
 
+ARTIFACT_RETAKE_WARNING = (
+    "Artifact area is above 15%. Use manual review or retake the image; blocked colonies are not recovered."
+)
+ARTIFACT_REVIEW_WARNING = "Artifact area is above 8%. Review glare or droplets manually before using the count."
+LOW_RESOLUTION_WARNING = (
+    "Low image resolution: candidate colonies may be merged or missed. Use manual review or retake a sharper image."
+)
+LOW_CANDIDATE_COUNT_WARNING = (
+    "Very few candidate colonies were detected. Review the overlay and add missed colonies manually if needed."
+)
+
+
 @dataclass(frozen=True)
 class DetectionSettings:
     threshold_method: str = "auto"
@@ -211,14 +223,10 @@ def detect_glare_mask(image: np.ndarray) -> tuple[np.ndarray, float, float, str,
     warnings: list[str] = []
     if artifact_area_percent > 15.0:
         quality = "Poor"
-        warnings.append(
-            "Artifact area is above 15%. Use manual review or retake the image; blocked colonies are not recovered."
-        )
+        warnings.append(ARTIFACT_RETAKE_WARNING)
     elif artifact_area_percent > 8.0:
         quality = "Moderate"
-        warnings.append(
-            "Artifact area is above 8%. Review glare or droplets manually before using the count."
-        )
+        warnings.append(ARTIFACT_REVIEW_WARNING)
     else:
         quality = "Good"
     return glare.astype(bool), glare_area_percent, artifact_area_percent, quality, warnings
@@ -360,6 +368,11 @@ def detect_colonies(image: np.ndarray, settings: DetectionSettings | None = None
     glare_mask, glare_percent, artifact_percent, quality, warnings = detect_glare_mask(rgb)
     candidate_region = _detect_plate_mask(rgb) & ~glare_mask
     mask, colonies = _select_threshold_result(gray, config, candidate_region)
+    height, width = gray.shape
+    if min(height, width) < 200:
+        warnings.append(LOW_RESOLUTION_WARNING)
+    if 0 < len(colonies) < 5:
+        warnings.append(LOW_CANDIDATE_COUNT_WARNING)
 
     overlay = _make_overlay(rgb, colonies, glare_mask)
     return DetectionResult(

@@ -48,6 +48,9 @@ History re-export keeps these workbook sheet names stable:
 - macOS one-dir PyInstaller rebuild and packaged startup smoke test
 - Automated screenshot set saved in `docs/screenshots/v0.7.0-dev/`
 - Local macOS delivery zip created in `release_artifacts/`
+- macOS packaged app opened from `dist/BioLabMate/BioLabMate`
+- macOS default SQLite path confirmed at `~/Library/Application Support/BioLabMate/biolabmate.sqlite3`
+- Packaged app restart smoke test confirmed the acceptance history record persisted
 
 ## Local Delivery Artifact
 
@@ -56,6 +59,12 @@ History re-export keeps these workbook sheet names stable:
 - SHA-256: `f3895b139e8625accc48696547484fad4d17b74ec80552021da7baba00308688`
 
 The zip contains the one-dir macOS build under `BioLabMate/` and includes simulated demo data under `BioLabMate/_internal/demo_data/`.
+
+## macOS Local Acceptance Result
+
+The v0.7.0-dev macOS one-dir package is suitable to keep as a local portfolio demonstration candidate. Automated checks, package structure checks, checksum verification, packaged startup, and packaged data persistence checks passed.
+
+The focused visible click-through checklist remains in `docs/manual_ui_acceptance_v0.7.0-dev.md` for final human signoff in the real desktop window.
 
 ## Known Limits
 

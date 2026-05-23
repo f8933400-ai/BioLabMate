@@ -150,8 +150,12 @@ Use this checklist while checking the v0.7.0-dev bilingual release candidate. Al
 - [x] Generate SHA-256 checksum file: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256`.
 - [x] Confirm the zip includes `BioLabMate/_internal/demo_data` with CFU, standard curve, PCR, and Colony Counter demo files.
 - [x] Confirm the zip was created without `__MACOSX` or `._` resource-fork entries.
+- [x] Open packaged app from `dist/BioLabMate/BioLabMate` for visible acceptance preparation.
+- [x] Confirm packaged app restart smoke test passes.
+- [x] Confirm default macOS SQLite path exists at `~/Library/Application Support/BioLabMate/biolabmate.sqlite3`.
+- [x] Confirm a saved acceptance history record remains present after packaged app restart.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.
-- [ ] Confirm the SQLite database is created under `~/Library/Application Support/BioLabMate`.
+- [x] Confirm the SQLite database is created under `~/Library/Application Support/BioLabMate`.
 
 ## Windows Packaging
 

@@ -5,10 +5,27 @@ This checklist is for the visible macOS local release-candidate walkthrough. Aut
 ## Build Under Test
 
 - Branch: `v0.7.0-dev`
-- Release-candidate commit: `434a8eb Prepare v0.7 bilingual release candidate`
+- App-code build commit: `434a8eb Prepare v0.7 bilingual release candidate`
+- Local acceptance documentation commit: `df9ede5 Package v0.7 local release candidate`
 - Local package: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip`
 - Checksum file: `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256`
 - Screenshot folder: `docs/screenshots/v0.7.0-dev/`
+
+## Acceptance Status As Of 2026-05-23
+
+- [x] Code integrity checks passed: `pytest`, `compileall`, `git diff --check`, and `pip check`.
+- [x] Delivery zip exists and SHA-256 checksum verification passed.
+- [x] Delivery zip contains `BioLabMate/BioLabMate`.
+- [x] Delivery zip contains simulated demo data: `cfu_demo.csv`, `standard_curve_demo.csv`, `pcr_demo.csv`, and `colony_counter_demo.png`.
+- [x] Packaged app was opened from `dist/BioLabMate/BioLabMate` for visible local acceptance preparation.
+- [x] Packaged app restart smoke test passed.
+- [x] macOS default data directory was confirmed: `~/Library/Application Support/BioLabMate`.
+- [x] SQLite database was confirmed at `~/Library/Application Support/BioLabMate/biolabmate.sqlite3`.
+- [x] A clearly named acceptance record, `v0.7 acceptance persistence check`, was saved and remained present after packaged app restart.
+- [x] Automated Chinese/English page screenshots are available in `docs/screenshots/v0.7.0-dev/`.
+- [ ] Full button-by-button visual walkthrough below still needs final human signoff in the opened desktop window.
+
+Note: a desktop `screencapture` attempt failed in the current automation environment, so the checked screenshot evidence is the generated PySide6 screenshot set rather than a live full-screen capture.
 
 ## Launch And Language
 
@@ -104,5 +121,7 @@ This checklist is for the visible macOS local release-candidate walkthrough. Aut
 
 - macOS local automated checks: passed.
 - macOS packaged startup smoke: passed.
+- macOS packaged data persistence check: passed.
+- macOS full visual click-through signoff: pending human confirmation.
 - Windows real-machine validation: pending.
 - GitHub Actions Windows CI: pending because the project is not being uploaded to GitHub.

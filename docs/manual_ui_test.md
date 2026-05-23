@@ -38,9 +38,11 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 8. Enter a CFU table value, switch back to `中文`, and confirm the typed table value remains in place.
 9. Open Standard Curve and confirm the page title is `Standard Curve Analyzer`, the standards group is `Standards`, and table headers keep `concentration`, `absorbance`, and `sample_id` stable.
 10. Enter a standard or unknown table value and a note, switch back to `中文`, and confirm the typed values remain in place.
-11. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
-12. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
-13. Confirm scientific fields remain stable, including `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
+11. Open PCR Master Mix and confirm the page title is `PCR Master Mix Calculator`, the reaction group is `Reaction Setup`, and component labels keep `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, and `uL` stable where applicable.
+12. Enter a PCR reaction parameter, component volume, and note, switch back to `中文`, and confirm the typed values remain in place.
+13. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
+14. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
+15. Confirm scientific fields remain stable, including `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `master mix`, `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, `uL`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Dilution Module
 
@@ -84,9 +86,11 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 4. Run the PCR master mix calculation.
 5. Confirm water volume is calculated automatically.
 6. Confirm the result shows per-reaction volumes and total volumes.
-7. Try component volumes that exceed the reaction volume and confirm a friendly error appears.
-8. Save the PCR record to history.
-9. Export the PCR Excel report and confirm the workbook opens.
+7. Switch to `English` and confirm PCR labels, component labels, result text, save/export prompts, and friendly validation messages are shown in English.
+8. Confirm switching languages does not clear reaction parameters, component volumes, notes, or calculated results.
+9. Try component volumes that exceed the reaction volume and confirm a friendly error appears.
+10. Save the PCR record to history.
+11. Export the PCR Excel report and confirm the workbook opens.
 
 ## Plate / Lane Map Module
 
@@ -168,5 +172,6 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 - Dilution full bilingual pass: passed for title, groups, labels, buttons, result text, validation, save/export prompts, and input preservation.
 - CFU bilingual automated/offscreen check: passed for title, experiment info, table headers, buttons, result text, validation, save/export prompts, and table input preservation; include this flow in the next visible manual UI run.
 - Standard Curve bilingual automated/offscreen check: passed for title, experiment info, table headers, buttons, chart prompt, result rerendering, validation, save/export prompts, and table/notes preservation; include this flow in the next visible manual UI run.
+- PCR bilingual automated/offscreen check: passed for title, experiment info, reaction/component labels, result rerendering, validation, save/export prompts, and reaction/component input preservation; include this flow in the next visible manual UI run.
 - Colony Counter scientific fields remain stable: passed.
 - Windows validation: pending. This checklist does not claim Windows has been verified.

@@ -174,7 +174,7 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 
 ## v0.7.0-dev Bilingual UI Conclusion
 
-- Date checked: 2026-05-21
+- Date checked: 2026-05-23
 - Default Chinese UI: passed.
 - English navigation labels: passed.
 - Language switching without clearing current user input: passed.
@@ -186,5 +186,8 @@ This checklist verifies the visible desktop interface. Passing `pytest` confirms
 - PCR bilingual automated/offscreen check: passed for title, experiment info, reaction/component labels, result rerendering, validation, save/export prompts, and reaction/component input preservation; include this flow in the next visible manual UI run.
 - Plate / Lane Map bilingual automated/offscreen check: passed for title, experiment info, mode labels, action buttons, result rerendering, validation, mode/input/notes/map preservation, and stable export fields; include this flow in the next visible manual UI run.
 - History bilingual automated/offscreen check: passed for title, filter label, stable `全部`/`All` filter data, table headers, detail sections, selected-record preservation, re-export prompts, and unchanged Excel sheet names; include this flow in the next visible manual UI run.
+- MainWindow bilingual release-candidate smoke: passed for Chinese startup, English startup, all 8 pages, and one-page input/result preservation after language switching.
+- Shared numeric validation fallback: passed. Future callers can request English error text instead of leaking Chinese fallback text.
+- macOS one-dir packaging: rebuilt from current v0.7.0-dev source on 2026-05-23 and passed offscreen startup smoke. Rerun this smoke check after future rebuilds.
 - Colony Counter scientific fields remain stable: passed.
 - Windows validation: pending. This checklist does not claim Windows has been verified.

@@ -1,6 +1,6 @@
-# BioLabMate v0.6.0-dev Development Checklist
+# BioLabMate v0.7.0-dev Release Candidate Checklist
 
-Use this checklist while developing and checking v0.6.0-dev. All demo data used during this checklist must remain simulated.
+Use this checklist while checking the v0.7.0-dev bilingual release candidate. All demo data used during this checklist must remain simulated.
 
 ## Current Verification Environment
 
@@ -16,8 +16,11 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Run `python -m pytest` and confirm all tests pass.
 - [x] Run `python -m compileall src app.py` and confirm compilation passes.
 - [x] Run MainWindow smoke test and confirm 8 pages are present.
+- [x] Run MainWindow Chinese startup smoke test.
+- [x] Run MainWindow English startup smoke test.
+- [x] Run every-page navigation smoke test in the main window.
 - [x] Run MainWindow resize smoke test and confirm the window can resize to `900 x 600`.
-- [x] Complete visible macOS manual UI acceptance before treating this branch as a completed release candidate.
+- [ ] Complete visible macOS manual UI acceptance before treating this branch as a completed release candidate.
 - [ ] Re-test on a clean Python 3.11 or 3.12 environment before public distribution.
 
 ## Launch App
@@ -27,6 +30,20 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [x] Confirm the main window title shows `BioLabMate`.
 - [x] Confirm the left navigation contains dilution, CFU, standard curve, PCR Master Mix, Plate / Lane Map, Colony Counter, history, and About.
 - [x] Confirm the About page states the learning/portfolio boundary and simulated demo data disclaimer.
+
+## Bilingual UI
+
+- [x] Confirm Chinese is the default language.
+- [x] Confirm the main window can start directly in English.
+- [x] Confirm language switching updates the left navigation without recreating pages.
+- [x] Confirm About, Dilution, CFU, Standard Curve, PCR Master Mix, Plate / Lane Map, Colony Counter, History visible labels are localized.
+- [x] Confirm switching languages does not clear current inputs in automated smoke tests.
+- [x] Confirm switching languages does not clear an existing Dilution calculation result in automated smoke tests.
+- [x] Confirm History preserves experiment type filter, selected record, detail content, and loaded table rows while switching languages.
+- [x] Confirm History re-export keeps stable sheet names: `Experiment_Info`, `Input_Data`, `Calculation_Result`, and `Notes`.
+- [x] Confirm scientific/data fields stay stable: `CFU/mL`, `R²`, `sample_id`, `well`, `lane`, `auto_count`, and `corrected_count`.
+- [x] Confirm shared numeric validation fallback can return English text when a caller requests English UI.
+- [ ] Complete a visible macOS bilingual UI walkthrough from `docs/manual_ui_test.md`.
 
 ## Dilution Calculator
 
@@ -119,13 +136,13 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 
 ## macOS Packaging
 
-- [x] Rebuild one-dir package on macOS with `pyinstaller --noconfirm packaging/BioLabMate.spec` after the v0.6.0-dev Colony Counter changes.
+- [x] Rebuild one-dir package on macOS with `pyinstaller --noconfirm packaging/BioLabMate.spec` after the v0.7.0-dev bilingual changes.
 - [x] Open the rebuilt `dist/BioLabMate/BioLabMate`.
 - [x] Confirm the rebuilt packaged one-dir executable starts the desktop UI.
 - [x] Confirm the rebuilt `dist/BioLabMate/BioLabMate` exists and is executable.
 - [x] Confirm the rebuilt `dist/BioLabMate/_internal/demo_data` contains `cfu_demo.csv`, `standard_curve_demo.csv`, `pcr_demo.csv`, and `colony_counter_demo.png`.
 - [x] Run an offscreen smoke test for the rebuilt `dist/BioLabMate/BioLabMate`.
-- [x] Current local note: `dist/BioLabMate/BioLabMate` was rebuilt after the v0.6.0-dev Colony Counter commit and starts in an offscreen smoke test.
+- [x] Current local note: `dist/BioLabMate/BioLabMate` was rebuilt from the latest v0.7.0-dev source on 2026-05-23 and starts in an offscreen smoke test.
 - [ ] Confirm demo CSV import, chart generation, SQLite history, and Excel export work from the packaged app.
 - [ ] Confirm the SQLite database is created under `~/Library/Application Support/BioLabMate`.
 
@@ -145,5 +162,5 @@ Use this checklist while developing and checking v0.6.0-dev. All demo data used 
 - [ ] Confirm no real experimental data is packaged.
 - [ ] Confirm `.venv`, `__pycache__`, `.pytest_cache`, `build`, and `dist` are not included in version control.
 - [ ] Confirm README, packaging notes, and this checklist match the final release commands.
-- [x] Review `docs/roadmap_v0.6.0.md`.
-- [x] Write v0.6.0-dev release notes before promoting this branch to a release candidate.
+- [x] Review `docs/roadmap_v0.7.0.md`.
+- [x] Write v0.7.0-dev release notes before promoting this branch to a local bilingual release candidate.

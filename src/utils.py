@@ -6,6 +6,8 @@ from pathlib import Path
 import os
 import sys
 
+from src.i18n import tr
+
 
 APP_NAME = "BioLabMate"
 
@@ -51,14 +53,14 @@ def ensure_directory(path: str | os.PathLike[str]) -> Path:
     return directory
 
 
-def friendly_float(text: str, field_name: str) -> float:
+def friendly_float(text: str, field_name: str, language: str | None = None) -> float:
     try:
         return float(str(text).strip())
     except ValueError as exc:
-        raise ValueError(f"{field_name} 需要填写有效数字。") from exc
+        message = tr("utils.error.invalid_number", language).format(field=field_name)
+        raise ValueError(message) from exc
 
 
 def timestamp_for_filename(value: str) -> str:
     safe = "".join(ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in value.strip())
     return safe or "experiment"
-

@@ -2,7 +2,7 @@
 
 BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于辅助常见湿实验计算、数据整理、实验记录保存和 Excel 报告导出。项目仅用于学习、作品集展示和本科实验数据练习，不替代正式实验室 SOP、GMP 系统、LIMS 系统或授权实验复核。
 
-当前开发版本：v0.7.0-dev。上一阶段本地展示版：v0.6.0-dev。稳定基线版本：v0.1.0 MVP。
+当前发布候选准备版本：v0.7.0-dev bilingual release candidate。上一阶段本地展示版：v0.6.0-dev。稳定基线版本：v0.1.0 MVP。
 
 ## 功能列表
 
@@ -44,8 +44,9 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
 - 中英文界面切换（v0.7.0-dev）
   - 默认中文界面
   - 主窗口顶部可切换 `中文` / `English`
-  - 第一阶段已覆盖主窗口导航、About 页面、Colony Counter 快速计数入口和状态摘要
-  - 第二阶段以 Dilution 模块作为完整示范，覆盖页面标题、分组标题、表单标签、按钮、结果摘要、友好错误、保存和导出提示
+  - 已覆盖 MainWindow、About、Dilution、CFU、Standard Curve、PCR Master Mix、Plate / Lane Map、Colony Counter 快速流程和 History
+  - 切换语言不会清空当前输入、已生成结果、History 筛选或选中记录
+  - 科学字段和 Excel sheet 名保持稳定，便于复核和重新导出
   - 切换语言不会清空用户当前输入
 - 实验记录与 Excel 导出
   - SQLite 本地历史记录
@@ -62,9 +63,11 @@ Colony Counter 第一版只使用传统图像处理和人工校正，不训练�
 
 当前项目没有配置 GitHub remote，且暂时不上传 GitHub，因此 GitHub Actions Windows CI 和 Windows artifact 下载暂时无法执行。Windows 真实人工验证也仍为 pending。
 
-## v0.7.0-dev 规划
+## v0.7.0-dev 发布候选说明
 
-`v0.7.0-dev` 进入双语界面开发阶段，目标是在不改变核心计算逻辑的前提下增加中文/English 语言选项。第一阶段已经实现本地翻译层、语言设置保存、主窗口语言选择、导航栏、About 页面以及 Colony Counter 快速计数入口和状态摘要的双语切换。第二阶段选择 Dilution 模块做完整双语示范。第三阶段已完成 CFU 模块的页面标题、实验信息区、表格列名、按钮、结果摘要、保存/导出提示和友好错误提示双语化。第四阶段已完成 Standard Curve 模块的页面标题、实验信息区、标准品/未知样品表格、按钮、图表提示、结果摘要、保存/导出提示和友好错误提示双语化。第五阶段已完成 PCR Master Mix 模块的反应参数、组分体积、结果摘要、保存/导出提示和友好错误提示双语化。第六阶段已完成 Plate / Lane Map 模块的 96-well plate、Gel lane map、生成/清空/保存/导出和错误提示双语化。第七阶段已完成 History 页面筛选、详情、重新导出 Excel 和消息提示双语化，双语主线基本闭环。科学字段如 `CFU/mL`、`SD`、`CV`、`sample_id`、`dilution_factor`、`plated_volume_ml`、`slope`、`intercept`、`R²`、`absorbance`、`concentration`、`C1V1 = C2V2`、`PCR`、`master mix`、`buffer`、`dNTP`、`primer`、`polymerase`、`template`、`water`、`overage`、`uL`、`well`、`lane`、`role`、`replicate`、`Blank`、`Positive Control`、`Negative Control`、`Marker / Ladder`、`expected_size_bp`、`OD600`、`colony_id`、`auto_count`、`corrected_count` 保持稳定，历史记录和 Excel sheet 名不随界面语言改写。详细计划见 `docs/roadmap_v0.7.0.md`。
+`v0.7.0-dev` 是双语 UI 发布候选准备分支，目标是在不改变核心计算逻辑、数据库结构和 Excel 导出结构的前提下增加中文/English 语言选项。中文仍是默认界面；英文用于作品集展示、海外申请和面试讲解。
+
+当前双语覆盖包括 MainWindow 导航、About、Dilution、CFU、Standard Curve、PCR Master Mix、Plate / Lane Map、Colony Counter 快速计数流程和 History。语言切换会在原页面上更新可见标签，不会重建页面或清空当前输入。History 页面会保留实验类型筛选、选中记录、详情内容和重新导出能力。科学字段如 `CFU/mL`、`SD`、`CV`、`sample_id`、`dilution_factor`、`plated_volume_ml`、`slope`、`intercept`、`R²`、`absorbance`、`concentration`、`C1V1 = C2V2`、`PCR`、`master mix`、`buffer`、`dNTP`、`primer`、`polymerase`、`template`、`water`、`overage`、`uL`、`well`、`lane`、`role`、`replicate`、`Blank`、`Positive Control`、`Negative Control`、`Marker / Ladder`、`expected_size_bp`、`OD600`、`colony_id`、`auto_count`、`corrected_count` 保持稳定，历史记录和 Excel sheet 名不随界面语言改写。详细计划见 `docs/roadmap_v0.7.0.md`，发布候选说明见 `docs/release_notes_v0.7.0-dev.md`。
 
 ## 安装方法
 
@@ -126,7 +129,7 @@ dist/BioLabMate/BioLabMate
 
 如果生成的是 `.app`，也可以双击 `dist/BioLabMate.app`。人工测试步骤见 `docs/manual_ui_test.md`。
 
-注意：如果之后继续修改源码，演示前需要重新运行 PyInstaller 打包，确保 `dist/BioLabMate/BioLabMate` 与源码一致。
+当前 `dist/BioLabMate/BioLabMate` 已在 macOS 上从 v0.7.0-dev 当前源码重新构建并通过启动烟测。注意：如果之后继续修改源码，演示前需要重新运行 PyInstaller 打包，确保 `dist/BioLabMate/BioLabMate` 与源码一致。
 
 ## 测试方法
 
@@ -134,7 +137,7 @@ dist/BioLabMate/BioLabMate
 python -m pytest
 ```
 
-测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、SQLite 历史记录、历史筛选后重新导出、Excel 导出，以及 v0.7.0-dev 双语界面切换、Dilution/CFU/Standard Curve/PCR/Plate-Lane Map/History 页面输入保留、筛选保留、结果重渲染和英文错误提示。
+测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、SQLite 历史记录、历史筛选后重新导出、Excel 导出，以及 v0.7.0-dev 双语界面切换、MainWindow 中文/英文启动、8 个页面切换、Dilution/CFU/Standard Curve/PCR/Plate-Lane Map/History 页面输入保留、筛选保留、结果重渲染、英文错误提示和共享数字校验英文 fallback。
 
 发布前建议同时运行：
 

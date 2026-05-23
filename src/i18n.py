@@ -16,6 +16,7 @@ LANGUAGE_LABELS = {
 TRANSLATIONS: dict[str, dict[str, str]] = {
     "zh": {
         "language.selector": "语言",
+        "utils.error.invalid_number": "{field} 需要填写有效数字。",
         "nav.dilution": "配液与稀释",
         "nav.cfu": "微生物 CFU",
         "nav.standard_curve": "标准曲线",
@@ -391,6 +392,7 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
     },
     "en": {
         "language.selector": "Language",
+        "utils.error.invalid_number": "{field} must be a valid number.",
         "nav.dilution": "Dilution",
         "nav.cfu": "Microbial CFU",
         "nav.standard_curve": "Standard Curve",

@@ -21,7 +21,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
   - PCR Master Mix page title, experiment info, reaction parameters, component volume inputs, buttons, result summaries, save/export prompts, and friendly validation messages: completed in fifth pass
   - Plate / Lane Map page title, experiment info, 96-well plate mode, gel lane map mode, map controls, result summaries, warnings, and friendly validation messages: completed in sixth pass
   - History page title, experiment type filter, table headers, detail sections, re-export prompts, and friendly messages: completed in seventh pass
-  - broader page titles, button text, form labels, result summaries, and friendly validation messages for remaining modules: later passes
+  - release-candidate QA for bilingual startup, page switching, input preservation, History re-export, and packaging: completed in RC pass
 - Keep scientific field names stable where appropriate:
   - `CFU/mL`
   - `SD`
@@ -82,7 +82,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - About
      - Status: completed.
    - Colony Counter
-     - Status: partial; quick workflow, status, preview labels, and core messages completed.
+     - Status: completed for the student-facing quick workflow, advanced controls, status, preview labels, and core messages.
    - Dilution
      - Status: completed as the second-pass full-module example.
    - CFU
@@ -106,6 +106,7 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
    - PCR Chinese/English labels, reaction/component input preservation, result rerendering, and English error prompts
    - Plate / Lane Map Chinese/English labels, mode preservation, map result preservation, result rerendering, and English error prompts
    - History Chinese/English labels, stable all-filter data, selected record preservation, re-export prompts, and unchanged Excel output
+   - MainWindow Chinese/English startup smoke, every-page navigation smoke, one-page input/result preservation smoke, and shared numeric-validation fallback
    - Status: completed.
 
 ## Current Implementation Notes
@@ -120,6 +121,8 @@ v0.7.0-dev adds a bilingual interface option for Chinese and English users. The 
 - Fifth-pass English coverage localizes PCR Master Mix and rerenders calculated master mix results after language switching.
 - Sixth-pass English coverage localizes Plate / Lane Map and rerenders generated plate/lane planning results after language switching.
 - Seventh-pass English coverage localizes History and keeps filter state, selected records, detail sections, and re-export payloads stable across language switching.
+- Release-candidate QA confirms `MainWindow(language="zh")` and `MainWindow(language="en")` both start offscreen, all 8 pages can be selected, and a calculated Dilution result remains present after language switching.
+- `src.utils.friendly_float()` now accepts an optional language argument so future shared numeric-validation callers do not leak Chinese fallback text into English UI.
 - Scientific and data fields remain stable: `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `master mix`, `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, `uL`, `well`, `lane`, `role`, `replicate`, `Blank`, `Positive Control`, `Negative Control`, `Marker / Ladder`, `expected_size_bp`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 - History re-export continues to use stable workbook sheet names: `Experiment_Info`, `Input_Data`, `Calculation_Result`, and `Notes`.
 

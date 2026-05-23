@@ -20,16 +20,16 @@ class ColonyCounterError(ValueError):
 
 @dataclass(frozen=True)
 class DetectionSettings:
-    threshold_method: str = "otsu"
-    polarity: str = "dark_on_light"
+    threshold_method: str = "auto"
+    polarity: str = "auto"
     blur_method: str = "median"
     blur_kernel_size: int = 5
     manual_threshold: int = 128
     adaptive_block_size: int = 51
     adaptive_offset: float = 0.0
-    min_area: float = 20.0
+    min_area: float = 8.0
     max_area: float = 5000.0
-    min_circularity: float = 0.35
+    min_circularity: float = 0.25
     use_watershed: bool = False
 
 
@@ -88,10 +88,10 @@ def _integer_value(value: int | float | str, field_name: str, minimum: int = 0) 
 
 
 def _validate_settings(settings: DetectionSettings) -> DetectionSettings:
-    if settings.threshold_method not in {"otsu", "adaptive", "manual"}:
-        raise ColonyCounterError("Threshold method must be otsu, adaptive, or manual.")
-    if settings.polarity not in {"dark_on_light", "light_on_dark"}:
-        raise ColonyCounterError("Colony polarity must be dark_on_light or light_on_dark.")
+    if settings.threshold_method not in {"auto", "otsu", "adaptive", "manual"}:
+        raise ColonyCounterError("Threshold method must be auto, otsu, adaptive, or manual.")
+    if settings.polarity not in {"auto", "dark_on_light", "light_on_dark"}:
+        raise ColonyCounterError("Colony polarity must be auto, dark_on_light, or light_on_dark.")
     if settings.blur_method not in {"median", "gaussian", "none"}:
         raise ColonyCounterError("Blur method must be median, gaussian, or none.")
     _integer_value(settings.blur_kernel_size, "Blur kernel size", minimum=1)
@@ -128,19 +128,68 @@ def _blur(gray: np.ndarray, settings: DetectionSettings) -> np.ndarray:
     return cv2.medianBlur(gray, kernel)
 
 
-def _threshold(gray: np.ndarray, settings: DetectionSettings) -> np.ndarray:
-    if settings.threshold_method == "manual":
+def _threshold_single(gray: np.ndarray, settings: DetectionSettings, method: str, polarity: str) -> np.ndarray:
+    if method == "manual":
         threshold = float(settings.manual_threshold)
-        mask = gray <= threshold if settings.polarity == "dark_on_light" else gray >= threshold
-    elif settings.threshold_method == "adaptive":
+        mask = gray <= threshold if polarity == "dark_on_light" else gray >= threshold
+    elif method == "adaptive":
         block_size = max(3, int(settings.adaptive_block_size))
         if block_size % 2 == 0:
             block_size += 1
         adaptive = filters.threshold_local(gray, block_size=block_size, offset=float(settings.adaptive_offset))
-        mask = gray <= adaptive if settings.polarity == "dark_on_light" else gray >= adaptive
+        mask = gray <= adaptive if polarity == "dark_on_light" else gray >= adaptive
     else:
         threshold = float(filters.threshold_otsu(gray))
-        mask = gray <= threshold if settings.polarity == "dark_on_light" else gray >= threshold
+        mask = gray <= threshold if polarity == "dark_on_light" else gray >= threshold
+    return mask.astype(bool)
+
+
+def _threshold(gray: np.ndarray, settings: DetectionSettings) -> np.ndarray:
+    method = "otsu" if settings.threshold_method == "auto" else settings.threshold_method
+    polarity = "dark_on_light" if settings.polarity == "auto" else settings.polarity
+    return _threshold_single(gray, settings, method, polarity)
+
+
+def _detect_plate_mask(image: np.ndarray) -> np.ndarray:
+    """Return a circular plate mask when a clear dish edge is visible."""
+
+    gray = _to_gray(_ensure_image(image))
+    height, width = gray.shape
+    smaller_side = min(height, width)
+    if smaller_side < 80:
+        return np.ones((height, width), dtype=bool)
+
+    blurred = cv2.medianBlur(gray, 5)
+    min_radius = max(20, int(smaller_side * 0.25))
+    max_radius = max(min_radius + 1, int(smaller_side * 0.58))
+    circles = cv2.HoughCircles(
+        blurred,
+        cv2.HOUGH_GRADIENT,
+        dp=1.2,
+        minDist=max(40, int(smaller_side * 0.45)),
+        param1=60,
+        param2=24,
+        minRadius=min_radius,
+        maxRadius=max_radius,
+    )
+    if circles is None:
+        return np.ones((height, width), dtype=bool)
+
+    candidates: list[tuple[float, float, float]] = []
+    margin = smaller_side * 0.08
+    for x_coord, y_coord, radius in np.round(circles[0, :]).astype(float):
+        if x_coord - radius < -margin or y_coord - radius < -margin:
+            continue
+        if x_coord + radius > width + margin or y_coord + radius > height + margin:
+            continue
+        candidates.append((x_coord, y_coord, radius))
+    if not candidates:
+        return np.ones((height, width), dtype=bool)
+
+    x_coord, y_coord, radius = max(candidates, key=lambda item: item[2])
+    mask = np.zeros((height, width), dtype=np.uint8)
+    safe_radius = max(1, int(radius * 0.92))
+    cv2.circle(mask, (int(x_coord), int(y_coord)), safe_radius, 1, -1)
     return mask.astype(bool)
 
 
@@ -198,6 +247,87 @@ def _label_mask(mask: np.ndarray, use_watershed: bool) -> np.ndarray:
     return segmentation.watershed(-distance, markers, mask=cleaned)
 
 
+def _colonies_from_labels(labels: np.ndarray, settings: DetectionSettings) -> list[dict[str, float | int]]:
+    colonies: list[dict[str, float | int]] = []
+    for region in measure.regionprops(labels):
+        area = float(region.area)
+        if area < float(settings.min_area) or area > float(settings.max_area):
+            continue
+        circularity = _circularity(area, float(region.perimeter))
+        if circularity < float(settings.min_circularity):
+            continue
+        centroid_y, centroid_x = region.centroid
+        colonies.append(
+            {
+                "colony_id": len(colonies) + 1,
+                "centroid_x": round(float(centroid_x), 2),
+                "centroid_y": round(float(centroid_y), 2),
+                "area": round(area, 2),
+                "equivalent_diameter": round(float(region.equivalent_diameter_area), 2),
+                "circularity": round(circularity, 3),
+            }
+        )
+    return colonies
+
+
+def _candidate_score(
+    colonies: list[dict[str, float | int]],
+    mask: np.ndarray,
+    candidate_region: np.ndarray,
+    method: str,
+) -> float:
+    region_pixels = max(1, int(candidate_region.sum()))
+    mask_fraction = float((mask & candidate_region).sum() / region_pixels)
+    if not colonies:
+        return -mask_fraction
+
+    score = float(len(colonies))
+    if method == "otsu" and len(colonies) >= 3 and mask_fraction <= 0.12:
+        score += 4.0
+    if mask_fraction > 0.12:
+        score -= (mask_fraction - 0.12) * 100.0
+    if mask_fraction < 0.0005:
+        score -= 2.0
+    return score
+
+
+def _candidate_methods(settings: DetectionSettings) -> list[str]:
+    if settings.threshold_method == "auto":
+        return ["otsu", "adaptive"]
+    return [settings.threshold_method]
+
+
+def _candidate_polarities(settings: DetectionSettings) -> list[str]:
+    if settings.polarity == "auto":
+        return ["dark_on_light", "light_on_dark"]
+    return [settings.polarity]
+
+
+def _select_threshold_result(
+    gray: np.ndarray,
+    settings: DetectionSettings,
+    candidate_region: np.ndarray,
+) -> tuple[np.ndarray, list[dict[str, float | int]]]:
+    best_mask: np.ndarray | None = None
+    best_colonies: list[dict[str, float | int]] = []
+    best_score = -math.inf
+
+    for method in _candidate_methods(settings):
+        for polarity in _candidate_polarities(settings):
+            mask = _threshold_single(gray, settings, method, polarity) & candidate_region
+            labels = _label_mask(mask, settings.use_watershed)
+            colonies = _colonies_from_labels(labels, settings)
+            score = _candidate_score(colonies, mask, candidate_region, method)
+            if score > best_score:
+                best_score = score
+                best_mask = mask
+                best_colonies = colonies
+
+    if best_mask is None:
+        best_mask = np.zeros_like(gray, dtype=bool)
+    return best_mask, best_colonies
+
+
 def _make_overlay(image: np.ndarray, colonies: list[dict[str, float | int]], glare_mask: np.ndarray) -> np.ndarray:
     if image.ndim == 2:
         overlay = cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
@@ -228,29 +358,8 @@ def detect_colonies(image: np.ndarray, settings: DetectionSettings | None = None
     rgb = _ensure_image(image)
     gray = _blur(_to_gray(rgb), config)
     glare_mask, glare_percent, artifact_percent, quality, warnings = detect_glare_mask(rgb)
-    mask = _threshold(gray, config)
-    mask = mask & ~glare_mask
-    labels = _label_mask(mask, config.use_watershed)
-
-    colonies: list[dict[str, float | int]] = []
-    for region in measure.regionprops(labels):
-        area = float(region.area)
-        if area < float(config.min_area) or area > float(config.max_area):
-            continue
-        circularity = _circularity(area, float(region.perimeter))
-        if circularity < float(config.min_circularity):
-            continue
-        centroid_y, centroid_x = region.centroid
-        colonies.append(
-            {
-                "colony_id": len(colonies) + 1,
-                "centroid_x": round(float(centroid_x), 2),
-                "centroid_y": round(float(centroid_y), 2),
-                "area": round(area, 2),
-                "equivalent_diameter": round(float(region.equivalent_diameter_area), 2),
-                "circularity": round(circularity, 3),
-            }
-        )
+    candidate_region = _detect_plate_mask(rgb) & ~glare_mask
+    mask, colonies = _select_threshold_result(gray, config, candidate_region)
 
     overlay = _make_overlay(rgb, colonies, glare_mask)
     return DetectionResult(

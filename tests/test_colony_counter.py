@@ -16,6 +16,29 @@ def _light_plate(size: int = 160) -> np.ndarray:
     return np.full((size, size, 3), 220, dtype=np.uint8)
 
 
+def _dark_photo_plate() -> np.ndarray:
+    image = np.full((180, 320, 3), 28, dtype=np.uint8)
+    cv2.circle(image, (150, 90), 78, (120, 120, 120), -1)
+    cv2.circle(image, (150, 90), 82, (190, 190, 190), 3)
+    for center in [
+        (112, 54),
+        (135, 52),
+        (158, 56),
+        (181, 61),
+        (101, 82),
+        (126, 82),
+        (151, 84),
+        (176, 86),
+        (198, 88),
+        (112, 113),
+        (138, 116),
+        (165, 119),
+        (191, 121),
+    ]:
+        cv2.circle(image, center, 5, (232, 216, 130), -1)
+    return image
+
+
 def test_blank_image_returns_zero_colonies():
     image = np.full((120, 120, 3), 220, dtype=np.uint8)
 
@@ -34,6 +57,16 @@ def test_simple_round_colonies_are_detected():
 
     assert result.auto_count == 3
     assert [row["colony_id"] for row in result.colonies] == [1, 2, 3]
+
+
+def test_auto_detection_counts_bright_colonies_on_dark_plate_photo():
+    image = _dark_photo_plate()
+
+    result = detect_colonies(image, DetectionSettings())
+
+    assert result.auto_count >= 10
+    assert result.mask.mean() > 1
+    assert result.image_quality_flag == "Good"
 
 
 def test_area_and_circularity_filters_remove_artifacts():

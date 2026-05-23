@@ -21,6 +21,7 @@ The bilingual release candidate covers:
 - Plate / Lane Map, including 96-well plate and gel lane map modes
 - Colony Counter quick counting workflow and advanced controls
 - History page filtering, detail display, and re-export prompts
+- Colony Counter quick detection now auto-selects threshold/polarity and masks the visible plate area when possible, so dark-background photos with light colonies can produce an immediate candidate count before manual review.
 
 ## Stability Rules
 
@@ -72,4 +73,5 @@ The focused visible click-through checklist remains in `docs/manual_ui_acceptanc
 - Windows validation remains pending because the project is not uploaded to GitHub and no Windows machine has run the app.
 - GitHub Actions Windows CI cannot be executed in the current local-only workflow.
 - Colony Counter remains a traditional image processing plus manual correction MVP. It does not use AI models, and reflective glare, droplets, low contrast, crowded plates, or touching colonies require manual review.
+- Very low-resolution plate photos may still undercount small edge colonies. Use the advanced settings or manual correction when the overlay visibly misses colonies.
 - The app remains a local learning tool, not a regulated laboratory system.

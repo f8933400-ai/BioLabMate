@@ -32,6 +32,10 @@ def test_colony_counter_defaults_to_student_friendly_quick_tab(tmp_path, monkeyp
     assert widget.input_tabs.currentIndex() == 0
     assert widget.input_tabs.tabText(0) == "快速计数"
     assert widget.input_tabs.tabText(1) == "高级设置"
+    assert widget.threshold_method.currentText() == "auto"
+    assert widget.polarity.currentText() == "auto"
+    assert widget.min_area.text() == "8"
+    assert widget.min_circularity.text() == "0.25"
     assert widget.quick_status.text() == "等待导入：选择图片后会自动计数并计算 CFU/mL"
 
 

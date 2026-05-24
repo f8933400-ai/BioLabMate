@@ -28,6 +28,8 @@ LOW_RESOLUTION_WARNING = (
 LOW_CANDIDATE_COUNT_WARNING = (
     "Very few candidate colonies were detected. Review the overlay and add missed colonies manually if needed."
 )
+ROI_OUT_OF_BOUNDS_ERROR = "Manual ROI rectangle must stay within the image bounds."
+ROI_TOO_SMALL_ERROR = "Manual ROI rectangle is too small. Increase width and height before detecting colonies."
 
 
 @dataclass(frozen=True)
@@ -43,6 +45,11 @@ class DetectionSettings:
     max_area: float = 5000.0
     min_circularity: float = 0.25
     use_watershed: bool = False
+    roi_mode: str = "auto_plate_mask"
+    roi_x: int = 0
+    roi_y: int = 0
+    roi_width: int = 0
+    roi_height: int = 0
 
 
 @dataclass(frozen=True)
@@ -106,6 +113,8 @@ def _validate_settings(settings: DetectionSettings) -> DetectionSettings:
         raise ColonyCounterError("Colony polarity must be auto, dark_on_light, or light_on_dark.")
     if settings.blur_method not in {"median", "gaussian", "none"}:
         raise ColonyCounterError("Blur method must be median, gaussian, or none.")
+    if settings.roi_mode not in {"full_image", "auto_plate_mask", "manual_rectangle"}:
+        raise ColonyCounterError("ROI mode must be full_image, auto_plate_mask, or manual_rectangle.")
     _integer_value(settings.blur_kernel_size, "Blur kernel size", minimum=1)
     manual_threshold = _integer_value(settings.manual_threshold, "Manual threshold", minimum=0)
     if manual_threshold > 255:
@@ -120,6 +129,11 @@ def _validate_settings(settings: DetectionSettings) -> DetectionSettings:
         raise ColonyCounterError("Maximum area must be greater than or equal to minimum area.")
     if min_circularity < 0:
         raise ColonyCounterError("Minimum circularity cannot be negative.")
+    _integer_value(settings.roi_x, "Manual ROI x", minimum=0)
+    _integer_value(settings.roi_y, "Manual ROI y", minimum=0)
+    if settings.roi_mode == "manual_rectangle":
+        _integer_value(settings.roi_width, "Manual ROI width", minimum=1)
+        _integer_value(settings.roi_height, "Manual ROI height", minimum=1)
     return settings
 
 
@@ -203,6 +217,29 @@ def _detect_plate_mask(image: np.ndarray) -> np.ndarray:
     safe_radius = max(1, int(radius * 0.92))
     cv2.circle(mask, (int(x_coord), int(y_coord)), safe_radius, 1, -1)
     return mask.astype(bool)
+
+
+def _roi_region(image: np.ndarray, settings: DetectionSettings) -> np.ndarray:
+    """Return the region of interest that participates in colony detection."""
+
+    height, width = _to_gray(image).shape
+    if settings.roi_mode == "full_image":
+        return np.ones((height, width), dtype=bool)
+    if settings.roi_mode == "auto_plate_mask":
+        return _detect_plate_mask(image)
+
+    x_coord = int(settings.roi_x)
+    y_coord = int(settings.roi_y)
+    roi_width = int(settings.roi_width)
+    roi_height = int(settings.roi_height)
+    if roi_width < 10 or roi_height < 10 or roi_width * roi_height < 100:
+        raise ColonyCounterError(ROI_TOO_SMALL_ERROR)
+    if x_coord + roi_width > width or y_coord + roi_height > height:
+        raise ColonyCounterError(ROI_OUT_OF_BOUNDS_ERROR)
+
+    region = np.zeros((height, width), dtype=bool)
+    region[y_coord : y_coord + roi_height, x_coord : x_coord + roi_width] = True
+    return region
 
 
 def detect_glare_mask(image: np.ndarray) -> tuple[np.ndarray, float, float, str, list[str]]:
@@ -336,11 +373,27 @@ def _select_threshold_result(
     return best_mask, best_colonies
 
 
-def _make_overlay(image: np.ndarray, colonies: list[dict[str, float | int]], glare_mask: np.ndarray) -> np.ndarray:
+def _draw_roi_marker(overlay: np.ndarray, roi_region: np.ndarray) -> None:
+    roi_uint8 = roi_region.astype(np.uint8) * 255
+    contours, _hierarchy = cv2.findContours(roi_uint8, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if contours:
+        cv2.drawContours(overlay, contours, -1, (0, 180, 0), 2)
+        return
+    height, width = overlay.shape[:2]
+    cv2.rectangle(overlay, (0, 0), (max(0, width - 1), max(0, height - 1)), (0, 180, 0), 2)
+
+
+def _make_overlay(
+    image: np.ndarray,
+    colonies: list[dict[str, float | int]],
+    glare_mask: np.ndarray,
+    roi_region: np.ndarray,
+) -> np.ndarray:
     if image.ndim == 2:
         overlay = cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
     else:
         overlay = image.copy()
+    _draw_roi_marker(overlay, roi_region)
     overlay[glare_mask] = np.array([255, 220, 0], dtype=np.uint8)
     for colony in colonies:
         center = (int(round(float(colony["centroid_x"]))), int(round(float(colony["centroid_y"]))))
@@ -366,7 +419,8 @@ def detect_colonies(image: np.ndarray, settings: DetectionSettings | None = None
     rgb = _ensure_image(image)
     gray = _blur(_to_gray(rgb), config)
     glare_mask, glare_percent, artifact_percent, quality, warnings = detect_glare_mask(rgb)
-    candidate_region = _detect_plate_mask(rgb) & ~glare_mask
+    roi_region = _roi_region(rgb, config)
+    candidate_region = roi_region & ~glare_mask
     mask, colonies = _select_threshold_result(gray, config, candidate_region)
     height, width = gray.shape
     if min(height, width) < 200:
@@ -374,7 +428,7 @@ def detect_colonies(image: np.ndarray, settings: DetectionSettings | None = None
     if 0 < len(colonies) < 5:
         warnings.append(LOW_CANDIDATE_COUNT_WARNING)
 
-    overlay = _make_overlay(rgb, colonies, glare_mask)
+    overlay = _make_overlay(rgb, colonies, glare_mask, roi_region)
     return DetectionResult(
         auto_count=len(colonies),
         colonies=colonies,

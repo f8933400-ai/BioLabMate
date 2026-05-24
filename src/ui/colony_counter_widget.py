@@ -40,6 +40,8 @@ from src.calculations.colony_counter import (
     DetectionSettings,
     LOW_CANDIDATE_COUNT_WARNING,
     LOW_RESOLUTION_WARNING,
+    ROI_OUT_OF_BOUNDS_ERROR,
+    ROI_TOO_SMALL_ERROR,
     apply_manual_correction,
     calculate_cfu_ml,
     detect_colonies,
@@ -54,6 +56,11 @@ from src.utils import timestamp_for_filename
 
 class ColonyCounterWidget(QWidget):
     experiment_type = "Colony Counter"
+    ROI_OPTIONS = [
+        ("full_image", "colony.roi_mode.full_image"),
+        ("auto_plate_mask", "colony.roi_mode.auto_plate_mask"),
+        ("manual_rectangle", "colony.roi_mode.manual_rectangle"),
+    ]
 
     def __init__(self, database: DatabaseManager, language: str | None = None) -> None:
         super().__init__()
@@ -201,6 +208,23 @@ class ColonyCounterWidget(QWidget):
         form.addRow("min_circularity", self.min_circularity)
         form.addRow(self.use_watershed)
 
+        self.roi_mode = QComboBox()
+        self.roi_mode_label = QLabel()
+        self.roi_x = QLineEdit("0")
+        self.roi_y = QLineEdit("0")
+        self.roi_width = QLineEdit("0")
+        self.roi_height = QLineEdit("0")
+        self.roi_x_label = QLabel()
+        self.roi_y_label = QLabel()
+        self.roi_width_label = QLabel()
+        self.roi_height_label = QLabel()
+        self._set_roi_mode_options("auto_plate_mask")
+        form.addRow(self.roi_mode_label, self.roi_mode)
+        form.addRow(self.roi_x_label, self.roi_x)
+        form.addRow(self.roi_y_label, self.roi_y)
+        form.addRow(self.roi_width_label, self.roi_width)
+        form.addRow(self.roi_height_label, self.roi_height)
+
         self.removed_ids = QLineEdit("")
         self.manual_added_count = QLineEdit("0")
         self.removed_ids_label = QLabel()
@@ -283,6 +307,12 @@ class ColonyCounterWidget(QWidget):
         self.export_button.setText(tr("colony.export_excel", self.language))
         self.export_overlay_button.setText(tr("colony.export_overlay", self.language))
         self.use_watershed.setText(tr("colony.use_watershed", self.language))
+        self.roi_mode_label.setText(tr("colony.roi_mode", self.language))
+        self.roi_x_label.setText(tr("colony.roi_x", self.language))
+        self.roi_y_label.setText(tr("colony.roi_y", self.language))
+        self.roi_width_label.setText(tr("colony.roi_width", self.language))
+        self.roi_height_label.setText(tr("colony.roi_height", self.language))
+        self._set_roi_mode_options(str(self.roi_mode.currentData() or "auto_plate_mask"))
         self.removed_ids_label.setText(tr("colony.removed_ids", self.language))
         self.manual_added_count_label.setText(tr("colony.manual_added", self.language))
         self.advanced_detect_button.setText(tr("colony.advanced_recount", self.language))
@@ -313,7 +343,7 @@ class ColonyCounterWidget(QWidget):
         try:
             image = load_image(path)
         except ColonyCounterError as exc:
-            self._show_error(str(exc))
+            self._show_error(self._localized_error(str(exc)))
             return
         self.set_image_array(image, path)
         self.detect()
@@ -329,6 +359,11 @@ class ColonyCounterWidget(QWidget):
                 max_area=float(self.max_area.text().strip()),
                 min_circularity=float(self.min_circularity.text().strip()),
                 use_watershed=self.use_watershed.isChecked(),
+                roi_mode=str(self.roi_mode.currentData() or "auto_plate_mask"),
+                roi_x=int(self.roi_x.text().strip() or "0"),
+                roi_y=int(self.roi_y.text().strip() or "0"),
+                roi_width=int(self.roi_width.text().strip() or "0"),
+                roi_height=int(self.roi_height.text().strip() or "0"),
             )
         except ValueError as exc:
             raise ColonyCounterError(tr("colony.error.invalid_settings", self.language)) from exc
@@ -340,7 +375,7 @@ class ColonyCounterWidget(QWidget):
         try:
             self.detection_result = detect_colonies(self.image_array, self._settings())
         except ColonyCounterError as exc:
-            self._show_error(str(exc))
+            self._show_error(self._localized_error(str(exc)))
             return
         self.manual_result = {}
         self.cfu_result = {}
@@ -475,6 +510,23 @@ class ColonyCounterWidget(QWidget):
         }
         key = warning_keys.get(warning)
         return tr(key, self.language) if key else warning
+
+    def _localized_error(self, message: str) -> str:
+        error_keys = {
+            ROI_OUT_OF_BOUNDS_ERROR: "colony.error.roi_out_of_bounds",
+            ROI_TOO_SMALL_ERROR: "colony.error.roi_too_small",
+        }
+        key = error_keys.get(message)
+        return tr(key, self.language) if key else message
+
+    def _set_roi_mode_options(self, current_mode: str) -> None:
+        self.roi_mode.blockSignals(True)
+        self.roi_mode.clear()
+        for value, label_key in self.ROI_OPTIONS:
+            self.roi_mode.addItem(tr(label_key, self.language), value)
+        index = self.roi_mode.findData(current_mode)
+        self.roi_mode.setCurrentIndex(index if index >= 0 else self.roi_mode.findData("auto_plate_mask"))
+        self.roi_mode.blockSignals(False)
 
     def _experiment_info(self) -> dict[str, object]:
         return {

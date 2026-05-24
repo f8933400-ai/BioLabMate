@@ -12,6 +12,7 @@ Windows validation remains pending because the project is not being uploaded to 
 - Build a small validation set workflow using simulated images and user-provided local images.
 - Keep real user images out of the repository unless the user explicitly approves adding a specific file.
 - Keep advanced threshold, watershed, area, and circularity controls inside Advanced Settings.
+- Keep ROI and crop controls inside Advanced Settings unless a later visible acceptance pass shows a simpler first-level affordance is needed.
 - Improve warnings for low-resolution images and suspicious candidate counts.
 - Improve overlay readability and support overlay export to PNG for review records.
 - Keep Excel exports review-oriented by recording auto_count, corrected_count, manual_added, manual_removed, selected_count_source, image_quality_flag, review_statement, threshold_method, and polarity.
@@ -43,8 +44,8 @@ Windows validation remains pending because the project is not being uploaded to 
    - The app should not try to recover colonies hidden by glare or water droplets.
 
 4. ROI and cropping design
-   - Explore automatic dish ROI detection as a later v0.8 step.
-   - Consider a manual crop workflow only after quick mode remains stable.
+   - Provide `Full image`, `Auto plate mask`, and `Manual rectangle` ROI modes.
+   - Keep manual rectangle as numeric `x`, `y`, `width`, and `height` inputs in Advanced Settings for the first MVP pass.
    - Cropping should help reduce tabletop/background false positives without hiding the review requirement.
 
 5. Export and history traceability
@@ -70,6 +71,10 @@ Windows validation remains pending because the project is not being uploaded to 
 - Exported PNG uses the current `detection_result.overlay` image and does not alter core counting algorithms.
 - `overlay_export_path` is included in the Colony Counter input/export payload when an overlay PNG has been saved.
 - UI tests cover button labels, no-detection warning, PNG creation, non-empty PNG output, suffix handling, and language switching after detection.
+- ROI controls in Advanced Settings: `Full image`, `Auto plate mask`, and `Manual rectangle`.
+- Manual rectangle ROI uses numeric `x`, `y`, `width`, and `height` inputs and returns friendly warnings for out-of-bounds or too-small rectangles.
+- Detection settings payload includes stable ROI fields: `roi_mode`, `roi_x`, `roi_y`, `roi_width`, and `roi_height`.
+- Mask preview only shows detected pixels inside the active ROI, and overlay preview/export includes the ROI boundary for review.
 
 ## Validation Plan
 

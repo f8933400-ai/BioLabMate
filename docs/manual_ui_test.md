@@ -138,14 +138,17 @@ For the focused v0.7.0-dev release-candidate walkthrough, use `docs/manual_ui_ac
 8. Click `导出 overlay PNG` and confirm the PNG file opens and shows the numbered candidate-colony overlay.
 9. Confirm the colony table shows `colony_id`, centroid, area, diameter, and circularity.
 10. Open the `高级设置` tab.
-11. Confirm threshold, polarity, blur, area, circularity, watershed, removed colony IDs, and manual added count are available there.
-12. Enter removed colony IDs such as `1,4,8` and a manual added count.
-13. Calculate corrected count and CFU/mL.
-14. Confirm low count or TNTC/crowded warnings appear when count is outside 30-300.
-15. Confirm artifact or glare warnings are reviewed manually; the app must not claim to recover blocked colonies.
-16. Export the Colony Counter Excel report and confirm it contains `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes`.
-17. Confirm the user-facing interpretation remains clear: Colony Counter is traditional image processing plus manual correction, does not use AI models, and the demo image is synthetic data.
-18. Confirm reflective glare, droplets, low contrast, crowded plates, and touching colonies are treated as manual-review conditions.
+11. Confirm threshold, polarity, blur, area, circularity, watershed, ROI mode, removed colony IDs, and manual added count are available there.
+12. Confirm ROI mode offers `Full image`, `Auto plate mask`, and `Manual rectangle`.
+13. Select `Manual rectangle`, enter pixel values for `x`, `y`, `width`, and `height`, and confirm detection is limited to that rectangle.
+14. Try an out-of-bounds manual rectangle and confirm a friendly warning appears.
+15. Enter removed colony IDs such as `1,4,8` and a manual added count.
+16. Calculate corrected count and CFU/mL.
+17. Confirm low count or TNTC/crowded warnings appear when count is outside 30-300.
+18. Confirm artifact or glare warnings are reviewed manually; the app must not claim to recover blocked colonies.
+19. Export the Colony Counter Excel report and confirm it contains `Experiment_Info`, `Detection_Settings`, `Colony_Table`, `CFU_Result`, and `Notes`.
+20. Confirm the user-facing interpretation remains clear: Colony Counter is traditional image processing plus manual correction, does not use AI models, and the demo image is synthetic data.
+21. Confirm reflective glare, droplets, low contrast, crowded plates, and touching colonies are treated as manual-review conditions.
 
 ## History
 
@@ -172,6 +175,7 @@ For the focused v0.7.0-dev release-candidate walkthrough, use `docs/manual_ui_ac
 - Colony Counter demo image: passed. The quick summary shows `auto_count=8`, `corrected_count=8`, `CFU/mL=8e+04`, and `image_quality_flag=Good`.
 - Basic Colony Counter record without advanced settings: passed. Save history and Excel export both work from the quick flow.
 - Colony Counter overlay PNG export: added in v0.8.0-dev and covered by automated tests; visible UI acceptance is pending after the next packaged build.
+- Colony Counter ROI controls: added in v0.8.0-dev and covered by automated tests for full image, auto plate mask, manual rectangle, out-of-bounds warning, payload fields, and overlay export; visible UI acceptance is pending after the next packaged build.
 - Advanced settings: passed. Threshold, area filters, watershed, removed colony IDs, and manual added count remain available in the secondary tab.
 - History traceability: passed. The saved Colony Counter record can be filtered, inspected, and re-exported.
 - Windows validation: pending. This checklist does not claim Windows has been verified.

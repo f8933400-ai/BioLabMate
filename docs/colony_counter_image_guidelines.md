@@ -21,6 +21,15 @@ These guidelines are for BioLabMate v0.8.0-dev validation and student demos. The
 - Warn when the image is low resolution, crowded, low contrast, reflective, or likely to need retake.
 - Keep the review reminder visible: candidate counts need human checking, and missed colonies can be added in Advanced Settings.
 
+## ROI / Crop Guidance
+
+- Start with `Auto plate mask` for normal plate photos.
+- Use `Full image` only when the plate fills nearly the entire image and the background is clean.
+- Use `Manual rectangle` when labels, tabletop edges, shadows, or neighboring objects confuse the automatic mask.
+- Manual rectangle values are pixel coordinates: `x`, `y`, `width`, and `height`.
+- Keep the rectangle large enough to include the plate area being reviewed; too-small or out-of-bounds rectangles should be corrected before counting.
+- The overlay PNG export should show the active ROI boundary, so the saved review image records what region was counted.
+
 ## Validation Notes to Record
 
 For each validation image, record:

@@ -4,7 +4,7 @@ Validation date: 2026-05-23
 
 These notes document BioLabMate v0.7.0-dev Colony Counter behavior on the simulated demo image and one user-provided real/near-real plate photo. The feature remains an assisted counting workflow: candidate counts require human review, and missed colonies can be added in Advanced Settings.
 
-v0.8.0-dev follow-up: Colony Counter now includes an overlay PNG export action so the numbered candidate-colony visualization can be saved for reports or manual review records. This does not change the counting algorithm.
+v0.8.0-dev follow-up: Colony Counter now includes an overlay PNG export action so the numbered candidate-colony visualization can be saved for reports or manual review records. It also adds ROI controls in Advanced Settings to reduce desktop background, labels, and edge shadows during detection. These changes do not add AI and do not make the count final without human review.
 
 ## Scope
 
@@ -22,6 +22,8 @@ v0.8.0-dev follow-up: Colony Counter now includes an overlay PNG export action s
 - Mask preview is nonblank for both validation images.
 - Overlay preview shows numbered candidate colonies.
 - Overlay PNG export is available after detection and should save the same numbered candidate-colony view shown in the UI.
+- ROI modes are available in Advanced Settings: `Full image`, `Auto plate mask`, and `Manual rectangle`.
+- Manual rectangle uses numeric `x`, `y`, `width`, and `height` inputs. Out-of-bounds and too-small rectangles should show friendly warnings.
 - A fixed quick-mode hint is shown: candidate counts need human review, and missed colonies can be added in Advanced Settings.
 - Low-resolution images now receive a friendly review warning.
 
@@ -63,6 +65,7 @@ Colony Counter quick mode is acceptable as a student-facing assisted-counting en
 - It no longer presents a black mask for the tested images.
 - It shows numbered overlay candidates.
 - It can export the numbered overlay as a PNG for review records.
+- It can mark the active ROI on the overlay, making manual review and saved PNGs easier to interpret.
 - It warns about low-resolution images.
 - It keeps advanced thresholding, watershed, removed `colony_id`, and manual added count in the secondary Advanced Settings tab.
 

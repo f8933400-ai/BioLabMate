@@ -42,6 +42,7 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
   - 人工删除 colony_id、人工新增数量和 corrected_count
   - 基于 auto_count 或 corrected_count 计算 CFU/mL
   - v0.8.0-dev：支持导出 overlay PNG，保存自动识别候选菌落的编号标注图
+  - v0.8.0-dev：高级设置中支持 `Full image`、`Auto plate mask` 和 `Manual rectangle` ROI，减少背景、标签和边缘阴影干扰
 - 中英文界面切换（v0.7.0-dev）
   - 默认中文界面
   - 主窗口顶部可切换 `中文` / `English`
@@ -72,7 +73,7 @@ Colony Counter 第一版只使用传统图像处理和人工校正，不训练�
 
 ## v0.8.0-dev 开发说明
 
-`v0.8.0-dev` 聚焦 Colony Counter 的真实图片体验优化。第一批小功能是在不改变核心计数算法的前提下，为快速计数流程增加 `导出 overlay PNG` / `Export Overlay PNG` 按钮，学生可以保存带编号的候选菌落标注图用于报告和人工复核。
+`v0.8.0-dev` 聚焦 Colony Counter 的真实图片体验优化。第一批小功能是在不改变核心计数算法的前提下，为快速计数流程增加 `导出 overlay PNG` / `Export Overlay PNG` 按钮，学生可以保存带编号的候选菌落标注图用于报告和人工复核。高级设置中新增 ROI 控制：`Full image`、`Auto plate mask` 和 `Manual rectangle`，其中 Manual rectangle 使用 `x`、`y`、`width`、`height` 数字输入实现第一版裁剪辅助。
 
 v0.8 仍不训练或集成本地 AI 模型；高级阈值、polarity、watershed、area/circularity 等参数继续保留在 `高级设置` / `Advanced Settings` 中。真实图片、反光、水珠、低对比度、拥挤和粘连菌落仍需要人工复核。详细计划见 `docs/roadmap_v0.8.0.md`，拍照与验收建议见 `docs/colony_counter_image_guidelines.md`。
 
@@ -153,7 +154,7 @@ release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256
 python -m pytest
 ```
 
-测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、overlay PNG 导出、SQLite 历史记录、历史筛选后重新导出、Excel 导出，以及 v0.7.0-dev 双语界面切换、MainWindow 中文/英文启动、8 个页面切换、Dilution/CFU/Standard Curve/PCR/Plate-Lane Map/History 页面输入保留、筛选保留、结果重渲染、英文错误提示和共享数字校验英文 fallback。
+测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、ROI 模式、overlay PNG 导出、SQLite 历史记录、历史筛选后重新导出、Excel 导出，以及 v0.7.0-dev 双语界面切换、MainWindow 中文/英文启动、8 个页面切换、Dilution/CFU/Standard Curve/PCR/Plate-Lane Map/History 页面输入保留、筛选保留、结果重渲染、英文错误提示和共享数字校验英文 fallback。
 
 发布前建议同时运行：
 

@@ -167,6 +167,66 @@ def test_demo_colony_image_is_detectable():
     assert result.image_quality_flag == "Good"
 
 
+def test_full_image_roi_detects_demo_image():
+    image = load_image("demo_data/colony_counter_demo.png")
+
+    result = detect_colonies(image, DetectionSettings(roi_mode="full_image"))
+
+    assert result.auto_count == 8
+    assert result.settings.roi_mode == "full_image"
+
+
+def test_auto_plate_mask_roi_detects_demo_image():
+    image = load_image("demo_data/colony_counter_demo.png")
+
+    result = detect_colonies(image, DetectionSettings(roi_mode="auto_plate_mask"))
+
+    assert result.auto_count == 8
+    assert result.settings.roi_mode == "auto_plate_mask"
+
+
+def test_manual_rectangle_roi_limits_detection_area():
+    image = _light_plate()
+    for center in [(40, 40), (90, 55), (70, 115)]:
+        cv2.circle(image, center, 9, (45, 45, 45), -1)
+
+    result = detect_colonies(
+        image,
+        DetectionSettings(
+            min_area=80,
+            max_area=500,
+            min_circularity=0.55,
+            roi_mode="manual_rectangle",
+            roi_x=0,
+            roi_y=0,
+            roi_width=70,
+            roi_height=70,
+        ),
+    )
+
+    assert result.auto_count == 1
+    assert result.colonies[0]["centroid_x"] == 40.0
+    assert result.settings.roi_mode == "manual_rectangle"
+    assert result.mask[115, 70] == 0
+    assert np.any(result.overlay != image)
+    assert np.any(np.all(result.overlay == np.array([0, 180, 0], dtype=np.uint8), axis=-1))
+
+
+def test_manual_rectangle_roi_rejects_out_of_bounds_and_too_small_area():
+    image = _light_plate()
+
+    with pytest.raises(ColonyCounterError, match="within the image bounds"):
+        detect_colonies(
+            image,
+            DetectionSettings(roi_mode="manual_rectangle", roi_x=120, roi_y=120, roi_width=60, roi_height=60),
+        )
+    with pytest.raises(ColonyCounterError, match="too small"):
+        detect_colonies(
+            image,
+            DetectionSettings(roi_mode="manual_rectangle", roi_x=10, roi_y=10, roi_width=5, roi_height=20),
+        )
+
+
 def test_demo_colony_image_default_auto_count_is_stable():
     image = load_image("demo_data/colony_counter_demo.png")
 

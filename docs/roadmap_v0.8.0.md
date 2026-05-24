@@ -2,7 +2,7 @@
 
 ## Stage Goal
 
-v0.8.0-dev focuses on making Colony Counter more useful with real or semi-real plate photos while preserving the v0.7.0-dev bilingual local demo candidate. This stage should improve the student-facing quick mode, validation records, and export traceability before adding any new calculator.
+v0.8.0-dev focuses on making Colony Counter more useful with real or semi-real plate photos while preserving the v0.7.0-dev bilingual local demo candidate. This stage also adds a small local Primer / DNA Helper as a natural PCR Master Mix companion for undergraduate molecular biology practice.
 
 Windows validation remains pending because the project is not being uploaded to GitHub and no Windows machine is available in the current workflow.
 
@@ -16,13 +16,16 @@ Windows validation remains pending because the project is not being uploaded to 
 - Improve warnings for low-resolution images and suspicious candidate counts.
 - Improve overlay readability and support overlay export to PNG for review records.
 - Keep Excel exports review-oriented by recording auto_count, corrected_count, manual_added, manual_removed, selected_count_source, image_quality_flag, review_statement, threshold_method, and polarity.
+- Add a local Primer / DNA Helper for sequence cleanup, GC%, AT%, reverse complement, simple Tm estimate, pair warnings, and primer dilution.
 
 ## Out of Scope for the First v0.8 Pass
 
 - No local AI model training.
 - No cloud image processing.
 - No replacement for manual review, course SOP, GMP system, LIMS system, or authorized review.
-- No new PCR, plate, lane, or unrelated calculator feature.
+- No online BLAST, external network service, or automatic primer design.
+- No formal primer design replacement; primer results still require human/software review.
+- No new PCR, plate, lane, or unrelated calculator feature beyond the local Primer / DNA Helper companion module.
 - No complex image parameters in the first-level quick workflow.
 
 ## Colony Counter Priorities
@@ -75,6 +78,7 @@ Windows validation remains pending because the project is not being uploaded to 
 - Manual rectangle ROI uses numeric `x`, `y`, `width`, and `height` inputs and returns friendly warnings for out-of-bounds or too-small rectangles.
 - Detection settings payload includes stable ROI fields: `roi_mode`, `roi_x`, `roi_y`, `roi_width`, and `roi_height`.
 - Mask preview only shows detected pixels inside the active ROI, and overlay preview/export includes the ROI boundary for review.
+- Primer / DNA Helper module with local forward/reverse primer checks, sequence length, GC%, AT%, reverse complement, simple Tm estimate, primer pair warnings, primer dilution calculation, History save, Excel export, and bilingual UI.
 
 ## Validation Plan
 

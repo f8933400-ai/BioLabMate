@@ -17,6 +17,7 @@ For the focused v0.7.0-dev release-candidate walkthrough, use `docs/manual_ui_ac
    - 微生物 CFU
    - 标准曲线
    - PCR Master Mix
+   - Primer / DNA Helper
    - Plate / Lane Map
    - Colony Counter
    - 实验历史
@@ -32,7 +33,7 @@ For the focused v0.7.0-dev release-candidate walkthrough, use `docs/manual_ui_ac
 
 1. Confirm the default language is Chinese.
 2. Use the top language selector to choose `English`.
-3. Confirm the left navigation changes to `Dilution`, `Microbial CFU`, `Standard Curve`, `PCR Master Mix`, `Plate / Lane Map`, `Colony Counter`, `History`, and `About`.
+3. Confirm the left navigation changes to `Dilution`, `Microbial CFU`, `Standard Curve`, `PCR Master Mix`, `Primer / DNA Helper`, `Plate / Lane Map`, `Colony Counter`, `History`, and `About`.
 4. Confirm the About page boundary statement is shown in English.
 5. Open Dilution and confirm the page title is `Dilution Calculator`, the C1V1 group remains `C1V1 = C2V2`, and the primary button reads `Calculate Dilution`.
 6. Enter a value in the Dilution stock concentration field, switch back to `中文`, and confirm the typed value remains in the field.
@@ -42,14 +43,16 @@ For the focused v0.7.0-dev release-candidate walkthrough, use `docs/manual_ui_ac
 10. Enter a standard or unknown table value and a note, switch back to `中文`, and confirm the typed values remain in place.
 11. Open PCR Master Mix and confirm the page title is `PCR Master Mix Calculator`, the reaction group is `Reaction Setup`, and component labels keep `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, and `uL` stable where applicable.
 12. Enter a PCR reaction parameter, component volume, and note, switch back to `中文`, and confirm the typed values remain in place.
-13. Open Plate / Lane Map and confirm `Mode`, `Generate Map`, `Clear Results`, `Save to History`, and `Export Excel` appear in English.
-14. Generate a 96-well plate map, switch back to `中文`, and confirm the selected mode, input values, generated wells, and result summary remain in place.
-15. Switch to Gel Lane Map, generate a lane map, switch to `English`, and confirm generated lanes remain in place.
-16. Open History and confirm `History`, `Experiment Type`, `All`, `Refresh`, and `Re-export Excel from History` appear in English.
-17. Select a filtered history record, switch back to `中文`, and confirm the filter, selected record, detail content, and table rows remain in place.
-18. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
-19. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
-20. Confirm scientific fields remain stable, including `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `master mix`, `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, `uL`, `well`, `lane`, `role`, `replicate`, `Blank`, `Positive Control`, `Negative Control`, `Marker / Ladder`, `expected_size_bp`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
+13. Open Primer / DNA Helper and confirm the page title stays `Primer / DNA Helper`, with sequence and dilution labels shown in English.
+14. Enter a forward primer sequence and notes, switch back to `中文`, and confirm the typed values remain in place.
+15. Open Plate / Lane Map and confirm `Mode`, `Generate Map`, `Clear Results`, `Save to History`, and `Export Excel` appear in English.
+16. Generate a 96-well plate map, switch back to `中文`, and confirm the selected mode, input values, generated wells, and result summary remain in place.
+17. Switch to Gel Lane Map, generate a lane map, switch to `English`, and confirm generated lanes remain in place.
+18. Open History and confirm `History`, `Experiment Type`, `All`, `Refresh`, and `Re-export Excel from History` appear in English.
+19. Select a filtered history record, switch back to `中文`, and confirm the filter, selected record, detail content, and table rows remain in place.
+20. Open Colony Counter and confirm the quick tab shows `Quick Count`, `Import Image and Count`, and an English ready status.
+21. Type a sample ID, switch back to `中文`, and confirm the typed value remains in the field.
+22. Confirm scientific fields remain stable, including `CFU/mL`, `SD`, `CV`, `sample_id`, `dilution_factor`, `plated_volume_ml`, `slope`, `intercept`, `R²`, `absorbance`, `concentration`, `C1V1 = C2V2`, `PCR`, `master mix`, `buffer`, `dNTP`, `primer`, `polymerase`, `template`, `water`, `overage`, `uL`, `forward primer`, `reverse primer`, `reverse complement`, `GC%`, `Tm`, `stock concentration`, `well`, `lane`, `role`, `replicate`, `Blank`, `Positive Control`, `Negative Control`, `Marker / Ladder`, `expected_size_bp`, `OD600`, `colony_id`, `auto_count`, and `corrected_count`.
 
 ## Dilution Module
 
@@ -98,6 +101,21 @@ For the focused v0.7.0-dev release-candidate walkthrough, use `docs/manual_ui_ac
 9. Try component volumes that exceed the reaction volume and confirm a friendly error appears.
 10. Save the PCR record to history.
 11. Export the PCR Excel report and confirm the workbook opens.
+
+## Primer / DNA Helper Module
+
+1. Open Primer / DNA Helper.
+2. Enter a forward primer sequence with spaces or line breaks and confirm it is cleaned for calculation.
+3. Optionally enter a reverse primer sequence.
+4. Run the Primer / DNA calculation.
+5. Confirm the result shows sequence length, GC%, AT%, reverse complement, simple Tm, warnings, and primer dilution volumes.
+6. Confirm the page states or implies Tm is a simple estimate and does not replace formal primer design software.
+7. Try a sequence containing an invalid character and confirm a friendly error appears.
+8. Try target working concentration greater than stock concentration and confirm a friendly error appears.
+9. Switch to `English` and confirm labels, result text, save/export prompts, and friendly validation messages are shown in English.
+10. Confirm switching languages does not clear primer sequences, notes, or calculated results.
+11. Save the Primer / DNA Helper record to history.
+12. Export the Primer / DNA Helper Excel report and confirm it contains `Experiment_Info`, `Input_Data`, `Calculation_Result`, and `Notes`.
 
 ## Plate / Lane Map Module
 
@@ -192,9 +210,10 @@ For the focused v0.7.0-dev release-candidate walkthrough, use `docs/manual_ui_ac
 - CFU bilingual automated/offscreen check: passed for title, experiment info, table headers, buttons, result text, validation, save/export prompts, and table input preservation; include this flow in the next visible manual UI run.
 - Standard Curve bilingual automated/offscreen check: passed for title, experiment info, table headers, buttons, chart prompt, result rerendering, validation, save/export prompts, and table/notes preservation; include this flow in the next visible manual UI run.
 - PCR bilingual automated/offscreen check: passed for title, experiment info, reaction/component labels, result rerendering, validation, save/export prompts, and reaction/component input preservation; include this flow in the next visible manual UI run.
+- Primer / DNA Helper bilingual automated/offscreen check: added in v0.8.0-dev for labels, result rerendering, validation, save/export prompts, input preservation, History save, and Excel export; visible UI acceptance is pending after the next packaged build.
 - Plate / Lane Map bilingual automated/offscreen check: passed for title, experiment info, mode labels, action buttons, result rerendering, validation, mode/input/notes/map preservation, and stable export fields; include this flow in the next visible manual UI run.
 - History bilingual automated/offscreen check: passed for title, filter label, stable `全部`/`All` filter data, table headers, detail sections, selected-record preservation, re-export prompts, and unchanged Excel sheet names; include this flow in the next visible manual UI run.
-- MainWindow bilingual release-candidate smoke: passed for Chinese startup, English startup, all 8 pages, and one-page input/result preservation after language switching.
+- MainWindow bilingual release-candidate smoke: passed for Chinese startup, English startup, all v0.7 pages, and one-page input/result preservation after language switching. v0.8.0-dev adds a 9th page, Primer / DNA Helper, covered by automated offscreen tests.
 - Shared numeric validation fallback: passed. Future callers can request English error text instead of leaking Chinese fallback text.
 - macOS one-dir packaging: rebuilt from current v0.7.0-dev source on 2026-05-23 and passed offscreen startup smoke. Rerun this smoke check after future rebuilds.
 - Local delivery package: created at `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip` with checksum file `release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256`.

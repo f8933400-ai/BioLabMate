@@ -30,6 +30,7 @@ from src.ui.dilution_widget import DilutionWidget
 from src.ui.history_widget import HistoryWidget
 from src.ui.plate_map_widget import PlateMapWidget
 from src.ui.pcr_widget import PCRWidget
+from src.ui.primer_dna_widget import PrimerDNAWidget
 from src.ui.standard_curve_widget import StandardCurveWidget
 from src.utils import APP_NAME
 
@@ -39,6 +40,7 @@ NAVIGATION_KEYS = [
     "nav.cfu",
     "nav.standard_curve",
     "nav.pcr",
+    "nav.primer_dna",
     "nav.plate_lane",
     "nav.colony_counter",
     "nav.history",
@@ -107,6 +109,7 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(self._scrollable_page(CFUWidget(self.database, self.language)))
         self.stack.addWidget(self._scrollable_page(StandardCurveWidget(self.database, self.language)))
         self.stack.addWidget(self._scrollable_page(PCRWidget(self.database, self.language)))
+        self.stack.addWidget(self._scrollable_page(PrimerDNAWidget(self.database, self.language)))
         self.stack.addWidget(self._scrollable_page(PlateMapWidget(self.database, self.language)))
         self.stack.addWidget(self._scrollable_page(ColonyCounterWidget(self.database, self.language)))
         self.stack.addWidget(self._scrollable_page(HistoryWidget(self.database, self.language)))

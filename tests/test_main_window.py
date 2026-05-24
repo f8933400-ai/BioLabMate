@@ -18,7 +18,7 @@ def test_main_window_can_resize_below_page_size_hints(tmp_path, monkeypatch):
     window.show()
     QApplication.processEvents()
 
-    assert window.stack.count() == 8
+    assert window.stack.count() == 9
     assert all(isinstance(window.stack.widget(index), QScrollArea) for index in range(window.stack.count()))
     assert window.minimumSize().width() <= 900
     assert window.minimumSize().height() <= 600
@@ -44,6 +44,7 @@ def test_main_window_navigation_labels_in_chinese_and_english(tmp_path, monkeypa
         "微生物 CFU",
         "标准曲线",
         "PCR Master Mix",
+        "Primer / DNA Helper",
         "Plate / Lane Map",
         "Colony Counter",
         "实验历史",
@@ -56,12 +57,13 @@ def test_main_window_navigation_labels_in_chinese_and_english(tmp_path, monkeypa
         "Microbial CFU",
         "Standard Curve",
         "PCR Master Mix",
+        "Primer / DNA Helper",
         "Plate / Lane Map",
         "Colony Counter",
         "History",
         "About",
     ]
-    about = en_window.stack.widget(7).widget()
+    about = en_window.stack.widget(8).widget()
     assert "Project boundary statement" in about.body.text()
 
 
@@ -70,8 +72,28 @@ def test_main_window_smoke_starts_in_chinese_and_english_and_switches_pages(tmp_
     _app()
 
     expectations = {
-        "zh": ["配液与稀释", "微生物 CFU", "标准曲线", "PCR Master Mix", "Plate / Lane Map", "Colony Counter", "实验历史", "About"],
-        "en": ["Dilution", "Microbial CFU", "Standard Curve", "PCR Master Mix", "Plate / Lane Map", "Colony Counter", "History", "About"],
+        "zh": [
+            "配液与稀释",
+            "微生物 CFU",
+            "标准曲线",
+            "PCR Master Mix",
+            "Primer / DNA Helper",
+            "Plate / Lane Map",
+            "Colony Counter",
+            "实验历史",
+            "About",
+        ],
+        "en": [
+            "Dilution",
+            "Microbial CFU",
+            "Standard Curve",
+            "PCR Master Mix",
+            "Primer / DNA Helper",
+            "Plate / Lane Map",
+            "Colony Counter",
+            "History",
+            "About",
+        ],
     }
 
     for language, expected_labels in expectations.items():
@@ -89,7 +111,7 @@ def test_main_window_language_switch_keeps_user_input(tmp_path, monkeypatch):
     monkeypatch.setenv("BIOLABMATE_DATA_DIR", str(tmp_path))
     _app()
     window = MainWindow(language="zh", persist_language=False)
-    colony = window.stack.widget(5).widget()
+    colony = window.stack.widget(6).widget()
     colony.sample_id.setText("Keep-Me")
 
     english_index = window.language_selector.findData("en")

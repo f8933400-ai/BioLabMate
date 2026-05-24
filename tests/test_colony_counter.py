@@ -60,6 +60,18 @@ def test_simple_round_colonies_are_detected():
     assert [row["colony_id"] for row in result.colonies] == [1, 2, 3]
 
 
+def test_overlay_is_nonempty_for_detected_colonies():
+    image = _light_plate()
+    for center in [(40, 40), (90, 55), (70, 115)]:
+        cv2.circle(image, center, 9, (45, 45, 45), -1)
+
+    result = detect_colonies(image, DetectionSettings(min_area=80, max_area=500, min_circularity=0.55))
+
+    assert result.auto_count == 3
+    assert result.overlay.shape == image.shape
+    assert np.any(result.overlay != image)
+
+
 def test_auto_detection_counts_bright_colonies_on_dark_plate_photo():
     image = _dark_photo_plate()
 

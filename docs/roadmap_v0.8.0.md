@@ -1,0 +1,78 @@
+# BioLabMate v0.8.0-dev Roadmap
+
+## Stage Goal
+
+v0.8.0-dev focuses on making Colony Counter more useful with real or semi-real plate photos while preserving the v0.7.0-dev bilingual local demo candidate. This stage should improve the student-facing quick mode, validation records, and export traceability before adding any new calculator.
+
+Windows validation remains pending because the project is not being uploaded to GitHub and no Windows machine is available in the current workflow.
+
+## Scope
+
+- Improve Colony Counter quick mode for real-photo workflows.
+- Build a small validation set workflow using simulated images and user-provided local images.
+- Keep real user images out of the repository unless the user explicitly approves adding a specific file.
+- Keep advanced threshold, watershed, area, and circularity controls inside Advanced Settings.
+- Improve warnings for low-resolution images and suspicious candidate counts.
+- Improve overlay readability and make overlay export to PNG a near-term option.
+- Keep Excel exports review-oriented by recording auto_count, corrected_count, manual_added, manual_removed, selected_count_source, image_quality_flag, review_statement, threshold_method, and polarity.
+
+## Out of Scope for the First v0.8 Pass
+
+- No local AI model training.
+- No cloud image processing.
+- No replacement for manual review, course SOP, GMP system, LIMS system, or authorized review.
+- No new PCR, plate, lane, or unrelated calculator feature.
+- No complex image parameters in the first-level quick workflow.
+
+## Colony Counter Priorities
+
+1. Real image acceptance records
+   - Use `demo_data/colony_counter_demo.png` as the stable synthetic baseline.
+   - Use user-provided local photos only for validation notes.
+   - Record photo context, background, polarity, auto_count, human estimate, missed colonies, false positives, quality flag, and recommended manual correction.
+
+2. Quick mode default experience
+   - Importing an image should immediately produce a candidate count where possible.
+   - The mask preview should not be an all-black dead end for normal plate photos.
+   - The overlay should show readable candidate colony IDs.
+   - Quick mode should show a short reminder that candidate counts require manual review.
+
+3. Low-resolution and image-quality handling
+   - Low-resolution photos should produce a friendly warning.
+   - Glare, droplets, strong shadows, low contrast, crowded plates, and touching colonies should be flagged for manual review or retake.
+   - The app should not try to recover colonies hidden by glare or water droplets.
+
+4. ROI and cropping design
+   - Explore automatic dish ROI detection as a later v0.8 step.
+   - Consider a manual crop workflow only after quick mode remains stable.
+   - Cropping should help reduce tabletop/background false positives without hiding the review requirement.
+
+5. Export and history traceability
+   - Excel exports should preserve stable field names.
+   - History records should keep image settings, image-quality fields, count source, manual correction, and review statement.
+   - Re-export from history should continue to use stable sheet names and raw saved payloads.
+
+## First Batch of Small Changes
+
+- Add or preserve tests for low-resolution warnings.
+- Add or preserve tests for dark-background, light-colony photos.
+- Add or preserve tests that blank images still return zero.
+- Add tests that generated overlay images are non-empty when colonies are detected.
+- Strengthen Excel export tests for image quality and manual review fields.
+- Add image capture and validation guidelines for users.
+
+## Validation Plan
+
+- Run `python -m pytest`.
+- Run `python -m compileall -q src tests app.py`.
+- Run `git diff --check`.
+- Run `pip check`.
+- For visible acceptance, test both source and packaged macOS builds after any production code change.
+
+## Release Notes Draft Points
+
+- Colony Counter remains a traditional image-processing and manual-correction MVP.
+- No AI model is used.
+- Demo images are synthetic unless a file is explicitly documented as user-provided local validation input.
+- Final colony counts require human review.
+- Windows manual validation and Windows CI remain pending until the project is uploaded or a Windows machine is available.

@@ -6,6 +6,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 from PySide6.QtCore import QDate, Qt
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import (
@@ -63,6 +64,7 @@ class ColonyCounterWidget(QWidget):
         self.detection_result: DetectionResult | None = None
         self.manual_result: dict[str, object] = {}
         self.cfu_result: dict[str, object] = {}
+        self.overlay_export_path: Path | None = None
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(26, 22, 26, 22)
@@ -165,10 +167,13 @@ class ColonyCounterWidget(QWidget):
         self.save_button.clicked.connect(self.save_record)
         self.export_button = QPushButton()
         self.export_button.clicked.connect(self.export_excel)
+        self.export_overlay_button = QPushButton()
+        self.export_overlay_button.clicked.connect(self.export_overlay_png)
         buttons.addWidget(self.detect_button)
         buttons.addWidget(self.cfu_button)
         buttons.addWidget(self.save_button)
         buttons.addWidget(self.export_button)
+        buttons.addWidget(self.export_overlay_button)
         form.addRow(buttons)
         return tab
 
@@ -276,6 +281,7 @@ class ColonyCounterWidget(QWidget):
         self.cfu_button.setText(tr("colony.refresh_cfu", self.language))
         self.save_button.setText(tr("colony.save_history", self.language))
         self.export_button.setText(tr("colony.export_excel", self.language))
+        self.export_overlay_button.setText(tr("colony.export_overlay", self.language))
         self.use_watershed.setText(tr("colony.use_watershed", self.language))
         self.removed_ids_label.setText(tr("colony.removed_ids", self.language))
         self.manual_added_count_label.setText(tr("colony.manual_added", self.language))
@@ -293,6 +299,7 @@ class ColonyCounterWidget(QWidget):
     def set_image_array(self, image: np.ndarray, image_name: str = "synthetic.png") -> None:
         self.image_path = Path(image_name)
         self.image_array = image
+        self.overlay_export_path = None
         self._render_image(self.original_preview, image)
         self.mask_preview.setText("Mask")
         self.overlay_preview.setText("Overlay")
@@ -337,6 +344,7 @@ class ColonyCounterWidget(QWidget):
             return
         self.manual_result = {}
         self.cfu_result = {}
+        self.overlay_export_path = None
         self._render_detection()
         self.calculate_counts(show_errors=False)
 
@@ -487,6 +495,7 @@ class ColonyCounterWidget(QWidget):
             "sample_id": self.sample_id.text().strip(),
             "dilution_factor": self.dilution_factor.text().strip(),
             "plated_volume_ml": self.plated_volume_ml.text().strip(),
+            "overlay_export_path": str(self.overlay_export_path or ""),
         }
 
     def _cfu_export_payload(self) -> dict[str, object]:
@@ -567,6 +576,40 @@ class ColonyCounterWidget(QWidget):
             tr("colony.export_done_title", self.language),
             tr("colony.export_done_message", self.language).format(path=path),
         )
+
+    def export_overlay_png(self) -> None:
+        if self.detection_result is None:
+            self._show_error(tr("colony.error.detect_before_overlay", self.language))
+            return
+        default_name = self._default_overlay_filename()
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            tr("colony.overlay_dialog_title", self.language),
+            default_name,
+            "PNG Image (*.png)",
+        )
+        if not path:
+            return
+        output_path = Path(path)
+        if output_path.suffix.lower() != ".png":
+            output_path = output_path.with_suffix(".png")
+        try:
+            overlay = np.asarray(self.detection_result.overlay, dtype=np.uint8)
+            Image.fromarray(overlay).save(output_path)
+        except Exception as exc:  # noqa: BLE001
+            self._show_error(tr("colony.overlay_failed", self.language).format(error=exc))
+            return
+        self.overlay_export_path = output_path
+        QMessageBox.information(
+            self,
+            tr("colony.overlay_done_title", self.language),
+            tr("colony.overlay_done_message", self.language).format(path=output_path),
+        )
+
+    def _default_overlay_filename(self) -> str:
+        name_parts = [self.experiment_name.text().strip(), self.sample_id.text().strip()]
+        base_name = "_".join(part for part in name_parts if part) or "colony"
+        return f"{timestamp_for_filename(base_name)}_colony_overlay.png"
 
     def _render_image(self, label: QLabel, image: np.ndarray) -> None:
         array = np.asarray(image)

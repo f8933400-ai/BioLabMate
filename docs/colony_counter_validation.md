@@ -4,6 +4,8 @@ Validation date: 2026-05-23
 
 These notes document BioLabMate v0.7.0-dev Colony Counter behavior on the simulated demo image and one user-provided real/near-real plate photo. The feature remains an assisted counting workflow: candidate counts require human review, and missed colonies can be added in Advanced Settings.
 
+v0.8.0-dev follow-up: Colony Counter now includes an overlay PNG export action so the numbered candidate-colony visualization can be saved for reports or manual review records. This does not change the counting algorithm.
+
 ## Scope
 
 - Algorithm: traditional image processing plus manual correction.
@@ -19,6 +21,7 @@ These notes document BioLabMate v0.7.0-dev Colony Counter behavior on the simula
 - Default quick mode keeps `threshold_method=auto` and `polarity=auto`.
 - Mask preview is nonblank for both validation images.
 - Overlay preview shows numbered candidate colonies.
+- Overlay PNG export is available after detection and should save the same numbered candidate-colony view shown in the UI.
 - A fixed quick-mode hint is shown: candidate counts need human review, and missed colonies can be added in Advanced Settings.
 - Low-resolution images now receive a friendly review warning.
 
@@ -59,6 +62,7 @@ Colony Counter quick mode is acceptable as a student-facing assisted-counting en
 - It gives a usable candidate count immediately after import.
 - It no longer presents a black mask for the tested images.
 - It shows numbered overlay candidates.
+- It can export the numbered overlay as a PNG for review records.
 - It warns about low-resolution images.
 - It keeps advanced thresholding, watershed, removed `colony_id`, and manual added count in the secondary Advanced Settings tab.
 

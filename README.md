@@ -2,7 +2,7 @@
 
 BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于辅助常见湿实验计算、数据整理、实验记录保存和 Excel 报告导出。项目仅用于学习、作品集展示和本科实验数据练习，不替代正式实验室 SOP、GMP 系统、LIMS 系统或授权实验复核。
 
-当前发布候选准备版本：v0.7.0-dev bilingual release candidate。上一阶段本地展示版：v0.6.0-dev。稳定基线版本：v0.1.0 MVP。
+当前开发版本：v0.8.0-dev Colony Counter real-photo workflow preparation。上一阶段本地候选版本：v0.7.0-dev bilingual release candidate。稳定基线版本：v0.1.0 MVP。
 
 ## 功能列表
 
@@ -41,6 +41,7 @@ BioLabMate 是一个面向本科生物实验课程的本地桌面应用，用于
   - glare/artifact 面积比例与图像质量 warning
   - 人工删除 colony_id、人工新增数量和 corrected_count
   - 基于 auto_count 或 corrected_count 计算 CFU/mL
+  - v0.8.0-dev：支持导出 overlay PNG，保存自动识别候选菌落的编号标注图
 - 中英文界面切换（v0.7.0-dev）
   - 默认中文界面
   - 主窗口顶部可切换 `中文` / `English`
@@ -68,6 +69,12 @@ Colony Counter 第一版只使用传统图像处理和人工校正，不训练�
 `v0.7.0-dev` 是双语 UI 发布候选准备分支，目标是在不改变核心计算逻辑、数据库结构和 Excel 导出结构的前提下增加中文/English 语言选项。中文仍是默认界面；英文用于作品集展示、海外申请和面试讲解。
 
 当前双语覆盖包括 MainWindow 导航、About、Dilution、CFU、Standard Curve、PCR Master Mix、Plate / Lane Map、Colony Counter 快速计数流程和 History。语言切换会在原页面上更新可见标签，不会重建页面或清空当前输入。History 页面会保留实验类型筛选、选中记录、详情内容和重新导出能力。科学字段如 `CFU/mL`、`SD`、`CV`、`sample_id`、`dilution_factor`、`plated_volume_ml`、`slope`、`intercept`、`R²`、`absorbance`、`concentration`、`C1V1 = C2V2`、`PCR`、`master mix`、`buffer`、`dNTP`、`primer`、`polymerase`、`template`、`water`、`overage`、`uL`、`well`、`lane`、`role`、`replicate`、`Blank`、`Positive Control`、`Negative Control`、`Marker / Ladder`、`expected_size_bp`、`OD600`、`colony_id`、`auto_count`、`corrected_count` 保持稳定，历史记录和 Excel sheet 名不随界面语言改写。详细计划见 `docs/roadmap_v0.7.0.md`，发布候选说明见 `docs/release_notes_v0.7.0-dev.md`。
+
+## v0.8.0-dev 开发说明
+
+`v0.8.0-dev` 聚焦 Colony Counter 的真实图片体验优化。第一批小功能是在不改变核心计数算法的前提下，为快速计数流程增加 `导出 overlay PNG` / `Export Overlay PNG` 按钮，学生可以保存带编号的候选菌落标注图用于报告和人工复核。
+
+v0.8 仍不训练或集成本地 AI 模型；高级阈值、polarity、watershed、area/circularity 等参数继续保留在 `高级设置` / `Advanced Settings` 中。真实图片、反光、水珠、低对比度、拥挤和粘连菌落仍需要人工复核。详细计划见 `docs/roadmap_v0.8.0.md`，拍照与验收建议见 `docs/colony_counter_image_guidelines.md`。
 
 ## 安装方法
 
@@ -146,7 +153,7 @@ release_artifacts/BioLabMate-v0.7.0-dev-macos.zip.sha256
 python -m pytest
 ```
 
-测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、SQLite 历史记录、历史筛选后重新导出、Excel 导出，以及 v0.7.0-dev 双语界面切换、MainWindow 中文/英文启动、8 个页面切换、Dilution/CFU/Standard Curve/PCR/Plate-Lane Map/History 页面输入保留、筛选保留、结果重渲染、英文错误提示和共享数字校验英文 fallback。
+测试覆盖 C1V1 稀释、无效体积/浓度、serial dilution 非法步数、CFU/mL、非整数菌落数、多平板统计、标准曲线线性回归、R²、未知样品浓度反推、范围外 warning、PCR master mix 计算、PCR 负 water 体积校验、96 孔板排版、Gel Lane Map 排版、Colony Counter 合成图像识别、人工校正、伪影质量提示、overlay PNG 导出、SQLite 历史记录、历史筛选后重新导出、Excel 导出，以及 v0.7.0-dev 双语界面切换、MainWindow 中文/英文启动、8 个页面切换、Dilution/CFU/Standard Curve/PCR/Plate-Lane Map/History 页面输入保留、筛选保留、结果重渲染、英文错误提示和共享数字校验英文 fallback。
 
 发布前建议同时运行：
 

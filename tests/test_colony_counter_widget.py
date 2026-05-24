@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QApplication
 
 from src.calculations.colony_counter import ColonyCounterError
 from src.database import DatabaseManager
+from src.i18n import tr
 from src.ui.colony_counter_widget import ColonyCounterWidget
 
 
@@ -38,6 +39,7 @@ def test_colony_counter_defaults_to_student_friendly_quick_tab(tmp_path, monkeyp
     assert widget.min_circularity.text() == "0.25"
     assert widget.quick_status.text() == "等待导入：选择图片后会自动计数并计算 CFU/mL"
     assert widget.quick_review_hint.text() == "候选计数需人工复核，漏检可在高级设置中补加。"
+    assert widget.export_overlay_button.text() == "导出 overlay PNG"
 
 
 def test_colony_counter_quick_flow_updates_count_summary(tmp_path, monkeypatch):
@@ -65,6 +67,7 @@ def test_colony_counter_quick_status_switches_between_chinese_and_english(tmp_pa
     widget = ColonyCounterWidget(DatabaseManager(), language="en")
 
     assert widget.input_tabs.tabText(0) == "Quick Count"
+    assert widget.export_overlay_button.text() == "Export Overlay PNG"
     assert widget.quick_status.text() == "Ready: import an image to count colonies and calculate CFU/mL"
     assert widget.quick_review_hint.text() == (
         "Candidate counts require human review; add missed colonies in Advanced Settings."
@@ -80,7 +83,10 @@ def test_colony_counter_quick_status_switches_between_chinese_and_english(tmp_pa
 
     widget.set_language("zh")
 
+    assert widget.detection_result is not None
+    assert widget.result_table.rowCount() == 3
     assert widget.input_tabs.tabText(0) == "快速计数"
+    assert widget.export_overlay_button.text() == "导出 overlay PNG"
     assert "已完成：" in widget.quick_status.text()
     assert "auto_count=3" in widget.quick_status.text()
 
@@ -93,3 +99,66 @@ def test_colony_counter_invalid_settings_message_is_localized(tmp_path, monkeypa
 
     with pytest.raises(ColonyCounterError, match="Image-processing parameters"):
         widget._settings()
+
+
+def test_colony_counter_overlay_export_requires_detection(tmp_path, monkeypatch):
+    monkeypatch.setenv("BIOLABMATE_DATA_DIR", str(tmp_path))
+    _app()
+    widget = ColonyCounterWidget(DatabaseManager())
+    messages: list[tuple[str, str]] = []
+    monkeypatch.setattr(
+        "src.ui.colony_counter_widget.QMessageBox.warning",
+        lambda _parent, title, message: messages.append((title, message)),
+    )
+
+    widget.export_overlay_png()
+
+    assert messages == [(tr("colony.error_title", "zh"), "请先检测菌落，再导出 overlay 图。")]
+
+
+def test_colony_counter_overlay_export_writes_nonempty_png(tmp_path, monkeypatch):
+    monkeypatch.setenv("BIOLABMATE_DATA_DIR", str(tmp_path))
+    _app()
+    widget = ColonyCounterWidget(DatabaseManager(), language="en")
+    output_path = tmp_path / "overlay_export.png"
+    messages: list[tuple[str, str]] = []
+    monkeypatch.setattr(
+        "src.ui.colony_counter_widget.QFileDialog.getSaveFileName",
+        lambda *_args, **_kwargs: (str(output_path), "PNG Image (*.png)"),
+    )
+    monkeypatch.setattr(
+        "src.ui.colony_counter_widget.QMessageBox.information",
+        lambda _parent, title, message: messages.append((title, message)),
+    )
+
+    widget.set_image_array(_demo_plate())
+    widget.detect()
+    widget.export_overlay_png()
+
+    assert output_path.exists()
+    assert output_path.stat().st_size > 0
+    assert cv2.imread(str(output_path)) is not None
+    assert widget.overlay_export_path == output_path
+    assert messages
+    assert messages[-1][0] == "Export Complete"
+
+
+def test_colony_counter_overlay_export_appends_png_suffix(tmp_path, monkeypatch):
+    monkeypatch.setenv("BIOLABMATE_DATA_DIR", str(tmp_path))
+    _app()
+    widget = ColonyCounterWidget(DatabaseManager())
+    output_path = tmp_path / "overlay_export"
+    monkeypatch.setattr(
+        "src.ui.colony_counter_widget.QFileDialog.getSaveFileName",
+        lambda *_args, **_kwargs: (str(output_path), "PNG Image (*.png)"),
+    )
+    monkeypatch.setattr("src.ui.colony_counter_widget.QMessageBox.information", lambda *_args: None)
+
+    widget.set_image_array(_demo_plate())
+    widget.detect()
+    widget.export_overlay_png()
+
+    expected_path = output_path.with_suffix(".png")
+    assert expected_path.exists()
+    assert expected_path.stat().st_size > 0
+    assert widget._detection_settings_payload()["overlay_export_path"] == str(expected_path)

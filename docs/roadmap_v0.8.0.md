@@ -13,7 +13,7 @@ Windows validation remains pending because the project is not being uploaded to 
 - Keep real user images out of the repository unless the user explicitly approves adding a specific file.
 - Keep advanced threshold, watershed, area, and circularity controls inside Advanced Settings.
 - Improve warnings for low-resolution images and suspicious candidate counts.
-- Improve overlay readability and make overlay export to PNG a near-term option.
+- Improve overlay readability and support overlay export to PNG for review records.
 - Keep Excel exports review-oriented by recording auto_count, corrected_count, manual_added, manual_removed, selected_count_source, image_quality_flag, review_statement, threshold_method, and polarity.
 
 ## Out of Scope for the First v0.8 Pass
@@ -54,12 +54,22 @@ Windows validation remains pending because the project is not being uploaded to 
 
 ## First Batch of Small Changes
 
-- Add or preserve tests for low-resolution warnings.
-- Add or preserve tests for dark-background, light-colony photos.
-- Add or preserve tests that blank images still return zero.
-- Add tests that generated overlay images are non-empty when colonies are detected.
-- Strengthen Excel export tests for image quality and manual review fields.
-- Add image capture and validation guidelines for users.
+- Add or preserve tests for low-resolution warnings. Done in the v0.8 baseline.
+- Add or preserve tests for dark-background, light-colony photos. Done in the v0.8 baseline.
+- Add or preserve tests that blank images still return zero. Done in the v0.8 baseline.
+- Add tests that generated overlay images are non-empty when colonies are detected. Done in the v0.8 baseline.
+- Strengthen Excel export tests for image quality and manual review fields. Done in the v0.8 baseline.
+- Add image capture and validation guidelines for users. Done in the v0.8 baseline.
+- Add overlay PNG export from the Colony Counter page so students can save the numbered candidate-colony visualization for review.
+
+## Implemented in v0.8.0-dev
+
+- Colony Counter overlay PNG export button in the quick workflow.
+- Localized Chinese and English overlay export labels, warnings, success messages, and failure messages.
+- Friendly warning when overlay export is requested before colony detection.
+- Exported PNG uses the current `detection_result.overlay` image and does not alter core counting algorithms.
+- `overlay_export_path` is included in the Colony Counter input/export payload when an overlay PNG has been saved.
+- UI tests cover button labels, no-detection warning, PNG creation, non-empty PNG output, suffix handling, and language switching after detection.
 
 ## Validation Plan
 

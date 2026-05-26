@@ -2,7 +2,7 @@
 
 Validation date: 2026-05-23
 
-These notes document BioLabMate v0.7.0-dev Colony Counter behavior on the simulated demo image and one user-provided real/near-real plate photo. The feature remains an assisted counting workflow: candidate counts require human review, and missed colonies can be added in Advanced Settings.
+These notes document BioLabMate v0.7.0-dev Colony Counter behavior on the simulated demo image and one non-committed local validation photo. The feature remains an assisted counting workflow: candidate counts require human review, and missed colonies can be added in Advanced Settings.
 
 v0.8.0-dev follow-up: Colony Counter now includes an overlay PNG export action so the numbered candidate-colony visualization can be saved for reports or manual review records. It also adds ROI controls in Advanced Settings to reduce desktop background, labels, and edge shadows during detection. These changes do not add AI and do not make the count final without human review.
 
@@ -12,8 +12,8 @@ v0.8.0-dev follow-up: Colony Counter now includes an overlay PNG export action s
 - No AI model is trained or bundled.
 - Validation images:
   - `demo_data/colony_counter_demo.png`
-  - `/Users/pareo/Desktop/download.jpg`
-- The user-provided real image is not committed into the repository or packaged as demo data.
+  - Non-committed local low-resolution plate photo
+- The local validation photo is not committed into the repository or packaged as demo data.
 
 ## Quick Mode Checks
 
@@ -32,7 +32,7 @@ v0.8.0-dev follow-up: Colony Counter now includes an overlay PNG export action s
 | Image | Image Type | Background | Colony Polarity | auto_count | Human Estimate | Missed Colonies | False Positives | image_quality_flag | Recommended Correction |
 |---|---|---|---|---:|---:|---|---|---|---|
 | `demo_data/colony_counter_demo.png` | Simulated demo plate | Light gray plate | dark_on_light | 8 | 8 | No obvious misses | No obvious false positives; glare is marked as artifact | Good | No correction needed for demo; keep final count under human review. |
-| `/Users/pareo/Desktop/download.jpg` | User-provided low-resolution plate photo | Dark tabletop, bright dish, mixed reflections | light_on_dark | 38 | Approximately 60-80 by visual rough estimate | Yes, several small or touching colonies are likely missed | A few edge/glare candidates may need review | Good, with low-resolution warning | Review overlay manually; consider adding roughly 25-40 missed colonies or trying watershed in Advanced Settings, then confirm by visual count. |
+| Non-committed local validation photo | Low-resolution plate photo | Dark tabletop, bright dish, mixed reflections | light_on_dark | 38 | Approximately 60-80 by visual rough estimate | Yes, several small or touching colonies are likely missed | A few edge/glare candidates may need review | Good, with low-resolution warning | Review overlay manually; consider adding roughly 25-40 missed colonies or trying watershed in Advanced Settings, then confirm by visual count. |
 
 ## Detailed Observations
 

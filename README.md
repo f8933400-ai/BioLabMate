@@ -146,7 +146,20 @@ dist/BioLabMate/BioLabMate
 
 如果生成的是 `.app`，也可以双击 `dist/BioLabMate.app`。人工测试步骤见 `docs/manual_ui_test.md`。
 
-当前 `dist/BioLabMate/BioLabMate` 已在 macOS 上从 v0.7.0-dev 当前源码重新构建并通过启动烟测。注意：如果之后继续修改源码，演示前需要重新运行 PyInstaller 打包，确保 `dist/BioLabMate/BioLabMate` 与源码一致。
+当前 `dist/BioLabMate/BioLabMate` 已在 macOS 上从 v0.8.0-dev 当前源码重新构建并通过启动烟测。注意：如果之后继续修改源码，演示前需要重新运行 PyInstaller 打包，确保 `dist/BioLabMate/BioLabMate` 与源码一致。
+
+v0.8.0-dev 本地交付包：
+
+```text
+release_artifacts/BioLabMate-v0.8.0-dev-macos.zip
+release_artifacts/BioLabMate-v0.8.0-dev-macos.zip.sha256
+```
+
+SHA-256：
+
+```text
+1d121c14c07222a5aa7eac3d8307ea0631c9924c1b3faa68ea7c3d24e2493f4a
+```
 
 v0.7.0-dev 本地交付包：
 
@@ -222,6 +235,12 @@ pyinstaller --noconfirm packaging/BioLabMate.spec
 - demo 数据均为模拟数据。
 - 本项目不替代正式实验室 SOP、GMP、LIMS 或授权复核。
 - 计算结果需要人工检查。
+
+## License / 许可证
+
+This project is released under the MIT License. See [LICENSE](LICENSE).
+
+本项目使用 MIT 许可证开源。详见 [LICENSE](LICENSE)。
 
 ## 当前 MVP 限制
 

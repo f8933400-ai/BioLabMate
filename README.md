@@ -161,6 +161,17 @@ Expected output:
 - macOS/Linux one-dir executable: `dist/BioLabMate/BioLabMate`
 - Windows one-dir executable: `dist\BioLabMate\BioLabMate.exe`
 
+Build a macOS drag-to-Applications DMG:
+
+```bash
+python packaging/build_macos_dmg.py
+```
+
+Expected DMG output:
+
+- `release_artifacts/BioLabMate-v0.8.0-dev-macos.dmg`
+- `release_artifacts/BioLabMate-v0.8.0-dev-macos.dmg.sha256`
+
 Packaging notes:
 
 - Windows: `packaging/build_windows.md`

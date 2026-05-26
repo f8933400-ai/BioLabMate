@@ -39,6 +39,28 @@ Alternative one-dir build:
 pyinstaller --noconfirm packaging/BioLabMate.spec
 ```
 
+## Drag-To-Applications DMG
+
+For a local macOS installer-style disk image with a simple drag-to-Applications
+window, run:
+
+```bash
+python packaging/build_macos_dmg.py
+```
+
+This creates:
+
+```text
+dist/BioLabMate.app
+release_artifacts/BioLabMate-v0.8.0-dev-macos.dmg
+release_artifacts/BioLabMate-v0.8.0-dev-macos.dmg.sha256
+```
+
+The DMG contains `BioLabMate.app`, an `Applications` shortcut, and a custom
+background that tells users to drag the app into Applications. The build is
+unsigned and unnotarized; for local testing, macOS may require right-clicking
+the app and choosing Open.
+
 ## Notes
 
 - Use the colon form in `--add-data` on macOS.

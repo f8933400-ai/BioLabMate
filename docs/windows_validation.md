@@ -56,6 +56,7 @@ Confirm that the desktop window opens and shows:
   - 微生物 CFU
   - 标准曲线
   - PCR Master Mix
+  - Primer / DNA Helper
   - Plate / Lane Map
   - Colony Counter
   - 实验历史
@@ -120,7 +121,7 @@ dist\BioLabMate\BioLabMate.exe
 If successful, GitHub Actions uploads the one-dir package as an artifact named:
 
 ```text
-BioLabMate-windows-v0.7.0-dev-ci
+BioLabMate-windows-v0.8.0-dev-ci
 ```
 
 CI can verify Windows dependency installation, automated tests, PyInstaller packaging, expected output paths, and bundled files. CI cannot replace real manual UI clicking, chart rendering inspection, Excel export inspection, or Windows Defender/SmartScreen behavior checks on a real Windows desktop. Windows manual UI validation remains pending until completed on a real Windows machine.
@@ -136,6 +137,7 @@ Complete these checks from the source app and repeat the key checks from the pac
 - [ ] 微生物 CFU: import the simulated demo CSV, calculate CFU/mL, and export results.
 - [ ] 标准曲线: import the simulated demo CSV, run regression, generate the chart, and export results.
 - [ ] PCR Master Mix: import the simulated demo CSV, calculate per-reaction and total volumes, and confirm negative water volume shows a friendly error.
+- [ ] Primer / DNA Helper: calculate GC%, AT%, reverse complement, simple Tm, primer dilution, save history, and export Excel.
 - [ ] Plate / Lane Map: generate a 96-well layout, confirm row-major well assignment, and confirm over-capacity layouts show a friendly error.
 - [ ] Gel Lane Map mode: generate a lane layout, confirm Marker / Ladder and controls are assigned, and confirm over-capacity layouts show a friendly error.
 - [ ] Colony Counter: open a simulated JPG/PNG image, run detection, review mask and overlay previews, apply manual correction, calculate CFU/mL, and export the Colony Counter workbook.
@@ -197,7 +199,7 @@ The packaged app must include simulated demo CSV files. After building, confirm 
 dist\BioLabMate\_internal\demo_data
 ```
 
-Then verify CFU, standard curve, and PCR demo CSV imports from inside the packaged app.
+Then verify CFU, standard curve, PCR demo CSV imports, and the Colony Counter demo image from inside the packaged app.
 
 ## Completion Criteria
 
@@ -208,4 +210,4 @@ Windows validation is complete when:
 - `run_windows.bat` opens the UI.
 - `pyinstaller --noconfirm packaging\BioLabMate.spec` succeeds.
 - `dist\BioLabMate\BioLabMate.exe` opens the UI.
-- Manual checks for dilution, CFU demo, standard curve demo, PCR demo, Plate / Lane Map generation, Gel Lane Map generation, Colony Counter synthetic-image workflow, history save, and history Excel re-export pass.
+- Manual checks for dilution, CFU demo, standard curve demo, PCR demo, Primer / DNA Helper, Plate / Lane Map generation, Gel Lane Map generation, Colony Counter synthetic-image workflow, history save, and history Excel re-export pass.
